@@ -107,3 +107,5 @@ Mention that all modules support web service communication logging. Explain log 
 Link to FAQ
 
 ## Uninstallation
+
+Describe how to remove the extension entirely from the installation. Explain that module data must be removed before removing the metapackage/module sources. If modules must be removed in a certain order, mention it here.
