@@ -22,7 +22,7 @@ Explain that the following sections describe common use cases for shipping fulfi
 
 ### Check out with DHL Paket
 
-Explain necessary module configuration, esp. "enable" and rate emulation. Mention that method name can be configured in the proxy'd shipping method.
+Explain that shipping origin and store information must be properly set up. Explain necessary module configuration, esp. "enable" and rate emulation. Mention that method name can be configured in the proxy'd shipping method.
 
 Note that this works with admin orders, too.
 
