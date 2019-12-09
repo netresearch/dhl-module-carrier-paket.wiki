@@ -38,12 +38,19 @@ Explain packaging popup, how to get there, what package and item options are. Ex
 
 Explain product attributes (hs code, export description). Explain config settings used as export defaults.
 
+Explain that multi-package shipments end up as separate labels with no reference to each other (no multi-colli support).
+
+### How to access shipping labels
+
+Shipment view
+Mass action orders / shipments listing
+
 ### How to offer value-added services
 
-Module configuration
+Describe necessary module configuration changes for
 
 * Preferred Location, Preferred Neighbour
-* Preferred Day, Preferred Time with fees. Drop-Off day configuration
+* Preferred Day, Preferred Time with fees and drop-off day configuration
 * Parcel Announcement with email address transmission
 
 Explain that these services cannot be booked with admin orders and that they can only be deselected, not changed in packaging popup.
@@ -63,12 +70,38 @@ Module configuration, short explanation of service
 * Bulky Goods
 * Parcel Outlet Routing
 
-## How to batch process shipments
+### How to track a shipment
 
-Explain mass action and cron, the difference between them
+Explain how to access tracking history with a customer account, as guest, as admin panel user.
+
+### How to batch process shipments
+
+Explain mass action and cron, the difference between them.
+
+### How to cancel a shipment
+
+Explain why it is necessary to cancel shipments (manifestation). Explain where shipments can be cancelled. Explain that multi-package shipments' labels can only be cancelled together, not individually.
+
+### How to review orders' fulfillment status
+
+Explain that there is no distinction between "shipment created" and "label created" in Magento order statuses.
+Explain that a column "label status" can be enabled in orders grid.
+Explain how to view all orders that require action (pending, partially, failed filter)
+
+### How to export shipment data
+
+Explain that the M2 order endpoint is extended by checkout selection and DHL shipping defaults.
+
+### How to return a shipment
+
+Explain difference between return shipment (Beilegeretoure) and online return. Explain difference between CE and EE integrations. Mention the _Sales → Sales → RMA Settings_ configuration. Explain the difference between PDF label and QR code.
 
 ## Troubleshooting
 
+Explain how to edit a shipping address that was not properly split into street name and number.
+
 Explain that batch error causes are visible in shipment comments / order comment history.
 
-Mention that all modules support web service communication logging. Explain log level setting. 
+Mention that all modules support web service communication logging. Explain log level setting and where to find log files.
+
+Link to FAQ
