@@ -20,13 +20,13 @@ Explain that the module communicates with various webservices. Each of them has 
 
 Explain that the following sections describe common use cases for shipping fulfillment.
 
-### Check out with DHL Paket
+### How to check out with DHL Paket
 
 Explain that shipping origin and store information must be properly set up. Explain necessary module configuration, esp. "enable" and rate emulation. Mention that method name can be configured in the proxy'd shipping method.
 
 Note that this works with admin orders, too.
 
-### Cash on Delivery
+### How to offer Cash on Delivery
 
 Explain COD method assignment in config. Explain that COD gets automatically disabled under certain conditions (give examples).
 
@@ -92,7 +92,7 @@ Explain how to view all orders that require action (pending, partially, failed f
 
 Explain that the M2 order endpoint is extended by checkout selection and DHL shipping defaults.
 
-### How to return a shipment
+### How to offer return shipments
 
 Explain difference between return shipment (Beilegeretoure) and online return. Explain difference between CE and EE integrations. Mention the _Sales → Sales → RMA Settings_ configuration. Explain the difference between PDF label and QR code.
 
