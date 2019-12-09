@@ -105,3 +105,5 @@ Explain that batch error causes are visible in shipment comments / order comment
 Mention that all modules support web service communication logging. Explain log level setting and where to find log files.
 
 Link to FAQ
+
+## Uninstallation
