@@ -93,7 +93,7 @@ The DHL Paket extension for Magento® 2 supports shipping from Germany only. It 
 
 In order to offer DHL Paket shipping services to customers, shipping methods must be configured. The shipping cost is subject to your individual contract. The shipping price collected from the consumer can be configured in the module configuration using one of the installed offline shipping methods.
 
-To set up a rate, go to the shipping methods section and configure rates according to its capabilities. The following example uses the built-in _Flat Rate_ shipping method.
+To set up an offline shipping method, navigate to the _Shipping Methods_ section and configure rates according to the method's capabilities. The following example uses the built-in _Flat Rate_ shipping method.
 
 Navigate to the _Flat Rate_ shipping method configuration.
 
@@ -101,7 +101,7 @@ Navigate to the _Flat Rate_ shipping method configuration.
 Stores → Configuration → Sales → Shipping Methods → Flat Rate
 ```
 
-Set a display name and price. Make sure the mehtod itself is **not enabled**.
+Set a display name and price. Make sure the method itself is **not enabled**.
 
 ![en__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/en__flatrate_settings.png)
 
