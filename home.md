@@ -69,7 +69,7 @@ The following data is needed to properly configure the extension:
 
 ## Scenarios
 
-Explain that the following sections describe common use cases for shipping fulfillment.
+The following section describes common use cases of shipping fulfillment. The individual chapters describe common requirements and how to achieve them.
 
 ### How to check out with DHL Paket
 
