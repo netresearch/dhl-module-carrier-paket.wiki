@@ -8,9 +8,9 @@ The DHL Paket extension for Magento® 2 enables merchants to fulfill shipments w
 
 ## Installation
 
-Describe that the module consists of multiple packages, describe Metapackage installation.
+The DHL Paket extension for Magento® 2 consists of multiple packages. As an integrator, you acquired the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) from the [Magento Marketplace](https://marketplace.magento.com/) which defines the composition of required packages. Proceed with the [installation via Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
 
-NOTE: system/tech requirements are only listed in READMEs, too hard to keep in sync and also visible on Marketplace page.
+❗add link to marketplace page and metapackage name once available.
 
 ## Migration from DHL Shipping
 
