@@ -67,6 +67,8 @@ The following data is needed to properly configure the extension:
 * EKP (account number)
 * Participation numbers
 
+![en__account_settings](uploads/864c5bcc352728354ecec8ea69b60083/en__account_settings.png)
+
 ## Scenarios
 
 The following section describes common use cases of shipping fulfillment. The individual chapters describe common requirements and how to achieve them.
