@@ -4,7 +4,7 @@ DHL Paket for Magento® 2
 
 ## Introduction
 
-The DHL Paket extension for Magento® 2 enables merchants to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
+The DHL Paket extension for Magento® 2 enables merchants shipping from Germany to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
 
 ❗ update package name once available.
 
@@ -38,13 +38,13 @@ These attributes' values are automatically copied during installation to new DHL
 The DHL Shipping extension uses an offline shipping method for rates calculation. This assignment is configured in 
 
 ```
-Configuration → Sales → Shipping Methods → DHL Shipping → General Shipping Settings → Shipping Methods for DHL Shipping
+Stores → Configuration → Sales → Shipping Methods → DHL Shipping → General Shipping Settings → Shipping Methods for DHL Shipping
 ```
 
 To disable DHL Shipping, go to all of the selected shipping methods and disable them, e.g.:
 
 ```
-Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
+Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
 ```
 
 To prepare DHL Paket for checkout, follow the [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket) documentation section.
@@ -74,6 +74,21 @@ The following data is needed to properly configure the extension:
 The following section describes common use cases of shipping fulfillment. The individual chapters describe common requirements and how to achieve them.
 
 ### How to check out with DHL Paket
+
+In order to offer DHL Paket shipping services to customers, shipping methods must be enabled via module configuration. The shipping cost is subject to your individual contract. The shipping price collected from the consumer can be configured in the module configuration using one of the installed offline shipping methods.
+
+To set up a rate, go to the shipping methods section and configure rates according to its capabilities. The following example uses the built-in _Flat Rate_ shipping method.
+
+Go to the shipping method configuration
+
+```
+Stores → Configuration → Sales → Shipping Methods → Flat Rate
+```
+
+Enable the method, set a display name and price.
+
+![en__flatrate_settings](uploads/6df1f104f2edaf5ead0cbb5bfdd300f9/en__flatrate_settings.png)
+
 
 Explain that shipping origin and store information must be properly set up. Explain necessary module configuration, esp. "enable" and rate emulation. Mention that method name can be configured in the proxy'd shipping method.
 
