@@ -6,15 +6,54 @@ DHL Paket for Magento® 2
 
 The DHL Paket extension for Magento® 2 enables merchants to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
 
+❗ update package name once available.
+
 ## Installation
 
 The DHL Paket extension for Magento® 2 consists of multiple packages. As an integrator, you acquired the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) from the [Magento Marketplace](https://marketplace.magento.com/) which defines the composition of required packages. Proceed with the [installation via Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
 
-❗add link to marketplace page and metapackage name once available.
+❗ add link to marketplace page and metapackage name once available.
 
 ## Migration from DHL Shipping
 
-Explain that modules should be installed in parallel, Shipping M2 disabled for checkout, labels processed, data migrated
+If you are upgrading from [DHL Shipping for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install DHL Paket **before** uninstalling DHL Shipping. Having both extensions installed in parallel has the following advantages:
+* Product attributes are migrated
+* The switch to the new module is a seamless experience in checkout
+* Orders placed with DHL Shipping can be fulfilled/finalized
+
+Once the attributes are migrated and all shipments are processed, it is highly recommended to uninstall the DHL Shipping module including its data. Please refer to the module's [uninstallation instructions](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
+
+### Attribute Migration
+
+The DHL Shipping introduced the following additional product attributes:
+
+* Tariff Number (HS Code)
+* DHL Item Description
+* Dangerous Goods Category
+
+These attributes' values are automatically copied during installation to new DHL Paket product attributes. This can be repeated manually after installation by running the command `./bin/magento dhlgw:migrate-attributes`.
+
+### Enable for Checkout
+
+The DHL Shipping extension uses an offline shipping method for rates calculation. This assignment is configured in 
+
+```
+Configuration → Sales → Shipping Methods → DHL Shipping → General Shipping Settings → Shipping Methods for DHL Shipping
+```
+
+To disable DHL Shipping, go to all of the selected shipping methods and disable them, e.g.:
+
+```
+Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
+```
+
+To prepare DHL Paket for checkout, follow the [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket) documentation section.
+
+### Order Fulfillment
+
+DHL Shipping and DHL Paket will only retrieve shipping labels for orders placed with the corresponding carrier module. It is not possible to process DHL Shipping orders with the DHL Paket extension and vice versa.
+
+As long as DHL Shipping is installed, shipping labels for old orders can be retrieved.
 
 ## Production Requirements
 
