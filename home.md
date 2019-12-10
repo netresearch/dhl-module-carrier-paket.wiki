@@ -117,7 +117,7 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket
 
 ❗ update config group name once available.
 
-In the _General Settings_ group, set the shipping method _enabled_. Note that this only controls the shipping method availability. Features after order placement (e.g. shipment processing or tracking history) are available regardless of this setting.
+In the _General Settings_ group, set the shipping method _enabled_. Note that this only controls the shipping method availability. Features succeeding order placement (e.g. shipment processing or tracking history) are available regardless of this setting.
 
 In the _Checkout Presentation_ group, select the offline shipping method to be used for rates calculation. When _Flat Rate_ was configured, select it here. If desired, the display name can also be changed.
 
