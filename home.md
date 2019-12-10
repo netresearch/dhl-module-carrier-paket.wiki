@@ -57,7 +57,15 @@ As long as DHL Shipping is installed, shipping labels for old orders can be retr
 
 ## Production Requirements
 
-Explain that the module communicates with various webservices. Each of them has a sandbox mode. Production use requires a DHL account (EKP, participation numbers, …). Include links to DHL registration portal or partner management contact.
+The DHL Paket extension for Magento® 2 communicates with DHL Business Customer Shipping web services. The integration can be tested using the extension's sandbox mode.
+
+In order to use the extension in production, a DHL business customer contract is required. An account with DHL Parcel Germany can be set up using the [DHL registration form](https://www.dhl.de/en/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html).
+
+The following data is needed to properly configure the extension:
+* User name
+* Password (signature)
+* EKP (account number)
+* Participation numbers
 
 ## Scenarios
 
