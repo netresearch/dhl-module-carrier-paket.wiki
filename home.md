@@ -75,24 +75,53 @@ The following section describes common use cases of shipping fulfillment. The in
 
 ### How to check out with DHL Paket
 
+#### Store Configuration
+
+The DHL Paket extension for Magento® 2 supports shipping from Germany only. It is essential to have the store configuration set up accordingly:
+
+* `Stores → Configuration → General → General → Store-Information`
+  * Store Name
+  * Store Contact Telephone
+* `Stores → Configuration → Sales → Shipping Settings → Origin`
+  * Country
+  * Region / State
+  * ZIP / Postal Code
+  * City
+  * Street Address
+
+#### Rates Configuration
+
 In order to offer DHL Paket shipping services to customers, shipping methods must be enabled via module configuration. The shipping cost is subject to your individual contract. The shipping price collected from the consumer can be configured in the module configuration using one of the installed offline shipping methods.
 
 To set up a rate, go to the shipping methods section and configure rates according to its capabilities. The following example uses the built-in _Flat Rate_ shipping method.
 
-Go to the shipping method configuration
+Navigate to the _Flat Rate_ shipping method configuration.
 
 ```
 Stores → Configuration → Sales → Shipping Methods → Flat Rate
 ```
 
-Enable the method, set a display name and price.
+Set a display name and price. Make sure the mehtod itself is **not enabled**.
 
-![en__flatrate_settings](uploads/6df1f104f2edaf5ead0cbb5bfdd300f9/en__flatrate_settings.png)
+![en__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/en__flatrate_settings.png)
 
+#### Module Configuration
 
-Explain that shipping origin and store information must be properly set up. Explain necessary module configuration, esp. "enable" and rate emulation. Mention that method name can be configured in the proxy'd shipping method.
+Finally, the carrier must be enabled for checkout (including admin panel orders).
 
-Note that this works with admin orders, too.
+Navigate to the _DHL Paket_ shipping method configuration.
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket
+```
+
+❗ update config group name once available.
+
+In the _General Settings_ group, set the shipping method _enabled_. Note that this only controls the shipping method availability. Features after order placement (e.g. shipment processing or tracking history) are available regardless of this setting.
+
+In the _Checkout Presentation_ group, select the offline shipping method to be used for rates calculation. When _Flat Rate_ was configured, select it here. If desired, the display name can also be changed.
+
+![en__paket_checkout_presentation](uploads/cb4f0a720a53d585d6f79442878b0a66/en__paket_checkout_presentation.png)
 
 ### How to offer Cash on Delivery
 
