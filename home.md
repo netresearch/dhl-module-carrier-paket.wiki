@@ -4,7 +4,7 @@ DHL Paket for Magento® 2
 
 ## Introduction
 
-What it does, who it needs.
+The DHL Paket extension for Magento® 2 enables merchants to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
 
 ## Installation
 
