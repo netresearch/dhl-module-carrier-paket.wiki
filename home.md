@@ -125,7 +125,23 @@ In the _Checkout Presentation_ group, select the offline shipping method to be u
 
 ### How to offer Cash on Delivery
 
-Explain COD method assignment in config. Explain that COD gets automatically disabled under certain conditions (give examples).
+DHL Paket offers to collect payment on parcel delivery. In order to offer the _Cash on Delivery_ (CoD) service to customers, payment methods must be marked to represent CoD.
+
+Navigate to the module's general confguration.
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration
+```
+
+In the _General Settings_ group, select _Cash on Delivery_ payment methods. If the customer places an order with one of these methods, a CoD indicator will be visible on the shipping label and the courier will collect payment.
+
+![en__cod_payment_methods](uploads/048c7456af631f87074eac61ab8c5862/en__cod_payment_methods.png)
+
+❗ Add hint to configuration (business customer portal and module) once DHLGW-721 is solved.
+
+The payment methods marked as _Cash on Delivery_ will automatically be disabled in checkout if CoD payment
+* is not applicable to the customer destination country or
+* incompatible value-added services are selected.
 
 ### How to create a domestic shipping label
 
