@@ -140,7 +140,7 @@ In the _General Settings_ group, select _Cash on Delivery_ payment methods. If t
 ❗ Add hint to configuration (business customer portal and module) once DHLGW-721 is solved.
 
 The payment methods marked as _Cash on Delivery_ will automatically be disabled in checkout if CoD payment
-* is not applicable to the customer destination country or
+* is not supported in the customer destination country or
 * incompatible value-added services are selected.
 
 ### How to create a domestic shipping label
