@@ -159,7 +159,7 @@ Navigate to the _New Shipment_ page, select the items to ship and check the _Cre
 Sales → Orders → View → Ship
 ```
 
-![en__new_shipment](uploads/f4dc5ccb2f1b5679a32a3ca7f1b5b4e3/en__new_shipment.png)
+![en__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
 
 When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. This form allows to allocate the shipment's items to packages (shipping boxes) and specify package parameters.
 
