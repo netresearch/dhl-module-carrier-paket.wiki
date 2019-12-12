@@ -214,9 +214,9 @@ The additional parameters are prefilled with default values from the catalog and
 * The remaining parameters can be configured in the module configuration.
 
 ```
-Catalog → Products → Edit →  DHL Item Description
-Catalog → Products → Edit →  DHL Tariff Number (HS Code)
-Catalog → Products → Edit →  Country of Manufacture
+Catalog → Products → Edit → DHL Item Description
+Catalog → Products → Edit → DHL Tariff Number (HS Code)
+Catalog → Products → Edit → Country of Manufacture
 ```
 
 ```
