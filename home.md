@@ -147,7 +147,42 @@ Note that orders with CoD payment cannot be split into multiple partial shipment
 
 ### How to create a domestic shipping label
 
-Explain packaging popup, how to get there, what package and item options are. Explain where defaults come from, e.g. weight from catalog, package dimensions from module configuration.
+When the [rates configuration](#how-to-check-out-with-dhl-paket) is completed, orders can be placed using the DHL Paket shipping method.
+
+![en__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
+
+In order to retrieve a shipping label, a _Shipment_ must be created in the admin panel.
+
+Navigate to the _New Shipment_ page, select the items to ship and check the _Create Shipping Label_ shipment option.
+
+```
+Sales → Orders → View → Ship
+```
+
+![en__new_shipment](uploads/f4dc5ccb2f1b5679a32a3ca7f1b5b4e3/en__new_shipment.png)
+
+When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. This form allows to allocate the shipment's items to packages (shipping boxes) and specify package parameters.
+
+![en__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
+
+The DHL packaging popup is prefilled with default values from the catalog and store configuration. If everything is set up properly, the shipping label is just one click away: Review the package parameters and submit using the _Create Shipping Label_ button.
+
+For domestic shipments, the most important parameters are
+* item weight
+* package tare weight
+* package dimensions (optional)
+
+The item weight can be managed in the product catalog:
+
+```
+Catalog → Products → Edit → Weight
+```
+
+Package weight and dimensions can be configured in the module configuration:
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration → General Settings → My Own Packages
+```
 
 ### How to create a shipping label with customs declaration
 
