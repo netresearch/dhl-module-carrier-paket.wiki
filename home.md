@@ -235,7 +235,7 @@ Sales → Shipments → View
 Sales → Orders → View → Shipments → View
 ```
 
-![en__print_shipping_label](uploads/3f7b5237e748a4ce637b1909768467b0/en__print_shipping_label.png)
+![en__print_shipping_label](uploads/0ea4af87d1f3ff0f64d2e741c0d797d4/en__print_shipping_label.png)
 
 To access the shipping labels for multiple shipments at once
 * navigate to the orders or shipments grid listing,
