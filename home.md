@@ -165,6 +165,8 @@ When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. Th
 
 ![en__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
 
+Note that item allocation to different packages will result in multiple shipping labels with no reference to each other. Multi-colli shipments are currently not supported by DHL Paket.
+
 The DHL packaging popup is prefilled with default values from the catalog and store configuration. If everything is set up properly, the shipping label is just one click away: Review the package parameters and submit using the _Create Shipping Label_ button.
 
 For domestic shipments, the most important parameters are
