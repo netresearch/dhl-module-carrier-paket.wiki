@@ -226,8 +226,33 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → 
 
 ### How to access shipping labels
 
-Shipment view
-Mass action orders / shipments listing
+Successfully retrieved shipping label PDFs can be accessed either individually per shipment or combined for multiple shipments.
+
+To access an individual shipment's labels, go to the shipment details page and press the _Print Shipping Label_ button in the _Shipping and Tracking Information_ section.
+
+```
+Sales → Shipments → View
+Sales → Orders → View → Shipments → View
+```
+
+![en__print_shipping_label](uploads/3f7b5237e748a4ce637b1909768467b0/en__print_shipping_label.png)
+
+To access the shipping labels for multiple shipments at once
+* navigate to the orders or shipments grid listing,
+* select the orders or shipments to print the labels for and
+* execute the _Print Shipping Labels_ mass action.
+
+```
+Sales → Shipments
+```
+
+![en__shipments_grid_mass_print](uploads/438afb28296543c88eb26f4a45f3f730/en__shipments_grid_mass_print.png)
+
+```
+Sales → Orders
+```
+
+![en__orders_grid_mass_print](uploads/cb42d98987a5f909f1970147361a2ba0/en__orders_grid_mass_print.png)
 
 ### How to offer value-added services
 
