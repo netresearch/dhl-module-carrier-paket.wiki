@@ -188,9 +188,41 @@ Stores → Configuration → Sales → DHL Shipping Solutions → General Config
 
 ### How to create a shipping label with customs declaration
 
-Explain product attributes (hs code, export description). Explain config settings used as export defaults.
+Creating a cross-border shipment is similar to [domestic shipments](#how-to-create-a-domestic-shipping-label). When a shipment requires a customs declaration, then the DHL packaging popup displays additional form fields: 
 
-Explain that multi-package shipments end up as separate labels with no reference to each other (no multi-colli support).
+* item customs value
+* item export description
+* tarriff number (HS code)
+* country of origin
+* package customs value
+* package description
+* terms of trade
+* content type
+* additional fee
+* place of committal
+* permit number
+* attestation number
+* electronic export notification
+
+![en__packaging_popup_customs](uploads/ddfaf41a193cc6a4354c3a0c630e4fd9/en__packaging_popup_customs.png)
+
+The additional parameters are prefilled with default values from the catalog and store configuration:
+
+* Customs values are derived from the catalog prices and tax configuration.
+* Export description, HS code and country of origin can be managed in the product catalog.
+* The package description and customs value are derived from the individual items.
+* The remaining parameters can be configured in the module configuration.
+
+```
+Catalog → Products → Edit →  DHL Item Description
+Catalog → Products → Edit →  DHL Tariff Number (HS Code)
+Catalog → Products → Edit →  Country of Manufacture
+```
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration → Shipment Defaults
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → Shipment Defaults
+```
 
 ### How to access shipping labels
 
