@@ -143,6 +143,8 @@ The payment methods marked as _Cash on Delivery_ will automatically be disabled 
 * is not supported in the customer destination country or
 * incompatible value-added services are selected.
 
+Note that orders with CoD payment cannot be split into multiple partial shipments.
+
 ### How to create a domestic shipping label
 
 Explain packaging popup, how to get there, what package and item options are. Explain where defaults come from, e.g. weight from catalog, package dimensions from module configuration.
