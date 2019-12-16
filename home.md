@@ -302,16 +302,16 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → 
 
 The DHL Paket extension for Magento® 2 enables consumers and merchants to track delivery progress directly within the application. The tracking popup can be accessed through the following paths:
 
-* Merchant:
-  * Sales → Orders → View → Shipping & Handling Information Section → Track Order
-  * Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → Track this shipment
-  * Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]
-  * Sales → Shipments → View → Shipping and Tracking Information Section → Track this shipment
-  * Sales → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]
+* Admin panel users:
+  * `Sales → Orders → View → Shipping & Handling Information Section → Track Order`
+  * `Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → Track this shipment`
+  * `Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]`
+  * `Sales → Shipments → View → Shipping and Tracking Information Section → Track this shipment`
+  * `Sales → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]`
 * Registered users:
-  * My Account → My Orders → Order Shipments → Track All Shipments
-  * My Account → My Orders → Order Shipments → Track this shipment
-  * My Account → My Orders → Order Shipments → [Tracking Number]
+  * `My Account → My Orders → Order Shipments → Track All Shipments`
+  * `My Account → My Orders → Order Shipments → Track this shipment`
+  * `My Account → My Orders → Order Shipments → [Tracking Number]`
 * Guests:
   * Orders and Returns → Order Shipments → Track All Shipments
   * Orders and Returns → Order Shipments → Track this shipment
@@ -321,7 +321,17 @@ If a tracking history is available, tracking events will be displayed in the pop
 
 ### How to batch process shipments
 
-Explain mass action and cron, the difference between them.
+Creating shipments manually can be too time-consuming or cumbersome for merchants with a high shipment volume. To solve this problem, the DHL Paket extension for Magento® 2 allows to batch process shipments either manually or fully automated.
+
+Both variants require product attributes and module configuration defaults (additional services, customs settings, etc.) to be properly set. Shipments that require merchant interaction (e.g. because item weight is not configured in catalog) cannot be bulk-processed.
+
+To process a list of orders manually, navigate to the orders listing, select orders to process, and use the _Create Shipments_ mass action.
+
+![en__orders_grid_mass_create](uploads/52129a3656f3ad2170e843f3c3a1a02b/en__orders_grid_mass_create.png)
+
+To process all pending orders automatically,
+* [set up cron](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) and
+* configure automated shipping label processing via `Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration → General Settings → Bulk / Cron Settings`.
 
 ### How to cancel a shipment
 
