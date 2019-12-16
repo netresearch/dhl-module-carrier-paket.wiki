@@ -256,17 +256,27 @@ Sales → Orders
 
 ### How to offer value-added services
 
-Describe necessary module configuration changes for
+DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The DHL Paket extension for Magento® 2 enables merchants to offer these services to the consumer via module configuration.
 
-* Preferred Location, Preferred Neighbour
-* Preferred Day, Preferred Time with fees and drop-off day configuration
-* Parcel Announcement with email address transmission
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → Shipping Services in Checkout → Additional Services
+```
 
-Explain that these services cannot be booked with admin orders and that they can only be deselected, not changed in packaging popup.
+The _Parcel Announcement_ service allows customers to request parcel notification updates by transmitting their email address to DHL. The _Preferred Location_ and _Preferred Neighbor_ services allow customers to declare an alternate storage place for their delivery.
+
+![en__value_added_services](uploads/bc45385b924593e7acc4708f945f738a/en__value_added_services.png)
+
+The _Preferred Day_ and _Preferred Time_ services allow consumers to specify a time slot for their delivery. These services have extra costs which can be added to the consumer's order amount. If additional charges are specified, then these will show up as separate position in the order totals.
+
+![en__service_surcharge](uploads/72c90bf42a06bcfbb01c61da688ea0d3/en__service_surcharge.png)
+
+Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, then the consumer's selection can only be deselected. It is not possible to alter the selected value.
 
 ### How to offer pickup location deliveries
 
 Module configuration, explain that OpenStreetMaps is utilized. Explain that Paketshops are not supported. Explain that a Postnumber is required for Packstation delivery.
+
+❗ Add section once DHLGW-557 is merged.
 
 ### How to book additional services
 
