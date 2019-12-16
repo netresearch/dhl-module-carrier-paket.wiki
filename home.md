@@ -289,7 +289,7 @@ Besides the consumer-facing value-added services, the DHL Paket extension for Ma
 
 When creating a shipping label via packaging popup, merchants can select which services to book with a shipment.
 
-![en__additional_services](uploads/651c6c32e92b27d72bc1388e5ac9e578/en__additional_services.png)
+![en__additional_services](uploads/a91a8fbf16cf5044f245d00b97be3704/en__additional_services.png)
 
 To simplify recurring selection of services, defaults can be configured in module configuration.
 
