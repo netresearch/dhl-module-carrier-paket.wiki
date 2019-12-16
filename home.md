@@ -305,6 +305,10 @@ Explain that the M2 order endpoint is extended by checkout selection and DHL shi
 
 Explain difference between return shipment (Beilegeretoure) and online return. Explain difference between CE and EE integrations. Mention the _Sales → Sales → RMA Settings_ configuration. Explain the difference between PDF label and QR code.
 
+## Data Privacy
+
+Describe which data is sent to DHL (esp. email address for parcel announcement and postfiliale delivery services) and which data is persisted besides the in addition to the Magento schema (esp. recipient street, preferred neighbour).
+
 ## Troubleshooting
 
 Explain how to edit a shipping address that was not properly split into street name and number.
