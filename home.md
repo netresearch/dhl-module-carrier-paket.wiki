@@ -264,11 +264,9 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → 
 
 The _Parcel Announcement_ service allows customers to request parcel notification updates by transmitting their email address to DHL. The _Preferred Location_ and _Preferred Neighbor_ services allow customers to declare an alternate storage place for their delivery.
 
-![en__value_added_services](uploads/bc45385b924593e7acc4708f945f738a/en__value_added_services.png)
-
 The _Preferred Day_ and _Preferred Time_ services allow consumers to specify a time slot for their delivery. These services have extra costs which can be added to the consumer's order amount. If additional charges are specified, then these will show up as separate position in the order totals.
 
-![en__service_surcharge](uploads/72c90bf42a06bcfbb01c61da688ea0d3/en__service_surcharge.png)
+![en__service_surcharge](uploads/66e367dfa235f70999430920502ca9d6/en__service_surcharge.png)
 
 Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, then the consumer's selection can only be deselected. It is not possible to alter the selected value.
 
@@ -280,18 +278,45 @@ Module configuration, explain that OpenStreetMaps is utilized. Explain that Pake
 
 ### How to book additional services
 
-Module configuration, short explanation of service
+Besides the consumer-facing value-added services, the DHL Paket extension for Magento® 2 enables merchants to book [additional services for their shipments](https://www.dhl.de/en/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html):
 
-* Print Only If Codeable
+* Routing Validation
 * Visual Check of Age
 * Return Shipment
 * Additional Insurance
 * Bulky Goods
-* Parcel Outlet Routing
+* Retail Outlet Routing
+
+When creating a shipping label via packaging popup, merchants can select which services to book with a shipment.
+
+![en__additional_services](uploads/651c6c32e92b27d72bc1388e5ac9e578/en__additional_services.png)
+
+To simplify recurring selection of services, defaults can be configured in module configuration.
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → Shipment Defaults → Additional Services
+```
 
 ### How to track a shipment
 
-Explain how to access tracking history with a customer account, as guest, as admin panel user.
+The DHL Paket extension for Magento® 2 enables consumers and merchants to track delivery progress directly within the application. The tracking popup can be accessed through the following paths:
+
+* Merchant:
+  * Sales → Orders → View → Shipping & Handling Information Section → Track Order
+  * Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → Track this shipment
+  * Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]
+  * Sales → Shipments → View → Shipping and Tracking Information Section → Track this shipment
+  * Sales → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]
+* Registered users:
+  * My Account → My Orders → Order Shipments → Track All Shipments
+  * My Account → My Orders → Order Shipments → Track this shipment
+  * My Account → My Orders → Order Shipments → [Tracking Number]
+* Guests:
+  * Orders and Returns → Order Shipments → Track All Shipments
+  * Orders and Returns → Order Shipments → Track this shipment
+  * Orders and Returns → Order Shipments → [Tracking Number]
+
+If a tracking history is available, tracking events will be displayed in the popup. Otherwise (e.g. because the shipping label was created but not yet scanned/processed by DHL Paket), an external link to the DHL track&trace portal will be shown.
 
 ### How to batch process shipments
 
