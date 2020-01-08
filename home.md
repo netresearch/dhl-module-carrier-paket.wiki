@@ -335,7 +335,16 @@ To process all pending orders automatically,
 
 ### How to cancel a shipment
 
-Explain why it is necessary to cancel shipments (manifestation). Explain where shipments can be cancelled. Explain that multi-package shipments' labels can only be cancelled together, not individually.
+Labels created at the DHL Paket web service are liable for costs as soon as they are manifested – no matter if they end up being used or not. The shipment manifestation happens automatically on a daily basis at the DHL business customer portal.
+
+As long as shipment orders are not manifested, they can be cancelled at no charge. To cancel a shipment's labels, go to the shipment details page and press the *Cancel Labels* button in the main actions toolbar.
+
+```
+Sales → Shipments → View
+Sales → Orders → View → Shipments → View
+```
+
+All DHL Paket labels created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento does not allow to recreate them individually.
 
 ### How to review orders' fulfillment status
 
