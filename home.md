@@ -357,7 +357,7 @@ The Magento order status does not reflect whether or not a shipping label was cr
 
 To display the label status column, enable it in the *Columns* grid action.
 
-![en__orders_grid_label_status_column](uploads/4a46f970e3f4eb6f0997087e9fd04e1b/en__orders_grid_label_status_column.png)
+![en__orders_grid_label_status_column](uploads/440fdff277935e664fbc3acede68cda3/en__orders_grid_label_status_column.png)
 
 To search for particular statuses, select them in the *Filters* grid action.
 
