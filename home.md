@@ -348,9 +348,20 @@ All DHL Paket labels created for this shipment will be cancelled and removed. It
 
 ### How to review orders' fulfillment status
 
-Explain that there is no distinction between "shipment created" and "label created" in Magento order statuses.
-Explain that a column "label status" can be enabled in orders grid.
-Explain how to view all orders that require action (pending, partially, failed filter)
+The Magento order status does not reflect whether or not a shipping label was created for an order. To overcome this, the DHL Paket extension for Magento® 2 introduces a separate *DHL Label Status* column to the orders listing:
+
+* *Pending*: Shipping labels for the order were either cancelled or not yet created.
+* *Partial*: Shipping labels were successfully created for some order items.
+* *Processed*: Shipping labels were successfully created for all order items.
+* *Failed*: Shipping labels were requested but not successfully created.
+
+To display the label status column, enable it in the *Columns* grid action.
+
+![en__orders_grid_label_status_column](uploads/4a46f970e3f4eb6f0997087e9fd04e1b/en__orders_grid_label_status_column.png)
+
+To search for particular statuses, select them in the *Filters* grid action.
+
+![en__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
 
 ### How to export shipment data
 
