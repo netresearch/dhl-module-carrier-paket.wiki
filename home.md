@@ -408,7 +408,59 @@ Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevan
 
 ### How to offer return shipments
 
-Explain difference between return shipment (Beilegeretoure) and online return. Explain difference between CE and EE integrations. Mention the _Sales → Sales → RMA Settings_ configuration. Explain the difference between PDF label and QR code.
+The DHL Paket extension for Magento® 2 enables merchants and consumers to create return shipment labels, either together with the regular shipping label or on demand.
+
+❗ To use the returns feature in production, the DHL business customer account contract must include the *Returns* feature as well as a billing number for the *Returns* shipping product.
+
+#### Enclosed Return Label
+
+A return shipment label can be requested together with the regular shipping label. This can be achieved per shipment in packaging popup or by default via module configuration.
+
+To book a return shipment label individually per shipment, select the _Return Shipment_ service in packaging popup.
+
+![en__enclosed_return_label_service_selection](uploads/0c963598870d26e0f17a7ac038953839/en__enclosed_return_label_service_selection.png)
+
+To book a return shipment label by default with bulk-processed shipments, select the _Return Shipment_ service in module configuration.
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → Shipment Defaults → Additional Services → Use Return Shipment Service: Yes
+```
+
+![en__enclosed_return_label_default_setting](uploads/12864ca0815e9c86ab13702464fe37d4/en__enclosed_return_label_default_setting.png)
+
+The return shipment label will be available as additional page in the label PDF and can be [printed](#how-to-access-shipping-labels) and enclosed with the shipping box.
+
+#### On Demand Returns
+
+A return shipment label can be created on demand by merchants or consumers after a shipment was created. This option integrates with the native RMA feature on Magento Commerce (formerly Enterprise Edition) but is also available on Magento Open Source (formerly Community Edition). The difference between both platforms is that Magento Commerce allows to authorize a return first while on Magento Open Source the consumer can create a return shipment label anytime with no prior authorization. An on-demand return shipment label can be created with DHL Paket no matter which carrier delivered the original parcel.
+
+Both platform editions require the *DHL Paket Returns* feature to be enabled and account credentials to be configured:
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket Returns
+```
+
+On Magento Open Source, return shipment labels can be created from the order view page in customer account.
+
+```
+My Account → My Orders → View Order → Create Return Label
+Orders and Returns → Submit Order Data →  Create Return Label (Guest)
+```
+
+![en__ondemand_return_button_guest](uploads/c070ea130b12d8cc41abdaa73913e646/en__ondemand_return_button_guest.png)
+
+A form opens when clicking the link to review the sender address and select items to return. On form submission, a new page opens with the return shipment label PDF and (in case of domestic shipments) a QR code image. The QR code image can be used to have the label printed by a courier or a drop-off location when handing over the return shipment.
+
+![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
+
+The same process is available to consumers on Magento Commerce if the native RMA feature is disabled for store front.
+
+```
+Stores → Configuration → Sales → Sales → RMA Settings → Enable RMA on Storefront: No
+```
+
+Otherwise if enabled, the native RMA process requires consumers to request a return which can then be authorized or declined by the merchant. Refer to the [Magento Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html) for more information about the native RMA process.
+
 
 ## Data Privacy
 
