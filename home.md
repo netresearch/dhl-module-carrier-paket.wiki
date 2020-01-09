@@ -365,7 +365,46 @@ To search for particular statuses, select them in the *Filters* grid action.
 
 ### How to export shipment data
 
-Explain that the M2 order endpoint is extended by checkout selection and DHL shipping defaults.
+The DHL Paket extension for Magento® 2 collects various data for shipping fulfillment that is not part of the default Magento data schema:
+
+* Package options: container presets, customs values
+* Item options: additional product attributes, customs values
+* Service options: value-added services, incl. service charges
+
+This data is collected from various sources during the order and fulfillment process:
+
+* user input in checkout
+* catalog data
+* user input in admin panel
+* module configuration
+
+In order to enable third-party systems to fulfill shipments, the DHL Paket extension for Magento® 2 extends the schema of the Magento order.
+
+Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevant for shipping fulfillment can be found in the following fields:
+
+* `extension_attributes.shipping_assignments.shipping.`
+  * `address.extension_attributes.`
+    * `dhlgw_street_name`: The name part of the shipping street
+    * `dhlgw_street_number`: The number part of the shipping street
+    * `dhlgw_street_supplement`: Additional street address information
+  * `total.extension_attributes.`
+    * `dhlgw_additional_fee`: The net service charge amount in the store currency
+    * `dhlgw_additional_fee_incl_tax`: The gross service charge amount in the store currency
+    * `base_dhlgw_additional_fee`: The net service charge amount in the base currency
+    * `base_dhlgw_additional_fee_incl_tax`: The gross service charge amount in the base currency
+  * `extension_attributes.`
+    * `dhlgw_shipping_options.package`: Properties describing the shipping box, e.g. weight, dimensions, shipping product to use
+    * `dhlgw_shipping_options.services`: Features and services to be booked with the shipment order, e.g. Cash on Delivery, Additional Insurance
+* `extension_attributes.shipping_assignments.items[].`
+  * `extension_attributes.`
+    * `dhlgw_country_of_manufacture`: The product's country of manufacture
+    * `dhlgw_dg_category`: The product's dangerous goods category
+    * `dhlgw_tariff_number`: The product's HS code
+    * `dhlgw_export_description`: The product's customs description
+* `extension_attributes.item_applied_taxes[type=dhlgw_fee].applied_taxes[].`
+  * `percent`: tax percentage applied on service charges
+  * `amount`: tax amount applied on service charges in the store currency
+  * `base_amount`: tax amount applied on service charges in the base currency
 
 ### How to offer return shipments
 
