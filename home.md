@@ -464,7 +464,22 @@ Otherwise if enabled, the native RMA process requires consumers to request a ret
 
 ## Data Privacy
 
-Describe which data is sent to DHL (esp. email address for parcel announcement and postfiliale delivery services) and which data is persisted besides the in addition to the Magento schema (esp. recipient street, preferred neighbour).
+The DHL Paket extension for Magento® 2 sends consumer data to the DHL web services for shipping fulfillment:
+
+* In order to determine possible value-added services in checkout, the consumer's **postal code** is sent to the DHL Parcel Management API.
+* In order to book a shipping label in admin panel, the consumer's **shipping address** is sent to the DHL Business Customer Shipping API.
+* In order to notify the consumer about parcel delivery progress updates if the *Parcel Announcement* service was chosen, the consumer's **email address** is sent to the DHL Business Customer Shipping API .
+* In order to notify the consumer about parcel delivery if the *Pickup Location Delivery* (Packstation or Postfiliale) service was chosen, the consumer's **Postnumber** is sent to the DHL Business Customer Shipping API.
+* In order to notify the consumer about parcel delivery if *Postfiliale* delivery service was chosen and no "Postnumber" was specified, the consumer's **email address** is sent to the DHL Business Customer Shipping API.
+* In order to have the courier deliver the parcel to an alternate location if the *Preferred Neighbour* service was chosen, the **neighbour's address** is sent to the DHL Business Customer Shipping API.
+* In order to book a return shipment label, the consumer's **shipping address** is sent to the DHL Returns API.
+
+In addition to the Magento database schema, the extension stores consumer data in the following database tables:
+
+* `dhlgw_recipient_street`: The `sales_order_address.street` field split into parts (street name, street number, address addition)
+* `dhlgw_quote_address_shipping_option_selection` and `dhlgw_order_address_shipping_option_selection`: value-added service details specified in checkout, e.g.
+  * the consumer's "Postnumber" in case of pickup location delivery or
+  * the neighbour's address in case of preferred neighbour delivery.
 
 ## Troubleshooting
 
