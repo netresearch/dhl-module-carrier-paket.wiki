@@ -127,6 +127,8 @@ In the _Checkout Presentation_ group, select the offline shipping method to be u
 
 DHL Paket offers to collect payment on parcel delivery. The collected amount will be transferred to the default bank account configured in the DHL business customer portal.
 
+#### Set up bank account
+
 ```
 Ship → Administration → Cash on delivery settings
 ```
@@ -138,6 +140,8 @@ To assign incoming payments to orders, a *Reason for Payment* with placeholders 
 ```
 Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → Shipment Defaults → Cash on Delivery Reason for Payment
 ```
+
+#### Assign payment methods
 
 In the module configuration, payment methods must be marked to represent Cash on Delivery (CoD) payment.
 
