@@ -499,13 +499,66 @@ In addition to the Magento database schema, the extension stores consumer data i
 
 ## Troubleshooting
 
-Explain how to edit a shipping address that was not properly split into street name and number.
+The *Label Status* column in orders grid indicates when a label creation failed. This section describes different ways to track down and fix error causes. In case of any questions not answered in this section, please have a look at the [Support Portal (FAQ)](http://dhl.support.netresearch.de/).
 
-Explain that batch error causes are visible in shipment comments / order comment history.
+### Review response messages
 
-Mention that all modules support web service communication logging. Explain log level setting and where to find log files.
+When shipping an order manually through packaging popup, the error cause from the web service response is immediately visible.
 
-Link to FAQ
+![en__error_message_packaging_popup](uploads/8c60988828aecb2d83b785ec63712012/en__error_message_packaging_popup.png)
+
+When shipping through the *Create Shipments* mass action, error causes are displayed if only one of the selected orders failed.
+
+![en__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
+
+When shipping fully automated via cron, error causes are added to the order's comments history if only one of the processed orders failed.
+
+![en__error_message_comments_history](uploads/ed1fab84cbbfdd82cb23a392e2c1003e/en__error_message_comments_history.png)
+
+When multiple errors occur during batch processing, then only a generic error message is shown. Retry failed labels individually to obtain the detailed error cause.
+
+### Review the log files
+
+The DHL Paket extension for Magento® 2 can be configured to log web service communication. Navigate to the module configuration and enable logging.
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → General Settings → Logging: Yes
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → General Settings → Log Level
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket Returns → General Settings → Logging: Yes
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket Returns → General Settings → Log Level
+```
+
+The *Log Level* setting allows to filter the messages by severity:
+
+* Errors: Requests that failed to create a label
+* Warnings: *Errors* + Requests that succeeded to create a label with issues solved at the web service
+* Info: *Errors* + *Warnings* + Requests that succeeded to create a label with no issues
+
+Log files can be found in the Magento log directory:
+* `var/log/dhl_paket.log`
+* `var/log/dhl_paket_returns.log`
+
+### Resolve errors
+
+Once the error cause is known, the input data can be adjusted to successfully create a label. The relevant data sets for shipping label creation are:
+
+* Module configuration
+* Shipping address
+* Shipping options
+
+In **module configuration**, make sure the DHL business customer account data (user, password, EKP) are properly configured. Participation numbers must be set according to the account contract positions. The contract position billing number consists of *EKP*, *Procedure* and *Participation*. Example:
+
+| Billing Number | EKP        | Procedure    | Participation |
+|----------------|------------|--------------|---------------|
+| 22222222220101 | 2222222222 | 01 (V01PAK)  | 01            |
+| 22222222225302 | 2222222222 | 53 (V53WPAK) | 02            |
+| 22222222220703 | 2222222222 | 07 (V07PAK)  | 03            |
+
+The consumer's **shipping address** can be edited in the order's *Address Information* section. Editing the address will trigger a mechanism to split the street into separate street name and house number fields. If that mechanism fails or does not lead to the desired result, the split address can be edited manually.
+
+![en__address_edit](uploads/a9349aebc4fe1886754f49cb69a3e774/en__address_edit.png)
+
+Shipping options (e.g. wrong weight or invalid service selections) can be corrected by shipping an order manually through the packaging popup.
 
 ## Uninstallation
 
