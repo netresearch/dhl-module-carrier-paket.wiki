@@ -125,25 +125,35 @@ In the _Checkout Presentation_ group, select the offline shipping method to be u
 
 ### How to offer Cash on Delivery
 
-DHL Paket offers to collect payment on parcel delivery. In order to offer the _Cash on Delivery_ (CoD) service to customers, payment methods must be marked to represent CoD.
+DHL Paket offers to collect payment on parcel delivery. The collected amount will be transferred to the **default** bank account configured in the DHL business customer portal.
 
-Navigate to the module's general confguration.
+```
+Ship → Administration → Cash on delivery settings
+```
+
+![en__cod_bank_account](uploads/ca113d05bc5bc8634725254471ea0db2/en__cod_bank_account.png)
+
+To assign incoming payments to orders, a *Reason for Payment* with placeholders can be configured.
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → Shipment Defaults → Cash on Delivery Reason for Payment
+```
+
+In the module configuration, payment methods must be marked to represent Cash on Delivery (CoD) payment.
 
 ```
 Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration
 ```
 
-In the _General Settings_ group, select _Cash on Delivery_ payment methods. If the customer places an order with one of these methods, a CoD indicator will be visible on the shipping label and the courier will collect payment.
+In the _General Settings_ group, select _Cash on Delivery_ payment methods. If the consumer places an order with one of these methods, a CoD indicator will be visible on the shipping label and the courier will collect payment.
 
 ![en__cod_payment_methods](uploads/048c7456af631f87074eac61ab8c5862/en__cod_payment_methods.png)
-
-❗ Add hint to configuration (business customer portal and module) once DHLGW-721 is solved.
 
 The payment methods marked as _Cash on Delivery_ will automatically be disabled in checkout if CoD payment
 * is not supported in the customer destination country or
 * incompatible value-added services are selected.
 
-Note that orders with CoD payment cannot be split into multiple partial shipments.
+❗ Note that orders with CoD payment cannot be split into multiple partial shipments.
 
 ### How to create a domestic shipping label
 
