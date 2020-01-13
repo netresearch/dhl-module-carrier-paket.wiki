@@ -558,7 +558,9 @@ The consumer's **shipping address** can be edited in the order's *Address Inform
 
 ![en__address_edit](uploads/a9349aebc4fe1886754f49cb69a3e774/en__address_edit.png)
 
-Shipping options (e.g. wrong weight or invalid service selections) can be corrected by shipping an order manually through the packaging popup.
+If the shipping label should be booked regardless of address validation failures, deselect the _Print Only If Codeable_ service.
+
+**Shipping options** (e.g. wrong weight or invalid service selections) can be corrected by shipping an order manually through the packaging popup.
 
 ## Uninstallation
 
