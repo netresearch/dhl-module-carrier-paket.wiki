@@ -125,7 +125,7 @@ In the _Checkout Presentation_ group, select the offline shipping method to be u
 
 ### How to offer Cash on Delivery
 
-DHL Paket offers to collect payment on parcel delivery. The collected amount will be transferred to the **default** bank account configured in the DHL business customer portal.
+DHL Paket offers to collect payment on parcel delivery. The collected amount will be transferred to the default bank account configured in the DHL business customer portal.
 
 ```
 Ship → Administration → Cash on delivery settings
