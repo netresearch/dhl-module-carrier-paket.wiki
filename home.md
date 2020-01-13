@@ -137,6 +137,8 @@ Ship → Administration → Cash on delivery settings
 
 To assign incoming payments to orders, a *Reason for Payment* with placeholders can be set in the module configuration.
 
+![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
+
 ```
 Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → Shipment Defaults → Cash on Delivery Reason for Payment
 ```
