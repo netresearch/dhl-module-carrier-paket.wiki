@@ -202,6 +202,14 @@ Package weight and dimensions can be configured in the module configuration:
 Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration → General Settings → My Own Packages
 ```
 
+ℹ If a shipment was already created but no shipping label booked, the packaging popup can also be accessed from the shipment details page:
+
+```
+Sales → Shipments → View → Shipping and Tracking Information → Create Shipping Label...
+Sales → Orders → View → Shipments → View → Shipping and Tracking Information → Create Shipping Label...
+```
+
+
 ### How to create a shipping label with customs declaration
 
 Creating a cross-border shipment is similar to [domestic shipments](#how-to-create-a-domestic-shipping-label). When a shipment requires a customs declaration, then the DHL packaging popup displays additional form fields: 
