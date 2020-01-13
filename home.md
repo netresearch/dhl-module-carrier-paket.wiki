@@ -517,7 +517,7 @@ When shipping fully automated via cron, error causes are added to the order's co
 
 When multiple errors occur during batch processing, then only a generic error message is shown. Retry failed labels individually to obtain the detailed error cause.
 
-### Review the log files
+### Review log files
 
 The DHL Paket extension for Magento® 2 can be configured to log web service communication. Navigate to the module configuration and enable logging.
 
