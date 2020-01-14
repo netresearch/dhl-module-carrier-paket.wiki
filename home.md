@@ -302,7 +302,7 @@ The DHL Paket extension for Magento® 2 enables consumers to choose a parcel pic
 
 ![en__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
 
-To offer pickup location delivery to consumers, configure a MapBox API token for the OpenStreetMap rendering and enable the service in module configuration.
+To offer pickup location delivery to consumers, configure a [MapBox API token](https://account.mapbox.com/access-tokens) for the OpenStreetMap rendering and enable the service in module configuration.
 
 ```
 Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration → Location Finder Settings → MapBox API Token
