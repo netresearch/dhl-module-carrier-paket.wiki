@@ -143,6 +143,8 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → 
 
 ![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
 
+❗ The DHL Paket web service accepts maximum 70 characters. Choose a template that is unlikely to exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
+
 #### Assign payment methods
 
 In the module configuration, payment methods must be marked to represent Cash on Delivery (CoD) payment.
