@@ -298,9 +298,20 @@ Value-added services are only available for consumers in checkout. They cannot b
 
 ### How to offer pickup location deliveries
 
-Module configuration, explain that OpenStreetMaps is utilized. Explain that Paketshops are not supported. Explain that a Postnumber is required for Packstation delivery.
+The DHL Paket extension for Magento® 2 enables consumers to choose a parcel pickup location for delivery. In checkout, a map allows to search for locations where the parcel should be delivered to instead of the regular shipping address.
 
-❗ Add section once DHLGW-557 is merged.
+![en__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
+
+To offer pickup location delivery to consumers, configure a MapBox API token for the OpenStreetMap rendering and enable the service in module configuration.
+
+```
+Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration → Location Finder Settings → MapBox API Token
+Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → Shipping Services in Checkout → Additional Services → Offer Parcel Station Delivery
+```
+
+DHL Paket supports two types of pickup locations for shipping label creation: *DHL Packstation* and *DHL Postfiliale*. The *Paketshop* type is therefore not available for selection on the map.
+
+Consumers must provide a *Postnumber* (DHL user account number) when Packstation delivery is selected. For Postfiliale deliveries, an email address is sufficient.
 
 ### How to book additional services
 
