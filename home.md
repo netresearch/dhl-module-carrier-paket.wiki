@@ -1,4 +1,4 @@
-DHL Paket for Magento® 2
+DHL Shipping Solutions for Magento® 2
 
 [[_TOC_]]
 
