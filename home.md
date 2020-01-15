@@ -143,7 +143,7 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → 
 
 ![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
 
-❗ The DHL Paket web service accepts maximum 70 characters. Choose a template that is unlikely to exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
+Note that the DHL Paket web service accepts maximum 70 characters. Choose a template that is unlikely to exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
 
 #### Assign payment methods
 
@@ -585,4 +585,9 @@ If the shipping label should be booked regardless of address validation failures
 
 ## Uninstallation
 
-Describe how to remove the extension entirely from the installation. Explain that module data must be removed before removing the metapackage/module sources. If modules must be removed in a certain order, mention it here.
+Uninstalling the DHL Paket extension for Magento® 2 consists of two steps: removing data from the database and removing files from the project:
+
+```
+./bin/magento module:uninstall --remove-data Dhl_Paket Dhl_PaketReturns Dhl_UnifiedTracking Dhl_Ui Dhl_ShippingCore
+composer remove dhl/shipping-solutions
+```
