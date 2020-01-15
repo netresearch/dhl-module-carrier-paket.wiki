@@ -6,13 +6,11 @@ DHL Shipping Solutions for Magento® 2
 
 The DHL Shipping Solutions extension for Magento® 2 enables merchants shipping from Germany to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
 
-❗ update package name once available.
-
 ## Installation
 
-The DHL Shipping Solutions extension for Magento® 2 consists of multiple packages. As an integrator, you acquired the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) from the [Magento Marketplace](https://marketplace.magento.com/) which defines the composition of required packages. Proceed with the [installation via Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
+The DHL Shipping Solutions extension for Magento® 2 consists of multiple packages. As an integrator, you acquired the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` from the [Magento Marketplace](https://marketplace.magento.com/) which defines the composition of required packages. Proceed with the [installation via Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
 
-❗ add link to marketplace page and metapackage name once available.
+❗ add link to marketplace page once available.
 
 ## Migration from DHL Shipping
 
@@ -115,8 +113,6 @@ Navigate to the _DHL Paket_ shipping method configuration.
 Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket
 ```
 
-❗ update config group name once available.
-
 In the _General Settings_ group, set the shipping method _enabled_. Note that this only controls the shipping method availability. Features succeeding order placement (e.g. shipment processing or tracking history) are available regardless of this setting.
 
 In the _Checkout Presentation_ group, select the offline shipping method to be used for rates calculation. When _Flat Rate_ was configured, select it here. If desired, the display name can also be changed.
@@ -143,7 +139,7 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → 
 
 ![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
 
-Note that the DHL Paket web service accepts maximum 70 characters. Choose a template that is unlikely to exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
+ℹ Note that the DHL Paket web service accepts maximum 70 characters. Choose a template that is unlikely to exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
 
 #### Assign payment methods
 
@@ -161,7 +157,7 @@ The payment methods marked as _Cash on Delivery_ will automatically be disabled 
 * is not supported in the customer destination country or
 * incompatible value-added services are selected.
 
-❗ Note that orders with CoD payment cannot be split into multiple partial shipments.
+ℹ Note that orders with CoD payment cannot be split into multiple partial shipments.
 
 ### How to create a domestic shipping label
 
@@ -183,7 +179,7 @@ When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. Th
 
 ![en__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
 
-Note that item allocation to different packages will result in multiple shipping labels with no reference to each other. Multi-colli shipments are currently not supported by DHL Paket.
+ℹ Note that item allocation to different packages will result in multiple shipping labels with no reference to each other. Multi-colli shipments are currently not supported by DHL Paket.
 
 The DHL packaging popup is prefilled with default values from the catalog and store configuration. If everything is set up properly, the shipping label is just one click away: Review the package parameters and submit using the _Create Shipping Label_ button.
 
