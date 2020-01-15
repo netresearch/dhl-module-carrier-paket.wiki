@@ -443,7 +443,7 @@ Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevan
 
 The DHL Shipping Solutions extension for Magento® 2 enables merchants and consumers to create return shipment labels, either together with the regular shipping label or on demand.
 
-❗ To use the returns feature in production, the DHL business customer account contract must include the *Returns* feature as well as a billing number for the *Returns* shipping product.
+ℹ To use the returns feature in production, the DHL business customer account contract must include the *Returns* feature as well as a billing number for the *Returns* shipping product.
 
 #### Enclosed Return Label
 
