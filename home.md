@@ -12,7 +12,7 @@ The DHL Shipping Solutions extension for Magento® 2 consists of multiple packag
 
 ❗ add link to marketplace page once available.
 
-## Migration from previous DHL Shipping
+## Migration from previous "DHL Shipping" extension
 
 If you are upgrading from [DHL Shipping for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install the new DHL Shipping Solutions **before** uninstalling the old DHL Shipping extension. Having both extensions installed in parallel has the following advantages:
 * Product attributes are migrated automatically
@@ -29,7 +29,11 @@ The [previous DHL Shipping extension](https://marketplace.magento.com/dhl-module
 * DHL Item Description
 * Dangerous Goods Category
 
-These attributes' values are automatically copied during installation to new DHL Shipping Solutions product attributes. This can be repeated manually after installation by running the command `./bin/magento dhlgw:migrate-attributes`.
+These attributes' values are automatically copied during installation to new DHL Shipping Solutions product attributes. This can be repeated manually after installation using the Magento CLI:
+
+```bash
+php ./bin/magento dhlgw:migrate-attribute
+```
 
 ### Enable for Checkout
 
@@ -49,7 +53,7 @@ To prepare DHL Shipping Solutions for checkout, follow the [How to check out wit
 
 ### Order fulfillment
 
-Both extensions ([the old DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) and the newer DHL Shipping solutions) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Shipping orders with the DHL Shipping *Solutions* extension or vice versa.
+Both extensions ([the old DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) and the newer DHL Shipping Solutions) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Shipping orders with the DHL Shipping *Solutions* extension or vice versa.
 
 As long as [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html) is installed, shipping labels for it's orders can still be retrieved.
 
@@ -308,7 +312,7 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → 
 
 DHL Paket supports two types of pickup locations for shipping label creation: *DHL Packstation* and *DHL Postfiliale* (post office). The *Paketshop* type is not supported and therefore not available on the map.
 
-Consumers must provide a *Postnumber* (DHL user account number) when *Packstation* delivery is selected. For *Postfiliale* (post office) deliveries, an email address is sufficient.
+Consumers must provide a *Post number* (DHL user account number) when *Packstation* delivery is selected. For *Postfiliale* (post office) deliveries, an email address is sufficient.
 
 ### How to book additional services
 
@@ -355,7 +359,7 @@ If a tracking history is available, tracking events will be displayed in the pop
 
 ### How to batch process shipments (mass-action)
 
-Creating shipments manually can be time-consuming or cumbersome for merchants with a high shipment volume. To solve this problem, the DHL Shipping Solutions extension allows batch processing shipments either manually or fully automated.
+Creating shipments manually can be time-consuming for merchants with a high shipment volume. To solve this problem, the DHL Shipping Solutions extension allows batch processing shipments either manually or fully automated.
 
 Both variants require product attributes and module configuration defaults (additional services, customs settings, etc.) to be properly set. Shipments that require merchant interaction (e.g. because item weight is not configured in the catalog) cannot be mass-processed.
 
@@ -384,7 +388,7 @@ All DHL Paket labels created for this shipment will be cancelled and removed. It
 
 ### How to review order fulfillment status
 
-The Magento® order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the DHL Shipping Solutions extension introduces a separate *DHL Label Status* column to the order list. The possibles statuses are:
+The Magento® order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the DHL Shipping Solutions extension introduces a separate *DHL Label Status* column to the order list. The possible statuses are:
 
 * *Pending*: Shipping labels for the order were either cancelled or not yet created.
 * *Partial*: Shipping labels were successfully created for some order items.
@@ -523,7 +527,7 @@ If logging has been enabled, the DHL log files in the Magento® log directory ma
 
 ## Troubleshooting
 
-The *Label Status* column in the order grid indicates when a label creation failed. This section describes different ways to track down and fix error causes. In case of any questions not answered in this section, please have a look at the [Support Portal (FAQ)](http://dhl.support.netresearch.de/).
+The *Label Status* column in the orders grid indicates when a label creation failed. This section describes different ways to track down and fix error causes. In case of any questions not answered in this section, please have a look at the [Support Portal (FAQ)](http://dhl.support.netresearch.de/).
 
 ### Review response messages
 
@@ -570,7 +574,7 @@ Once the error cause is known, the input data can be corrected to successfully c
 * Shipping address
 * Shipping options
 
-In the **module configuration**, make sure the DHL Business Customer account data (user, password, EKP) are properly configured. Participation numbers must be set according to the account contract positions. The contract position billing number consists of *EKP*, *Procedure* and *Participation* Example:
+In the **module configuration**, make sure the DHL Business Customer account data (user, password, EKP) are properly configured. Participation numbers must be set according to the account contract positions. The contract position billing number consists of *EKP*, *Procedure* and *Participation.* Example:
 
 | Billing Number | EKP        | Procedure    | Participation |
 |----------------|------------|--------------|---------------|
