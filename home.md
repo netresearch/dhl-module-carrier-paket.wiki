@@ -1,1 +1,1 @@
-Please see the sub-pages for the German and English documentation.
+Please see the separate pages for the German and English documentation.
