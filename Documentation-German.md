@@ -23,33 +23,33 @@ Sobald die Attribute migriert und alle alten Sendungen verarbeitet wurden, wird 
 
 ### Attribut-Migration
 
-The [previous DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) already introduced the following additional product attributes:
+Die [frühere DHL Shipping Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) hat bereits folgende Produkt-Attribute hinzugefügt:
 
-* Tariff Number (HS Code)
-* DHL Item Description
-* Dangerous Goods Category
+* Tariff Number (Zolltarif, HS Code)
+* DHL Item Description (Artikelbeschreibung)
+* Dangerous Goods Category (Gefahrgut-Kategorie)
 
-These attributes' values are automatically copied during installation to new DHL Shipping Solutions product attributes. This can be repeated manually after installation using the Magento CLI:
+Die Werte dieser bestehenden Attribute werden während der Installation automatisch in die DHL Shipping Solutions Produkt-Attribute kopiert. Dieser Vorgang kann nach der Installation über die Kommandozeileerneut ausgeführt werden:
 
 ```bash
 php ./bin/magento dhlgw:migrate-attribute
 ```
 
-### Enable for Checkout
+### Aktivierung für Checkout
 
-The [previous DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) uses an offline shipping method for rates calculation. This assignment (mapping) is configured here:
-
-```
-Stores → Configuration → Sales → Shipping Methods → DHL Shipping → General Shipping Settings → Shipping Methods for DHL Shipping
-```
-
-To disable [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html), go through all of the selected shipping methods and disable them. For example, if you used Flatrate in conjunction with [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html), do this:
+Die [frühere DHL Shipping-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendet eine Offline-Versandmethode für die Versandkostenberechnung. Die Zuordnung (Mapping) wird hier konfiguriert:
 
 ```
-Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
+Stores → Konfiguration → Verkäufe → Versandarten → DHL Shipping → Allgemeine Versandeinstellungen → Versandarten für DHL Shipping
 ```
 
-To prepare DHL Shipping Solutions for checkout, follow the [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket) documentation section.
+Um [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html) zu deaktivieren, gehen Sie alle ausgewählten Versandmethoden durch und deaktivieren Sie sie. Wenn Sie beispielsweise Flatrate in Verbindung mit [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendet haben, gehen Sie folgendermaßen vor:
+
+```
+Stores → Konfiguration → Verkäufe → Versandarten → Flatrate → Aktiviert: Nein
+```
+
+Um DHL Shipping Solutions für den Checkout einzurichten, befolgen Sie den Abschnitt [Checkout mit DHL über die Shipping Solutions-Extension](#checkout-mit-dhl-über-die-shipping-solutions-extension).
 
 ### Order fulfillment
 
