@@ -49,7 +49,7 @@ To disable [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2
 Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
 ```
 
-To prepare DHL Shipping Solutions for checkout, follow the [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket) documentation section.
+To prepare DHL Shipping Solutions for checkout, follow the section [Checking out with DHL using the Shipping Solutions extension](#checking-out-with-dhl-using-the-shipping-solutions-extension).
 
 ### Order fulfillment
 
