@@ -10,7 +10,7 @@ The DHL Shipping Solutions extension for Magento® 2 enables merchants shipping 
 
 The DHL Shipping Solutions extension for Magento® 2 consists of multiple packages. As an integrator, you acquire the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` from the [Magento® Marketplace](https://marketplace.magento.com/) which defines the composition of required packages. Proceed with the [installation via Magento® Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
 
-❗ add link to marketplace page once available.
+> @TODO ADD LINK TO MARKETPLACE PAGE ONCE AVAILABLE
 
 ## Migration from previous "DHL Shipping" extension
 
@@ -145,7 +145,7 @@ Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket → 
 
 ![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
 
-ℹ Note that the DHL Paket web service accepts a maximum of 70 characters here. Configure the placeholders so that the total length will not exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
+> Note that the DHL Paket web service accepts a maximum of 70 characters here. Configure the placeholders so that the total length will not exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
 
 #### Assign payment methods
 
@@ -163,7 +163,7 @@ The payment methods marked as _Cash on Delivery_ will automatically be disabled 
 * is not supported in the customer destination country, or
 * incompatible value-added services are selected (e.g. delivery to a neighbour).
 
-ℹ Note that orders with CoD payment cannot be split into multiple partial shipments.
+> Note that orders with CoD payment cannot be split into multiple partial shipments.
 
 ### How to create a domestic shipping label
 
@@ -185,7 +185,7 @@ When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. Th
 
 ![en__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
 
-ℹ Note that item allocation to different parcels will result in multiple shipping labels with no reference to each other. So-called *multi-colli* shipments are currently not supported by DHL Paket.
+> Note that item allocation to different parcels will result in multiple shipping labels with no reference to each other. So-called *multi-colli* shipments are currently not supported by DHL Paket.
 
 The DHL packaging popup is prefilled with default values from the catalog (product attributes) and store configuration. If everything is set up properly, the shipping label is just one click away: Review the package parameters and submit using the _Create Shipping Label_ button.
 
@@ -206,7 +206,7 @@ Package weight and dimensions can be configured in the module configuration:
 Stores → Configuration → Sales → DHL Shipping Solutions → General Configuration → General Settings → My Own Packages
 ```
 
-ℹ If a shipment has already been created without booking a DHL shipping label, the packaging popup can also be accessed again from the shipment details page:
+> If a shipment has already been created without booking a DHL shipping label, the packaging popup can also be accessed again from the shipment details page:
 
 ```
 Sales → Shipments → View → Shipping and Tracking Information → Create Shipping Label...
@@ -452,7 +452,7 @@ Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevan
 
 The DHL Shipping Solutions extension enables merchants and consumers to create return shipment labels, either together with the regular shipping label or on demand.
 
-ℹ To use the returns feature in production, the DHL Business Customer account contract must include the *Returns* feature as well as a billing number for the *Returns* shipping product.
+> To use the returns feature in production, the DHL Business Customer account contract must include the *Returns* feature as well as a billing number for the *Returns* shipping product.
 
 #### Enclosed return label
 
