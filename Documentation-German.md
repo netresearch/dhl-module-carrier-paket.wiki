@@ -51,49 +51,49 @@ Stores → Konfiguration → Verkäufe → Versandarten → Flatrate → Aktivie
 
 Um DHL Shipping Solutions für den Checkout einzurichten, befolgen Sie den Abschnitt [Checkout mit DHL über die Shipping Solutions-Extension](#checkout-mit-dhl-über-die-shipping-solutions-extension).
 
-### Order fulfillment
+### Bestellabwicklung
 
-Both extensions ([the old DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) and the newer DHL Shipping Solutions) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Shipping orders with the DHL Shipping *Solutions* extension or vice versa.
+Beide Extensions ([die vorige DHL Shipping-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) und die neuere DHL Shipping Solutions Extension) rufen nur Versandetiketten für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Shipping mit der DHL Shipping *Solutions* Extension zu bearbeiten oder umgekehrt.
 
-As long as [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html) is installed, shipping labels for it's orders can still be retrieved.
+Solange [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist, können die zugehörigen Versandlabel weiterhin abgerufen werden.
 
-## Production Requirements
+## Anforderungen für Produktivbetrieb
 
-The DHL Shipping Solutions extension communicates with DHL Business Customer Shipping web services. The integration can be tested using the extension's sandbox mode.
+Die DHL Shipping Solutions Extension kommuniziert mit den Webservices des DHL Geschäftskundenversands. Die Integration kann im Sandbox-Modus getestet werden.
 
-In order to use the extension in production mode, a DHL Business Customer contract is required. An account with DHL Parcel Germany can be set up using the [DHL registration form](https://www.dhl.de/en/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html).
+Um die Extension im Produktivbetrieb nutzen zu können, ist ein DHL-Geschäftskundenvertrag erforderlich. Ein Konto bei DHL Paket Deutschland kann über das [DHL Registrierungsformular](https://www.dhl.de/de/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html) eingerichtet werden.
 
-The following data is needed to properly configure the extension:
-* User name
-* Password (signature)
-* EKP (account number)
-* Participation numbers
+Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
+* Benutzername
+* Passwort (Signatur)
+* EKP (DHL Kundennummer)
+* Teilnahmenummern
 
 ![en__account_settings](uploads/864c5bcc352728354ecec8ea69b60083/en__account_settings.png)
 
-## Scenarios
+## Szenarios
 
-The following section describes common use-cases of shipping fulfillment. The individual chapters describe common requirements and how to achieve them.
+Im folgenden Abschnitt werden allgemeine Anwendungsfälle für die Versandabwicklung beschrieben. Die einzelnen Kapitel erläutern die Anforderungen und Abläufe.
 
-### Checking out with DHL using the Shipping Solutions extension
+### Checkout mit DHL über die Shipping Solutions Extension
 
-#### Store Configuration
+#### Store-Konfiguration
 
-The DHL Shipping Solutions extension supports shipping from Germany only. It is essential to have the store configuration set up accordingly:
+Die DHL Shipping Solutions Extension unterstützt nur den Versand aus Deutschland. Es ist wichtig, die Store-Konfiguration dementsprechend vorzunehmen:
 
-* `Stores → Configuration → General → General → Store-Information`
+* `Stores → Konfiguration → Allgemein → Allgemein → Store-Information`
   * Store Name
-  * Store Contact Telephone
-* `Stores → Configuration → Sales → Shipping Settings → Origin`
-  * Country (must be Germany)
-  * Region / State
-  * ZIP / Postal Code
-  * City
-  * Street Address
+  * Store Kontakt Telefon
+* `Stores → Konfiguration → Verkäufe → Versandeinstellungen → Ursprung`
+  * Land (muss Deutschland sein)
+  * Region / Bundesland
+  * Postleitzahl
+  * Stadt
+  * Adresse
 
-Note that all addresses must be valid. Data like "test street 123" will not work.
+Beachten Sie, dass alle Adressen gültig sein müssen. Daten wie "Teststr. 123" funktionieren nicht.
 
-#### Rates configuration
+#### Konfiguration der Versandkosten
 
 In order to offer DHL shipping services to customers, at least one shipping method must be configured and linked to DHL Shipping Solutions. To configure a shipping method, navigate to the _Shipping Methods_ section. The following example uses the built-in _Flat Rate_ shipping method.
 
