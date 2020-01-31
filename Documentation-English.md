@@ -55,7 +55,7 @@ To disable [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2
 Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
 ```
 
-To prepare DHL Shipping Solutions for checkout, follow the section [Checking out with DHL using the Shipping Solutions extension](#checking-out-with-dhl-using-the-shipping-solutions-extension).
+To prepare DHL Shipping Solutions for checkout, follow the section [How to check out with DHL using the Shipping Solutions extension](#how-to-check-out-with-dhl-using-the-shipping-solutions-extension).
 
 ### Order fulfillment
 
@@ -85,7 +85,7 @@ The following data is needed to properly configure the extension:
 
 The following section describes common use-cases of shipping fulfillment. The individual chapters describe common requirements and how to achieve them.
 
-### Checking out with DHL using the Shipping Solutions extension
+### How to check out with DHL using the Shipping Solutions extension
 
 #### Store Configuration
 
@@ -133,7 +133,7 @@ In the _Checkout Presentation_ group, select the offline shipping method to be u
 
 ![en__paket_checkout_presentation](uploads/cb4f0a720a53d585d6f79442878b0a66/en__paket_checkout_presentation.png)
 
-### Using Cash on Delivery
+### How to use Cash on Delivery
 
 DHL Paket offers to collect payment on parcel delivery (Cash on Delivery / CoD). The collected amount will be transferred to the default bank account configured in the DHL Business Customer Portal.
 
