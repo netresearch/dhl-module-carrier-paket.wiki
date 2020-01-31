@@ -77,7 +77,7 @@ Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
 * EKP (DHL Kundennummer)
 * Teilnahmenummern
 
-![en__account_settings](uploads/864c5bcc352728354ecec8ea69b60083/en__account_settings.png)
+![de__account_settings](uploads/864c5bcc352728354ecec8ea69b60083/de__account_settings.png)
 
 -----
 
@@ -105,41 +105,41 @@ Beachten Sie, dass alle Adressen gültig sein müssen. Daten wie "Teststr. 123" 
 
 #### Konfiguration der Versandkosten
 
-In order to offer DHL shipping services to customers, at least one shipping method must be configured and linked to DHL Shipping Solutions. To configure a shipping method, navigate to the _Shipping Methods_ section. The following example uses the built-in _Flat Rate_ shipping method.
+Um DHL-Versand für Kunden anbieten zu können, muss mindestens eine Versandmethode konfiguriert und mit DHL Shipping Solutions verknüpft sein. Navigieren Sie zum Konfigurieren einer Versandart zum Abschnitt _Versandarten_. Im folgenden Beispiel wird die integrierte Versandmethode _Flat Rate (Festpreis)_ verwendet.
 
-Navigate to the _Flat Rate_ shipping method configuration:
-
-```
-Stores → Configuration → Sales → Shipping Methods → Flat Rate
-```
-
-The shipping cost is subject to your individual contract. Configure the rates according to the method's capabilities. This sets the shipping price which will be collected from the customer.
-
-Set the display name to be shown in the checkout. Make sure the method itself (in this case *Flat Rate*) is **not enabled**.
-
-![en__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/en__flatrate_settings.png)
-
-#### Module configuration
-
-Navigate to the _DHL Paket_ shipping method configuration.
+Gehen Sie in die Konfiguration der Versandart _Flat Rate_:
 
 ```
-Stores → Configuration → Sales → DHL Shipping Solutions → DHL Paket
+Stores → Konfiguration → Verkäufe → Versandarten → Flat Rate (Festpreis)
 ```
 
-In the _General Settings_ group, enable the shipping method. Note that this only controls the shipping method availability in the checkout. Features succeeding order placement (e.g. shipment processing, tracking history) are available regardless of this setting.
+Die Versandkosten richten sich nach Ihrem individuellen Vertrag. Konfigurieren Sie die Kosten je nach Möglichkeit der Versandart. Hier wird der Versandpreis festgelegt, der dem Kunden berechnet wird.
 
-In the _Checkout Presentation_ group, select the offline shipping method to be used for rates calculation (in this example: _Flat Rate_).
+Tragen Sie einen Namen ein, der dem Kunden im Checkout angezeigt werden soll Stellen Sie sicher, dass die Versandart (hier _Flat Rate_) **nicht aktiviert** ist.
 
-![en__paket_checkout_presentation](uploads/cb4f0a720a53d585d6f79442878b0a66/en__paket_checkout_presentation.png)
+![de__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/de__flatrate_settings.png)
 
-### Using Cash on Delivery
+#### Modulkonfiguration
 
-DHL Paket offers to collect payment on parcel delivery (Cash on Delivery / CoD). The collected amount will be transferred to the default bank account configured in the DHL Business Customer Portal.
+Navigieren Sie in die Konfiguration der Versandart _DHL Paket_:
 
-#### Set up bank account
+```
+Stores → Konfiguration → Verkäufe → DHL Shipping Solutions → DHL Paket
+```
 
-Go to:
+Aktivieren Sie im Abschnitt _Allgemeine Einstellungen_ die Versandart. Beachten Sie, dass dies nur die Verfügbarkeit der Versandart im Checkout steuert. Funktionen, die nach der Auftragserteilung erfolgen (z.B. Versandabwicklung, Nachverfolgung), sind unabhängig von dieser Einstellung verfügbar.
+
+Wählen Sie im Abschnitt  _Checkout Darstellung_ die Offline-Versandart aus, die für die Kostenberechnung verwendet werden soll (in diesem Beispiel: _Flat Rate_).
+
+![de__paket_checkout_presentation](uploads/cb4f0a720a53d585d6f79442878b0a66/de__paket_checkout_presentation.png)
+
+### Nutzung von Nachnahme (Cash on Delivery, CoD)
+
+DHL Paket bietet die Zustellung von Paketsendungen per Nachnahme (Cash on Delivery) an. Der eingezogene Betrag wird auf das im DHL Geschäftskundenportal konfigurierte Standard-Bankkonto überwiesen.
+
+#### Bankkonto einrichten
+
+Gehen Sie in den Abschnitt:
 
 ```
 Ship → Administration → Cash on delivery settings
