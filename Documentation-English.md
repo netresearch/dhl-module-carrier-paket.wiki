@@ -55,11 +55,11 @@ To disable [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2
 Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
 ```
 
-To prepare DHL Shipping for checkout, follow the section [How to check out with DHL using the Shipping Solutions extension](#how-to-check-out-with-dhl-using-the-shipping-solutions-extension).
+To prepare DHL Shipping for checkout, follow the section [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket).
 
 ### Order fulfillment
 
-Both extensions ([the old DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) and the newer DHL Shipping) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Shipping orders with the DHL Shipping *Solutions* extension or vice versa.
+Both extensions ([the old DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) and the newer DHL Shipping) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process old DHL Shipping orders with the new DHL Shipping version or vice versa.
 
 As long as [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html) is installed, shipping labels for it's orders can still be retrieved.
 
@@ -85,7 +85,7 @@ The following data is needed to properly configure the extension:
 
 The following section describes common use-cases of shipping fulfillment. The individual chapters describe common requirements and how to achieve them.
 
-### How to check out with DHL using the Shipping Solutions extension
+### How to check out with DHL Paket
 
 #### Store Configuration
 
