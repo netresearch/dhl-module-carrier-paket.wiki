@@ -394,7 +394,9 @@ Sales → Shipments → View
 Sales → Orders → View → Shipments → View
 ```
 
-All DHL Paket labels created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento® does not allow to recreate them individually.
+If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL Paket labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento® does not allow to recreate them individually.
+
+Note that in the rare case of partial success (i.e. some of the shipment's tracking numbers could be cancelled but others could not) the labels and tracks will still be deleted from the system.
 
 ### How to review order fulfillment status
 
