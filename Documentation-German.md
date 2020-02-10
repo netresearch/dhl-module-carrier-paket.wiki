@@ -139,47 +139,49 @@ DHL Paket bietet die Zustellung von Paketsendungen per Nachnahme (Cash on Delive
 
 #### Bankkonto einrichten
 
-Gehen Sie in den Abschnitt:
+Gehen Sie im DHL Geschäftskundenportal in den Abschnitt:
 
 ```
-Ship → Administration → Cash on delivery settings
+Versenden → Administration → Nachnahmeeinstellungen
 ```
 
-![en__cod_bank_account](uploads/ca113d05bc5bc8634725254471ea0db2/en__cod_bank_account.png)
+![de__cod_bank_account](uploads/ca113d05bc5bc8634725254471ea0db2/en__cod_bank_account.png)
 
-To assign incoming payments to orders, a *Reason for Payment* with placeholders can be set in the module configuration. This information will be visible on the bank account statement.
+Um eingehende Zahlungen den Bestellungen zuordnen zu können, kann in der Modulkonfiguration der *Verwendungszweck* (mit Platzhaltern) eingegeben werden. Diese Informationen erscheinen auf dem Kontoauszug.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Shipment Defaults → Cash on Delivery Reason for Payment
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Verwendungszweck Nachnahmezahlung
 ```
 
-![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
+![de__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
 
 > Note that the DHL Paket web service accepts a maximum of 70 characters here. Configure the placeholders so that the total length will not exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
 
-#### Assign payment methods
+> Beachten Sie, dass der DHL Paket Webservice hier maximal 70 Zeichen akzeptiert. Konfigurieren Sie die Platzhalter so, dass die Gesamtlänge diese Grenze nicht überschreitet. Anderenfalls werden Teile des Verwendungszwecks abgeschnitten.
 
-In the module configuration, the desired payment method(s) must be linked to Cash on Delivery payments. If the customer places an order with one of these methods, a CoD indicator (black triangle) will be visible on the shipping label, and the courier will collect the payment from the recipient.
+#### Zahlarten zuweisen
+
+In der Modulkonfiguration müssen die gewünschten Zahlungsarten mit Nachnahmezahlungen verknüpft sein. Wenn der Kunde eine Bestellung mit einer dieser Zahlarten aufgibt, ist auf dem Versandetikett ein Nachnahme-Indikator (schwarzes Dreieck) zu sehen, und der Zusteller holt die Zahlung beim Empfänger ab.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → General Configuration
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration 
 ```
 
-In the _General Settings_ group, select your desired _Cash on Delivery_ payment methods.
+Wählen Sie im Abschnitt _Allgemeinen Einstellungen_ die Zahlarten für Nachnahmezahlungen aus.
 
-![en__cod_payment_methods](uploads/048c7456af631f87074eac61ab8c5862/en__cod_payment_methods.png)
+![de__cod_payment_methods](uploads/048c7456af631f87074eac61ab8c5862/en__cod_payment_methods.png)
 
-The payment methods marked as _Cash on Delivery_ will automatically be disabled in checkout if CoD payment
-* is not supported in the customer destination country, or
-* incompatible value-added services are selected (e.g. delivery to a neighbour).
+Zahlarten, die hier mit Nachnahme verknüpft wurde, werden im Checkout automatisch ausgeblendet, wenn:
+* Nachnahmezahlungen für das Zielland nicht verfügbar sind, oder
+* Services gewählt wurde, die mit Nachnahme nicht kompatibel sind (z.B. Zustellung an Nachbarn)
 
-> Note that orders with CoD payment cannot be split into multiple partial shipments.
+> Beachten Sie, dass Nachnahmesendungen nicht in mehrere Teilsendungen (Partial Shipments) aufgeteilt werden können.
 
 ### How to create a domestic shipping label
 
 When the [rates configuration](#how-to-check-out-with-dhl-paket) is completed, orders can be placed using the DHL shipping method.
 
-![en__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
+![de__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
 
 In order to retrieve a shipping label, a _shipment_ must be created in the admin panel.
 
@@ -189,11 +191,11 @@ Navigate to the _New Shipment_ page, select the items to ship, and check the _Cr
 Sales → Orders → View → Ship
 ```
 
-![en__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
+![de__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
 
 When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. This form allows to allocate the shipment's items to parcels and specify the parameters.
 
-![en__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
+![de__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
 
 > Note that item allocation to different parcels will result in multiple shipping labels with no reference to each other. So-called *multi-colli* shipments are currently not supported by DHL Paket.
 
@@ -241,7 +243,7 @@ Creating a cross-border (international) shipment is similar to [domestic shipmen
 * Attestation number
 * Electronic export notification
 
-![en__packaging_popup_customs](uploads/ddfaf41a193cc6a4354c3a0c630e4fd9/en__packaging_popup_customs.png)
+![de__packaging_popup_customs](uploads/ddfaf41a193cc6a4354c3a0c630e4fd9/en__packaging_popup_customs.png)
 
 The additional parameters are prefilled with default values from the catalog (product attributes) and store configuration:
 
@@ -272,7 +274,7 @@ Sales → Shipments → View
 Sales → Orders → View → Shipments → View
 ```
 
-![en__print_shipping_label](uploads/0ea4af87d1f3ff0f64d2e741c0d797d4/en__print_shipping_label.png)
+![de__print_shipping_label](uploads/0ea4af87d1f3ff0f64d2e741c0d797d4/en__print_shipping_label.png)
 
 To access the shipping labels for multiple shipments at once:
 * navigate to either the order list or shipment list,
@@ -283,13 +285,13 @@ To access the shipping labels for multiple shipments at once:
 Sales → Shipments
 ```
 
-![en__shipments_grid_mass_print](uploads/438afb28296543c88eb26f4a45f3f730/en__shipments_grid_mass_print.png)
+![de__shipments_grid_mass_print](uploads/438afb28296543c88eb26f4a45f3f730/en__shipments_grid_mass_print.png)
 
 ```
 Sales → Orders
 ```
 
-![en__orders_grid_mass_print](uploads/cb42d98987a5f909f1970147361a2ba0/en__orders_grid_mass_print.png)
+![de__orders_grid_mass_print](uploads/cb42d98987a5f909f1970147361a2ba0/en__orders_grid_mass_print.png)
 
 ### How to offer value-added services
 
@@ -303,7 +305,7 @@ The _Parcel Announcement_ service transmits the customer's email address to DHL 
 
 The _Preferred Day_ and _Preferred Time_ services allow consumers to specify a time slot for their delivery. These services have extra costs which can be added to the consumer's order amount. If additional charges are specified, then these will show up as separate position in the order totals.
 
-![en__service_surcharge](uploads/66e367dfa235f70999430920502ca9d6/en__service_surcharge.png)
+![de__service_surcharge](uploads/66e367dfa235f70999430920502ca9d6/en__service_surcharge.png)
 
 Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, the consumer's selection can only be disabled completely. It is not possible to alter the selected value (i.e. select another _Preferred Day_).
 
@@ -311,7 +313,7 @@ Value-added services are only available for consumers in checkout. They cannot b
 
 The DHL Shipping extension enables consumers to choose a parcel pickup location for delivery. In checkout, an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
 
-![en__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
+![de__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
 
 To offer pickup location delivery to consumers, configure a [MapBox API token](https://account.mapbox.com/access-tokens) for OpenStreetMap and enable the service in module configuration:
 
@@ -337,7 +339,7 @@ Besides the value-added services for consumers (available during checkout), the 
 
 When creating a shipping label via the packaging popup, merchants can select which services to book with a shipment:
 
-![en__additional_services](uploads/28c853d436a8aa073273fdfbf3f4d683/en__additional_services.png)
+![de__additional_services](uploads/28c853d436a8aa073273fdfbf3f4d683/en__additional_services.png)
 
 To simplify recurring selection of services, default settings can be configured in module configuration:
 
@@ -375,7 +377,7 @@ Both variants require product attributes and module configuration defaults (addi
 
 To process a list of orders manually, navigate to the order list, select the orders to process, and use the _Create Shipments_ mass action:
 
-![en__orders_grid_mass_create](uploads/52129a3656f3ad2170e843f3c3a1a02b/en__orders_grid_mass_create.png)
+![de__orders_grid_mass_create](uploads/52129a3656f3ad2170e843f3c3a1a02b/en__orders_grid_mass_create.png)
 
 To process all pending orders automatically
 * [set up cron](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) and
@@ -409,11 +411,11 @@ The Magento® order status does not reflect whether or not a shipping *label* wa
 
 To display the label status column, enable it in the *Columns* grid action:
 
-![en__orders_grid_label_status_column](uploads/440fdff277935e664fbc3acede68cda3/en__orders_grid_label_status_column.png)
+![de__orders_grid_label_status_column](uploads/440fdff277935e664fbc3acede68cda3/en__orders_grid_label_status_column.png)
 
 To search for particular statuses, select them in the *Filters* grid action:
 
-![en__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
+![de__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
 
 Note that you might see two columns with DHL label statuses if you still have the [DHL Shipping for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installed.
 
@@ -472,7 +474,7 @@ A return shipment label can be requested together with the regular shipping labe
 
 To book a return shipment label individually per shipment, select the _Return Shipment_ service in the packaging popup.
 
-![en__enclosed_return_label_service_selection](uploads/0c963598870d26e0f17a7ac038953839/en__enclosed_return_label_service_selection.png)
+![de__enclosed_return_label_service_selection](uploads/0c963598870d26e0f17a7ac038953839/en__enclosed_return_label_service_selection.png)
 
 To book a return shipment label by default with mass-processed shipments, select the _Return Shipment_ service in the module configuration.
 
@@ -480,7 +482,7 @@ To book a return shipment label by default with mass-processed shipments, select
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Shipment Defaults → Additional Services → Use Return Shipment Service: Yes
 ```
 
-![en__enclosed_return_label_default_setting](uploads/12864ca0815e9c86ab13702464fe37d4/en__enclosed_return_label_default_setting.png)
+![de__enclosed_return_label_default_setting](uploads/12864ca0815e9c86ab13702464fe37d4/en__enclosed_return_label_default_setting.png)
 
 The return shipment label will be available as additional page in the label PDF and can be [printed](#how-to-access-shipping-labels) and enclosed in the parcel.
 
@@ -501,11 +503,11 @@ My Account → My Orders → View Order → Create Return Label
 Orders and Returns → Submit Order Data →  Create Return Label (Guest)
 ```
 
-![en__ondemand_return_button_guest](uploads/c070ea130b12d8cc41abdaa73913e646/en__ondemand_return_button_guest.png)
+![de__ondemand_return_button_guest](uploads/c070ea130b12d8cc41abdaa73913e646/en__ondemand_return_button_guest.png)
 
 A form opens to review the sender address and select items to return. On form submission, a new page opens with the return shipment label PDF and (in case of domestic shipments) a QR-code image. The QR code image can be used to have the label printed by a courier or a drop-off location (e.g. post office) when handing over the return shipment.
 
-![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
+![de__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
 The same process is available to consumers on Magento® Commerce if the native RMA feature is disabled for store frontend.
 
@@ -549,15 +551,15 @@ The *Label Status* column in the orders grid indicates when a label creation fai
 
 Error responses from the DHL Paket web service are added to the order comments history.
 
-![en__error_message_comments_history](uploads/ed1fab84cbbfdd82cb23a392e2c1003e/en__error_message_comments_history.png)
+![de__error_message_comments_history](uploads/ed1fab84cbbfdd82cb23a392e2c1003e/en__error_message_comments_history.png)
 
 The accuracy of the message depends on the type of error. In cases where only a generic error message was added, the exact failure cause of an order with label status _Failed_ can be obtained by processing that particular order individually:
 
 * When shipping an order manually via the packaging popup, the error message from the web service is immediately visible.
-  ![en__error_message_packaging_popup](uploads/8c60988828aecb2d83b785ec63712012/en__error_message_packaging_popup.png)
+  ![de__error_message_packaging_popup](uploads/8c60988828aecb2d83b785ec63712012/en__error_message_packaging_popup.png)
 * When shipping via the *Create Shipments* mass-action, the error cause(s) for the particular order is displayed above the orders listing.
 
-  ![en__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
+  ![de__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
 
 ### Review log files
 
@@ -598,7 +600,7 @@ In the **module configuration**, make sure the DHL Business Customer account dat
 
 The consumer's **shipping address** can be edited in the order's *Address Information* section. Editing the address will trigger a mechanism to split the street into separate street name and house number fields. If that mechanism fails or does not lead to the desired result, the split address can be edited manually.
 
-![en__address_edit](uploads/a9349aebc4fe1886754f49cb69a3e774/en__address_edit.png)
+![de__address_edit](uploads/a9349aebc4fe1886754f49cb69a3e774/en__address_edit.png)
 
 The _Print Only If Codeable_ option controls whether a shipping label should be booked even though address validation errors occur. If this option is enabled, any validation error will prevent the label from being created. If disabled, the DHL web service will attempt to correct minor mistakes in the address, if possible.
 
