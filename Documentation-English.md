@@ -139,7 +139,7 @@ DHL Paket offers to collect payment on parcel delivery (Cash on Delivery / CoD).
 
 #### Set up bank account
 
-Go to:
+In the DHL Business Customer Portal, go to:
 
 ```
 Ship → Administration → Cash on delivery settings
