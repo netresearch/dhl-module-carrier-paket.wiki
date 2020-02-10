@@ -155,8 +155,6 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 
 ![de__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
 
-> Note that the DHL Paket web service accepts a maximum of 70 characters here. Configure the placeholders so that the total length will not exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
-
 > Beachten Sie, dass der DHL Paket Webservice hier maximal 70 Zeichen akzeptiert. Konfigurieren Sie die Platzhalter so, dass die Gesamtlänge diese Grenze nicht überschreitet. Anderenfalls werden Teile des Verwendungszwecks abgeschnitten.
 
 #### Zahlarten zuweisen
@@ -177,18 +175,18 @@ Zahlarten, die hier mit Nachnahme verknüpft wurde, werden im Checkout automatis
 
 > Beachten Sie, dass Nachnahmesendungen nicht in mehrere Teilsendungen (Partial Shipments) aufgeteilt werden können.
 
-### How to create a domestic shipping label
+### Erstellen eines nationalen Versandauftrags
 
-When the [rates configuration](#how-to-check-out-with-dhl-paket) is completed, orders can be placed using the DHL shipping method.
+Sofern die [Konfiguration der Versandkosten](#Checkout mit DHL über die Shipping Solutions Extension) vollständig ist, können Bestellungen mit der DHL Versandart angelegt werden.
 
 ![de__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
 
-In order to retrieve a shipping label, a _shipment_ must be created in the admin panel.
+Um ein Versandlabel zu erhalten, muss eine _Sendung_ im Adminpanel erstellt werden.
 
-Navigate to the _New Shipment_ page, select the items to ship, and check the _Create Shipping Label_ shipment option.
+Navigieren Sie zur Seite _Neue Sendung_, wählen Sie die zu versendenden Artikel aus und aktivieren Sie die Checkbox _Versandetikett erstellen_.
 
 ```
-Sales → Orders → View → Ship
+Verkäufe → Bestellungen → Ansehen → Versenden
 ```
 
 ![de__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
