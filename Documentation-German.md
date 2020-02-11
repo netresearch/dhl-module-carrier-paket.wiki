@@ -191,74 +191,74 @@ Verkäufe → Bestellungen → Ansehen → Versenden
 
 ![de__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
 
-When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. This form allows to allocate the shipment's items to parcels and specify the parameters.
+Wenn Sie auf die Schaltfläche _Sendung übermitteln…_ klicken, wird das Popup für DHL geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
 
 ![de__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
 
-> Note that item allocation to different parcels will result in multiple shipping labels with no reference to each other. So-called *multi-colli* shipments are currently not supported by DHL Paket.
+> Beachten Sie, dass die Zuordnung von Artikeln zu verschiedenen Paketen zu mehreren Versandetiketten ohne Bezug zueinander führt. Sogenannte *Multi-Colli*-Sendungen werden derzeit nicht von DHL Paket unterstützt.
 
-The DHL packaging popup is prefilled with default values from the catalog (product attributes) and store configuration. If everything is set up properly, the shipping label is just one click away: Review the package parameters and submit using the _Create Shipping Label_ button.
+Das DHL-Popup ist mit Standardwerten aus dem Katalog (Produktattribute) und der Store-Konfiguration vorbelegt. Wenn alles richtig eingestellt ist, ist das Versandetikett nur einen Klick entfernt: Überprüfen Sie die Paket-Einstellungen und klicken Sie auf die Schaltfläche "Versandetikett erstellen".
 
-For domestic shipments, the most important parameters are
-* item weight
-* package tare weight
-* package dimensions (optional)
+Für nationale Sendungen sind die wichtigsten Parameter:
+* Artikelgewicht
+* Verpackungsgewicht (Tara)
+* Verpackungsmaße (optional)
 
-The item weight can be managed in the product catalog:
-
-```
-Catalog → Products → Edit → Weight
-```
-
-Package weight and dimensions can be configured in the module configuration:
+Das Artikelgewicht kann im Produktkatalog verwaltet werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → General Configuration → General Settings → My Own Packages
+Katalog → Produkte → Bearbeiten → Gewicht
 ```
 
-> If a shipment has already been created without booking a DHL shipping label, the packaging popup can also be accessed again from the shipment details page:
+Verpackungsgewicht und -abmessungen können in der Modulkonfiguration eingestellt werden:
 
 ```
-Sales → Shipments → View → Shipping and Tracking Information → Create Shipping Label...
-Sales → Orders → View → Shipments → View → Shipping and Tracking Information → Create Shipping Label...
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Meine Pakete
 ```
 
-### How to create international shipping labels with customs declaration
+> Wenn bereits eine Sendung ohne Buchung eines DHL-Versandetiketts erstellt wurde, können Sie das DHL-Popup auch erneut über die Seite mit den Sendungsdetails aufrufen:
 
-Creating a cross-border (international) shipment is similar to [domestic shipments](#how-to-create-a-domestic-shipping-label). When a shipment requires a customs declaration, the DHL packaging popup displays additional form fields: 
+```
+Verkäufe → Sendungen → Anzeigen → Versand und Tracking Information → Versandetikett erstellen...
+Verkäufe → Bestellungen → Anzeigen → Sendungen → Anzeigen → Versand und Tracking Information → Versandetikett erstellen...
+```
 
-* Item customs value
-* Item export description
-* Tariff number (HS code)
-* Country of origin
-* Package customs value
-* Package description
-* Terms of trade
-* Content type
-* Additional fee
-* Place of committal
-* Permit number
-* Attestation number
-* Electronic export notification
+### Erstellen eines internationalen Versandauftrags mit Zollpapieren
+
+Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](#erstellen-eines-nationalen-versandauftrags). Wenn eine Sendung Zollpapiere erfordert erscheinen im DHL-Popup zusätzliche Eingabefelder:
+
+* Zollwert
+* Artikel Exportbeschreibung
+* Tarifnummer (HS Code)
+* Ursprungsland
+* Zollwert des Pakets
+* Paketbeschreibung
+* Handelsklauseln
+* Inhaltskategorie
+* Zusatzentgelte
+* Einlieferungsstelle
+* Genehmigungs-Nummer
+* Bescheinigungs-Nummer
+* Elektronische Export-Benachrichtigung
 
 ![de__packaging_popup_customs](uploads/ddfaf41a193cc6a4354c3a0c630e4fd9/en__packaging_popup_customs.png)
 
-The additional parameters are prefilled with default values from the catalog (product attributes) and store configuration:
+Die zusätzlichen Angaben sind mit den Standardwerten aus Katalog (Produkt-Attribute) und Modulkonfiguration vorbefüllt:
 
-* Customs values are derived from the catalog prices and tax configuration.
-* Export description, HS code, and country of origin can be managed in the product catalog.
-* The package description and customs value are derived from the individual items.
-* The remaining parameters can be configured in the module configuration:
-
-```
-Catalog → Products → Edit → DHL Item Description
-Catalog → Products → Edit → DHL Tariff Number (HS Code)
-Catalog → Products → Edit → Country of Manufacture
-```
+* Zollwert wird berechnet aus Artikelpreisen und Steuerkonfiguration.
+* Exportbeschreibung, HS code und Ursprungsland können im Katalog verwaltet werden.
+* Paketbeschreibung basiert auf den einzelnen Artikeln.
+* Die übrigen Parameter können in der Modulkonfiguration eingestellt werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → General Configuration → Shipment Defaults
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Shipment Defaults
+Katalog → Produkte → Bearbeiten → DHL Artikelbeschreibung
+Katalog → Produkte → Bearbeiten → DHL Zolltarifnummer (HS Code)
+Katalog → Produkte → Bearbeiten → Herstellungsland
+```
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Voreinstellungen für Lieferungen
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
 ```
 
 ### How to access shipping labels
