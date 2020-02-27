@@ -291,6 +291,8 @@ Sales → Orders
 
 ![en__orders_grid_mass_print](uploads/cb42d98987a5f909f1970147361a2ba0/en__orders_grid_mass_print.png)
 
+Please note that only shipping labels which are already stored in the shop system can be accessed.
+
 ### How to offer value-added services
 
 DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The DHL Shipping extension enables merchants to offer these services to the consumer via the module configuration:
