@@ -293,38 +293,38 @@ Verkäufe → Bestellungen
 
 Beachten Sie bitte, dass hiermit nur die Versandlabel geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
-### How to offer value-added services
+### DHL-Zusatzservices anbieten
 
-DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The DHL Shipping extension enables merchants to offer these services to the consumer via the module configuration:
-
-```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Shipping Services in Checkout → Additional Services
-```
-
-The _Parcel Announcement_ service transmits the customer's email address to DHL for delivery progress notifications. The _Preferred Location_ and _Preferred Neighbour_ services allow customers to declare an alternate storage place for their delivery.
-
-The _Preferred Day_ and _Preferred Time_ services allow consumers to specify a time slot for their delivery. These services have extra costs which can be added to the consumer's order amount. If additional charges are specified, then these will show up as separate position in the order totals.
-
-![de__service_surcharge](uploads/66e367dfa235f70999430920502ca9d6/en__service_surcharge.png)
-
-Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, the consumer's selection can only be disabled completely. It is not possible to alter the selected value (i.e. select another _Preferred Day_).
-
-### How to offer pickup location deliveries
-
-The DHL Shipping extension enables consumers to choose a parcel pickup location for delivery. In checkout, an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
-
-![de__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
-
-To offer pickup location delivery to consumers, configure a [MapBox API token](https://account.mapbox.com/access-tokens) for OpenStreetMap and enable the service in module configuration:
+DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der DHL Shipping-Erweiterung können Händler dem Käufer diese Dienste über die Modulkonfiguration anbieten:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → General Configuration → Location Finder Settings → MapBox API Token
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Shipping Services in Checkout → Additional Services → Offer Parcel Station Delivery
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen
 ```
 
-DHL Paket supports two types of pickup locations for shipping label creation: *DHL Packstation* and *DHL Postfiliale* (post office). The *Paketshop* type is not supported and therefore not available on the map.
+Der Service _Paketankündigung überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Diensten _Wunschort_ und _Wunschnachbar_ können Käufer einen alternativen Ablageort für ihre Lieferung angeben.
 
-Consumers must provide a *Post number* (DHL user account number) when *Packstation* delivery is selected. For *Postfiliale* (post office) deliveries, an email address is sufficient.
+Mit den Diensten _Wunschtag_ und _Wunschzeit_ können Käufer ein Zeitfenster für die Zustellung angeben. Diese Services sind mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
+
+![de__service_surcharge](uploads/66e367dfa235f70999430920502ca9d6/de__service_surcharge.png)
+
+Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Wunschtag auszuwählen).
+
+### Lieferungen an DHL-Abholorte
+
+Mit der DHL Shipping-Erweiterung können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
+
+![de__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/de__parcel_station_search.png)
+
+Konfigurieren Sie dazu ein [MapBox-API-Token](https://account.mapbox.com/access-tokens) für OpenStreetMap und aktivieren Sie den Dienst in der Modulkonfiguration:
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Einstellungen für Abholort-Suche → MapBox-API-Token
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen → Lieferung an Paketstation anbieten
+```
+
+DHL Paket unterstützt zwei Arten von Abholorten für die Erstellung von Versandetiketten: *DHL Packstation* und *DHL Postfiliale*. Der Typ *Paketshop* wird nicht unterstützt und ist daher auf der Karte nicht verfügbar.
+
+Verbraucher müssen eine *Post-Nummer* (DHL-Benutzerkontonummer) angeben, wenn *Packstation*-Lieferung ausgewählt ist. Für *Postfiliale*-Lieferungen ist eine E-Mail-Adresse ausreichend.
 
 ### How to book additional services
 
