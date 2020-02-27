@@ -261,35 +261,37 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konf
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
 ```
 
-### How to access shipping labels
+### Zugriff auf Versandlabel
 
-Shipping label PDFs can be accessed either individually per shipment or combined for multiple shipments (mass-action).
+Auf die Versandlabel-PDFs kann einzeln oder gesammelt für mehrere Lieferungen zugegriffen werden (Massenaktion).
 
-To access an individual shipment's labels, go to the shipment details page and click the _Print Shipping Label_ button in the _Shipping and Tracking Information_ section.
+Um das Label für eine einzelne Lieferung zu öffnen, gehen Sie auf die Lieferungs-Detailseite und klicken Sie im Abschnitt _Versand und Tracking-Informationen_ auf _Versandaufkleber drucken_.
 
 ```
-Sales → Shipments → View
-Sales → Orders → View → Shipments → View
+Verkäufe → Lieferungen → Ansehen
+Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 ```
 
 ![de__print_shipping_label](uploads/0ea4af87d1f3ff0f64d2e741c0d797d4/en__print_shipping_label.png)
 
-To access the shipping labels for multiple shipments at once:
-* navigate to either the order list or shipment list,
-* select the desired orders or shipments, and
-* execute the _Print Shipping Labels_ mass action.
+Zum Öffnen der Versandlabel mehrerer Lieferungen auf einmal:
+* gehen Sie in die Liste der Bestellungen oder der Lieferungen,
+* wählen Sie die gewünschten Bestellungen oder Lieferungen,
+* wählen Sie die Massenaktion _Versandaufkleber drucken_.
 
 ```
-Sales → Shipments
+Verkäufe → Lieferungen
 ```
 
 ![de__shipments_grid_mass_print](uploads/438afb28296543c88eb26f4a45f3f730/en__shipments_grid_mass_print.png)
 
 ```
-Sales → Orders
+Verkäufe → Bestellungen
 ```
 
 ![de__orders_grid_mass_print](uploads/cb42d98987a5f909f1970147361a2ba0/en__orders_grid_mass_print.png)
+
+Beachten Sie bitte, dass hiermit nur die Versandlabel geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
 ### How to offer value-added services
 
