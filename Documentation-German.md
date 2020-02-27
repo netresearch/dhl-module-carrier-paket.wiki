@@ -324,18 +324,18 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Z
 
 DHL Paket unterstützt zwei Arten von Abholorten für die Erstellung von Versandetiketten: *DHL Packstation* und *DHL Postfiliale*. Der Typ *Paketshop* wird nicht unterstützt und ist daher auf der Karte nicht verfügbar.
 
-Verbraucher müssen eine *Post-Nummer* (DHL-Benutzerkontonummer) angeben, wenn *Packstation*-Lieferung ausgewählt ist. Für *Postfiliale*-Lieferungen ist eine E-Mail-Adresse ausreichend.
+Verbraucher müssen eine *Post-Nummer* angeben, wenn *Packstation*-Lieferung ausgewählt ist. Für *Postfiliale*-Lieferungen ist eine E-Mail-Adresse ausreichend.
 
-### How to book additional services
+### Buchen weiterer Services
 
 Besides the value-added services for consumers (available during checkout), the DHL Shipping extension allows merchants to book [additional services for shipments](https://www.dhl.de/en/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html):
 
-* Routing validation
-* Visual check of age
-* Return shipment
-* Additional insurance
-* Bulky goods
-* Retail outlet routing
+* Adress-Validierung
+* Alterssichtprüfung
+* Beilege-Retoure
+* Zusatzversicherung
+* Sperrgut
+* Filialrouting
 
 When creating a shipping label via the packaging popup, merchants can select which services to book with a shipment:
 
