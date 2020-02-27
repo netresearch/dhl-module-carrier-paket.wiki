@@ -293,7 +293,7 @@ Sales → Orders
 
 Please note that only shipping labels which are already stored in the shop system can be accessed.
 
-### How to offer value-added services
+### How to offer value-added services for recipients
 
 DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The DHL Shipping extension enables merchants to offer these services to the consumer via the module configuration:
 
@@ -309,7 +309,7 @@ The _Preferred Day_ and _Preferred Time_ services allow consumers to specify a t
 
 Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, the consumer's selection can only be disabled completely. It is not possible to alter the selected value (i.e. select another _Preferred Day_).
 
-### How to offer pickup location deliveries
+### How to offer pickup location deliveries for recipients
 
 The DHL Shipping extension enables consumers to choose a parcel pickup location for delivery. In checkout, an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
 
@@ -326,7 +326,7 @@ DHL Paket supports two types of pickup locations for shipping label creation: *D
 
 Consumers must provide a *Post number* (DHL user account number) when *Packstation* delivery is selected. For *Postfiliale* (post office) deliveries, an email address is sufficient.
 
-### How to book additional services
+### How to book additional services for merchants
 
 Besides the value-added services for consumers (available during checkout), the DHL Shipping extension allows merchants to book [additional services for shipments](https://www.dhl.de/en/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html):
 
