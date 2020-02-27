@@ -293,7 +293,7 @@ Verkäufe → Bestellungen
 
 Beachten Sie bitte, dass hiermit nur die Versandlabel geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
-### DHL-Zusatzservices anbieten
+### DHL-Zusatzservices anbieten (für Käufer)
 
 DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der DHL Shipping-Erweiterung können Händler dem Käufer diese Dienste über die Modulkonfiguration anbieten:
 
@@ -309,7 +309,7 @@ Mit den Diensten _Wunschtag_ und _Wunschzeit_ können Käufer ein Zeitfenster f�
 
 Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Wunschtag auszuwählen).
 
-### Lieferungen an DHL-Abholorte
+### Lieferungen an DHL-Abholorte (für Käufer)
 
 Mit der DHL Shipping-Erweiterung können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
 
@@ -326,9 +326,9 @@ DHL Paket unterstützt zwei Arten von Abholorten für die Erstellung von Versand
 
 Verbraucher müssen eine *Post-Nummer* angeben, wenn *Packstation*-Lieferung ausgewählt ist. Für *Postfiliale*-Lieferungen ist eine E-Mail-Adresse ausreichend.
 
-### Buchen weiterer Services
+### Buchen weiterer Services (für Händler)
 
-Besides the value-added services for consumers (available during checkout), the DHL Shipping extension allows merchants to book [additional services for shipments](https://www.dhl.de/en/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html):
+Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DHL-Extension die [Buchung weiterer Services](https://www.dhl.de/de/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html) für Händler:
 
 * Adress-Validierung
 * Alterssichtprüfung
@@ -337,15 +337,15 @@ Besides the value-added services for consumers (available during checkout), the 
 * Sperrgut
 * Filialrouting
 
-When creating a shipping label via the packaging popup, merchants can select which services to book with a shipment:
+Beim Erstellen eines Versandlabels über das Packaging-Popup können Händler die gewünschten Services wählen:
 
 ![de__additional_services](uploads/28c853d436a8aa073273fdfbf3f4d683/en__additional_services.png)
 
-To simplify recurring selection of services, default settings can be configured in module configuration:
+Um die wiederholte Service-Auswahl zu vereinfachen können Standardeinstellungen in der Modulkonfiguration gesetzt werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Shipment Defaults → Print Only If Codeable
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Shipment Defaults → Additional Services
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Nur leitkodierbare Versandaufträge erstellen
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen
 ```
 
 ### How to track a shipment
