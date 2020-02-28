@@ -556,9 +556,13 @@ Fehlermeldungen vom DHL Paket Webservice werden zu den Bestellkommentaren hinzug
 Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur eine allgemeine Fehlermeldung erscheint, kann die genaue Fehlerursache ermittelt werden, indem die Bestellung einzeln (von Hand) verarbeitet wird:
 
 * Wenn Sie eine Bestellung manuell über das Packaging-Popup versenden, wird die Fehlermeldung des Webservices sofort angezeigt.
+
   ![de__error_message_packaging_popup](uploads/8c60988828aecb2d83b785ec63712012/en__error_message_packaging_popup.png)
+
 * Beim Nutzung der Massenaktion *Sendungen erstellen* werden die Fehlerursachen für die jeweilige Bestellung über der Auftragsliste angezeigt.
+
   ![de__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
+
 
 ### Log-Dateien prüfen
 
