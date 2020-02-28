@@ -387,27 +387,26 @@ Wenn Sie Cronjobs für die vollautomatische Verarbeitung verwenden, wird dringen
 
 ### Stornieren von Sendungen
 
-Labels created via the DHL Paket web service are liable for costs as soon as they are manifested – no matter if they end up being used or not. The shipment manifestation happens automatically every day in the DHL Business Customer Portal.
+Alle über den DHL Paket-Webservice erstellten Label sind nach ihrer Manifestation kostenpflichtig - unabhängig davon, ob sie tatsächlich verwendet werden oder nicht. Die Sendungsmanifestation erfolgt automatisch jeden Tag im DHL Geschäftskundenportal.
 
-As long as shipment orders are not manifested, they can be cancelled at no charge. To cancel a shipment's labels, go to the shipment details page and click the *Cancel Labels* button in the main actions toolbar:
+Solange Versandaufträge nicht manifestiert sind, können sie kostenlos storniert werden. Um die Label einer Sendung zu stornieren, rufen Sie die Seite mit den Versanddetails auf und klicken Sie in der Symbolleiste der Hauptaktionen auf die Schaltfläche *Versandaufträge stornieren*:
 
 ```
-Sales → Shipments → View
-Verkäufe → Bestellungen → Ansehen → Shipments → View
+Verkäufe → Lieferungen → Ansehen
+Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 ```
 
-If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL Paket labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento® does not allow to recreate them individually.
+Wenn die Stornierung der Trackingnummern über Webservice nicht fehlgeschlagen ist, werden alle für diese Sendung erstellten DHL-Label storniert und entfernt. Es ist nicht möglich, einzelne Label einer Lieferung mit mehreren Paketen zu stornieren, da Magento® es nicht erlaubt, sie einzeln neu zu erstellen.
 
-Note that in the rare case of partial success (i.e. some of the shipment's tracking numbers could be cancelled but others could not) the labels and tracks will still be deleted from the system.
+Beachten Sie, dass in seltenen Fällen einer teilweisen Stornierung (d.h. einige der Trackingnummern konnten storniert werden, andere jedoch nicht) die Label dennoch aus dem System gelöscht werden.
 
-### How to review order fulfillment status
+### Überblick über den Label-Status von Bestellungen
+Der Magento®-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlabel* erstellt wurde oder nicht. Dafür fügt die Erweiterung DHL Shipping der Bestellliste eine separate Spalte *DHL Label Status* hinzu. Die möglichen Einträge sind:
 
-The Magento® order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the DHL Shipping extension introduces a separate *DHL Label Status* column to the order list. The possible statuses are:
-
-* *Pending*: Shipping labels for the order were either cancelled or not yet created.
-* *Partial*: Shipping labels were successfully created for some order items.
-* *Processed*: Shipping labels were successfully created for all order items.
-* *Failed*: Shipping labels were requested but not successfully created.
+* *Ausstehend*: Versandlabel wurden storniert oder noch nicht erstellt.
+* *Teilweise*: Versandlabel wurden für einige der bestellten Artikel erstellt.
+* *Verarbeitet*: Versandlabel wurden für alle bestellten Artikel erstellt.
+* *Fehlgeschlagen*: Versandlabel-Erstellung wurde versucht, ist aber fehlgeschlagen.
 
 To display the label status column, enable it in the *Columns* grid action:
 
