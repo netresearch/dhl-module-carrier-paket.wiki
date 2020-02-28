@@ -116,7 +116,7 @@ Die Versandkosten richten sich nach Ihrem individuellen Vertrag. Konfigurieren S
 
 Tragen Sie einen Namen ein, der dem Käufer im Checkout angezeigt werden soll. Stellen Sie sicher, dass die Versandart (in diesem Beispiel _Flat Rate_) **nicht aktiviert** ist.
 
-![de__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/de__flatrate_settings.png)
+![en__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/en__flatrate_settings.png)
 
 #### Modulkonfiguration
 
@@ -130,7 +130,7 @@ Aktivieren Sie im Abschnitt _Allgemeine Einstellungen_ die Versandart. Beachten 
 
 Wählen Sie im Abschnitt _Checkout Darstellung_ die Offline-Versandart aus, die für die Kostenberechnung verwendet werden soll (in diesem Beispiel _Flat Rate_).
 
-![de__paket_checkout_presentation](uploads/cb4f0a720a53d585d6f79442878b0a66/de__paket_checkout_presentation.png)
+![de__paket_checkout_presentation](uploads/76e77c593daae64fde12fe21e288da6f/de__paket_checkout_presentation.png)
 
 ### Nutzung von Nachnahme (Cash on Delivery, CoD)
 
@@ -144,7 +144,7 @@ Gehen Sie im DHL Geschäftskundenportal in den Abschnitt:
 Versenden → Administration → Nachnahmeeinstellungen
 ```
 
-![de__cod_bank_account](uploads/ca113d05bc5bc8634725254471ea0db2/en__cod_bank_account.png)
+![de__cod_bank_account](uploads/a1b91b7458fc3be478ef501f91534d36/de__cod_bank_account.png)
 
 Um eingehende Zahlungen den Bestellungen zuordnen zu können, kann in der Modulkonfiguration der *Verwendungszweck* (mit Platzhaltern) eingegeben werden. Diese Informationen erscheinen auf dem Kontoauszug.
 
