@@ -23,7 +23,7 @@ The DHL Shipping extension for Magento® 2 consists of multiple packages. As an 
 If you are switching from [DHL Versenden for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install the new DHL Shipping extension **before** uninstalling the old DHL Versenden extension. Having both extensions installed in parallel has the following advantages:
 * Product attributes are migrated automatically
 * The switch to the new module is a seamless experience in checkout
-* Orders placed using the old DHL Shipping extension can still be fulfilled/finalized
+* Orders placed using the old [DHL Versenden extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) can still be completed
 
 Once the attributes are migrated and all shipments are processed, it is highly recommended to uninstall the [previous DHL Versenden extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) including its data. Please refer to the extension's [uninstallation instructions](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
 
@@ -35,7 +35,7 @@ The [previous DHL Versenden extension](https://marketplace.magento.com/dhl-modul
 * DHL Item Description
 * Dangerous Goods Category
 
-These attributes' values are automatically copied during installation to new DHL Shipping product attributes. This can be repeated manually after installation using the Magento CLI:
+These attributes' values are automatically copied during installation to new DHL extension's product attributes. This can be repeated manually after installation using the Magento CLI:
 
 ```bash
 php ./bin/magento dhlgw:migrate-attribute
@@ -55,7 +55,7 @@ To disable [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m
 Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
 ```
 
-To prepare DHL Shipping for checkout, follow the section [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket).
+To prepare shipping with DHL for checkout, follow the section [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket).
 
 ### Order fulfillment
 
@@ -67,7 +67,7 @@ As long as [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m
 
 ## Production requirements
 
-The DHL Shipping extension communicates with DHL Business Customer Shipping web services. The integration can be tested using the extension's sandbox mode.
+The extension communicates with DHL Business Customer Shipping web services. The integration can be tested using the extension's sandbox mode.
 
 In order to use the extension in production mode, a DHL Business Customer contract is required. An account with DHL Parcel Germany can be set up using the [DHL registration form](https://www.dhl.de/en/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html).
 
@@ -89,7 +89,7 @@ The following section describes common use-cases of shipping fulfillment. The in
 
 #### Store configuration
 
-The DHL Shipping extension supports shipping from Germany only. It is essential to have the store configuration set up accordingly:
+The extension supports shipping from Germany only. It is essential to have the store configuration set up accordingly:
 
 * `Stores → Configuration → General → General → Store-Information`
   * Store Name
@@ -105,7 +105,7 @@ Note that all addresses must be valid. Data like "test street 123" will not work
 
 #### Rates configuration
 
-In order to offer shipping with DHL to customers, at least one shipping method must be configured and linked to DHL Shipping. To configure a shipping method, navigate to the _Shipping Methods_ section. The following example uses the built-in _Flat Rate_ shipping method.
+In order to offer shipping with DHL to customers, at least one shipping method must be configured and linked to the extension. To configure a shipping method, navigate to the _Shipping Methods_ section. The following example uses the built-in _Flat Rate_ shipping method.
 
 Navigate to the _Flat Rate_ shipping method configuration:
 
@@ -296,7 +296,7 @@ Please note that only shipping labels which are already stored in the shop syste
 
 ### How to offer value-added services for recipients
 
-DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The DHL Shipping extension enables merchants to offer these services to the consumer via the module configuration:
+DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The extension enables merchants to offer these services to the consumer via the module configuration:
 
 ```
 Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipping Services in Checkout → Additional Services
@@ -312,7 +312,7 @@ Value-added services are only available for consumers in checkout. They cannot b
 
 ### How to offer pickup location deliveries for recipients
 
-The DHL Shipping extension enables consumers to choose a parcel pickup location for delivery. In checkout, an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
+The extension enables consumers to choose a parcel pickup location for delivery. In checkout, an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
 
 ![en__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
 
@@ -329,7 +329,7 @@ Consumers must provide a *Post number* (DHL user account number) when *Packstati
 
 ### How to book additional services for merchants
 
-Besides the value-added services for consumers (available during checkout), the DHL Shipping extension allows merchants to book [additional services for shipments](https://www.dhl.de/en/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html):
+Besides the value-added services for consumers (available during checkout), the extension allows merchants to book [additional services for shipments](https://www.dhl.de/en/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html):
 
 * Routing validation
 * Visual check of age
@@ -351,7 +351,7 @@ Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment D
 
 ### How to track a shipment
 
-The DHL Shipping extension enables consumers and merchants to track delivery progress directly within the application. The tracking popup can be accessed through the following paths:
+The extension enables consumers and merchants to track delivery progress directly within the application. The tracking popup can be accessed through the following paths:
 
 * Admin panel users:
   * `Sales → Orders → View → Shipping & Handling Information Section → Track Order`
@@ -372,7 +372,7 @@ If a tracking history is available, tracking events will be displayed in the pop
 
 ### How to batch process shipments (mass-action)
 
-Creating shipments manually can be time-consuming for merchants with a high shipment volume. To solve this problem, the DHL Shipping extension allows batch processing shipments either manually or fully automated.
+Creating shipments manually can be time-consuming for merchants with a high shipment volume. To solve this problem, the extension allows batch processing shipments either manually or fully automated.
 
 Both variants require product attributes and module configuration defaults (additional services, customs settings, etc.) to be properly set. Shipments that require merchant interaction (e.g. because item weight is not configured in the catalog) cannot be mass-processed.
 
@@ -403,7 +403,7 @@ Note that in the rare case of partial success (i.e. some of the shipment's track
 
 ### How to review order fulfillment status
 
-The Magento® order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the DHL Shipping extension introduces a separate *DHL Label Status* column to the order list. The possible statuses are:
+The Magento® order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the extension introduces a separate *DHL Label Status* column to the order list. The possible statuses are:
 
 * *Pending*: Shipping labels for the order were either cancelled or not yet created.
 * *Partial*: Shipping labels were successfully created for some order items.
@@ -418,11 +418,11 @@ To search for particular statuses, select them in the *Filters* grid action:
 
 ![en__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
 
-Note that you might see two columns with DHL label statuses if you still have the [DHL Shipping for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installed.
+Note that you might see two columns with DHL label statuses if you still have [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) installed.
 
 ### How to export shipment data
 
-The DHL Shipping extension collects various data for shipping fulfillment that is not part of the default Magento® data schema:
+The extension collects various data for shipping fulfillment that is not part of the default Magento® data schema:
 
 * Package options: parcel presets, customs values
 * Item options: additional product attributes, customs values
@@ -435,7 +435,7 @@ This data is collected from various sources during the order and fulfillment pro
 * user input in admin panel
 * module configuration
 
-In order to enable third-party systems to fulfill shipments, the DHL Shipping extension extends the schema of the Magento® order.
+In order to enable third-party systems to fulfill shipments, the extension extends the schema of the Magento® order.
 
 Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevant for shipping fulfillment can be found in the following fields:
 
@@ -465,7 +465,7 @@ Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevan
 
 ### How to offer return shipments
 
-The DHL Shipping extension enables merchants and consumers to create return shipment labels, either together with the regular shipping label or on demand.
+The extension enables merchants and consumers to create return shipment labels, either together with the regular shipping label or on demand.
 
 > To use the returns feature in production, the DHL Business Customer account contract must include the *Returns* feature as well as a billing number for the *Returns* shipping product.
 
@@ -523,7 +523,7 @@ Otherwise, if enabled, the native RMA process requires consumers to request a re
 
 ## Data privacy
 
-The DHL Shipping extension sends customer data to the DHL web services for shipping fulfillment:
+The extension sends customer data to the DHL web services for shipping fulfillment:
 
 * In order to determine possible value-added services in checkout, the consumer's **postal code** is sent to the DHL Parcel Management API.
 * In order to create a shipping label, the consumer's **shipping address** is sent to the DHL Business Customer Shipping API.
@@ -564,7 +564,7 @@ The accuracy of the message depends on the type of error. In cases where only a 
 
 ### Review log files
 
-The DHL Shipping extension can be configured to log web service communication. Navigate to the module configuration and enable logging.
+The extension can be configured to log web service communication. Navigate to the module configuration and enable logging.
 
 ```
 Stores → Configuration → Sales → DHL Shipping → DHL Paket → General Settings → Logging: Yes
@@ -611,7 +611,7 @@ The _Print Only If Codeable_ option controls whether a shipping label should be 
 
 ## Uninstallation
 
-Uninstalling the DHL Shipping extension consists of two steps: removing data from the database and removing files from the project:
+Uninstalling the extension consists of two steps: removing data from the database and removing files from the project:
 
 ```
 ./bin/magento module:uninstall --remove-data Dhl_Paket Dhl_PaketReturns Dhl_UnifiedTracking Dhl_Ui Dhl_ShippingCore
