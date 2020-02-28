@@ -461,31 +461,31 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
   * `amount`: Steuerbetrag für Serviceaufschlag in Währung des Shops
   * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung des Shops
 
-### How to offer return shipments
+### Nutzung von Retouren
 
 The DHL Shipping extension enables merchants and consumers to create return shipment labels, either together with the regular shipping label or on demand.
 
 > To use the returns feature in production, the DHL Business Customer account contract must include the *Returns* feature as well as a billing number for the *Returns* shipping product.
 
-#### Enclosed return label
+#### Beilegeretoure
 
-A return shipment label can be requested together with the regular shipping label. This can be achieved per shipment in the packaging popup, or by default via the module configuration.
+Ein Retourenlabel kann zusammen mit dem regulären Versandlabel angefordert werden. Dies kann pro Sendung im Packaging-Popup oder standardmäßig über die Modulkonfiguration erreicht werden.
 
-To book a return shipment label individually per shipment, select the _Return Shipment_ service in the packaging popup.
+Um ein Retourenlabel für eine einzelne Sendung zu buchen, wählen Sie im Packaging-Popup den Service _Beilegeretoure_.
 
 ![de__enclosed_return_label_service_selection](uploads/0c963598870d26e0f17a7ac038953839/en__enclosed_return_label_service_selection.png)
 
-To book a return shipment label by default with mass-processed shipments, select the _Return Shipment_ service in the module configuration.
+Um standardmäßig ein Retourenlabel bei der Massenverarbeitung von Sendungen zu erstellen, aktivieren Sie _Beilegeretoure_ in der Modulkonfiguration.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Shipment Defaults → Additional Services → Use Return Shipment Service: Yes
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure verwenden
 ```
 
 ![de__enclosed_return_label_default_setting](uploads/12864ca0815e9c86ab13702464fe37d4/en__enclosed_return_label_default_setting.png)
 
-The return shipment label will be available as additional page in the label PDF and can be [printed](#how-to-access-shipping-labels) and enclosed in the parcel.
+Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruckt](#how-to-access-shipping-labels) und beim Versand ins Paket gelegt werden.
 
-#### On-demand returns
+#### Online-Retoure
 
 A return shipment label can be created on-demand by merchants or consumers after a shipment was created. This option integrates with the native RMA feature on Magento® Commerce (formerly Enterprise Edition) but is also available on Magento® Open Source (formerly Community Edition). The difference between both platforms is that Magento® Commerce allows to authorize a return first, while on Magento® Open Source the consumer can create a return shipment label anytime with no prior authorization. An on-demand return shipment label can be created with DHL Paket no matter which carrier delivered the original parcel.
 
