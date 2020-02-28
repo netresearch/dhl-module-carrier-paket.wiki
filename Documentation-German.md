@@ -348,24 +348,24 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen
 ```
 
-### How to track a shipment
+### Sendungsverfolgung (Tracking)
 
-The DHL Shipping extension enables consumers and merchants to track delivery progress directly within the application. The tracking popup can be accessed through the following paths:
+Mit der DHL Shipping-Erweiterung können Käufer und Händler den Versandfortschritt direkt verfolgen. Auf das Tracking-Popup kann über die folgenden Pfade zugegriffen werden:
 
-* Admin panel users:
-  * `Sales → Orders → View → Shipping & Handling Information Section → Track Order`
-  * `Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → Track this shipment`
-  * `Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]`
-  * `Sales → Shipments → View → Shipping and Tracking Information Section → Track this shipment`
-  * `Sales → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]`
-* Registered users in shop frontend:
-  * `My Account → My Orders → Order Shipments → Track All Shipments`
-  * `My Account → My Orders → Order Shipments → Track this shipment`
-  * `My Account → My Orders → Order Shipments → [Tracking Number]`
-* Guests in shop frontend:
-  * Orders and Returns → Order Shipments → Track All Shipments
-  * Orders and Returns → Order Shipments → Track this shipment
-  * Orders and Returns → Order Shipments → [Tracking Number]
+* Admin-Panel Benutzer:
+  * `Verkäufe → Bestellungen → Ansehen → Abschnitt Versandinformationen → Bestellung verfolgen`
+  * `Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformation → Sendung verfolgen`
+  * `Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformation → [Tracking-Nummer]`
+  * `Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformation → Diese Sendung verfolgen`
+  * `Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformation → [Tracking-Nummer]`
+* Registrierte Benutzer im Shop-Frontend:
+  * `Mein Konto → Meine Bestellungen → Lieferungen → Alle Sendungen verfolgen`
+  * `Mein Konto → Meine Bestellungen → Lieferungen → Diese Sendung verfolgen`
+  * `Mein Konto → Meine Bestellungen → Lieferungen → [Tracking-Nummer]`
+* Gäste im Shop-Frontend:
+  * `Bestellungen und Retouren → Lieferungen → Alle Sendungen verfolgen`
+  * `Bestellungen und Retouren → Lieferungen → Diese Sendung verfolgen`
+  * `Bestellungen und Retouren → Lieferungen → [Tracking-Nummer]`
 
 If a tracking history is available, tracking events will be displayed in the popup. Otherwise (e.g. if the shipping label has been created but not yet been scanned/processed by DHL Paket), an external link to the DHL Track & Trace portal will be shown.
 
@@ -393,7 +393,7 @@ As long as shipment orders are not manifested, they can be cancelled at no charg
 
 ```
 Sales → Shipments → View
-Sales → Orders → View → Shipments → View
+Verkäufe → Bestellungen → Ansehen → Shipments → View
 ```
 
 If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL Paket labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento® does not allow to recreate them individually.
@@ -499,7 +499,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Retur
 In Magento® Open Source, return shipment labels can be created from the order view page in the customer account.
 
 ```
-My Account → My Orders → View Order → Create Return Label
+Mein Konto → Meine Bestellungen → View Order → Create Return Label
 Orders and Returns → Submit Order Data →  Create Return Label (Guest)
 ```
 
