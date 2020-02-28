@@ -525,7 +525,7 @@ Otherwise, if enabled, the native RMA process requires consumers to request a re
 The DHL Shipping extension sends customer data to the DHL web services for shipping fulfillment:
 
 * In order to determine possible value-added services in checkout, the consumer's **postal code** is sent to the DHL Parcel Management API.
-* In order to book a shipping label in admin panel, the consumer's **shipping address** is sent to the DHL Business Customer Shipping API.
+* In order to create a shipping label, the consumer's **shipping address** is sent to the DHL Business Customer Shipping API.
 * If the *Parcel Announcement* service was chosen, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery progress updates.
 * If the *Pickup Location Delivery* (Packstation or Postfiliale) service was chosen, the consumer's **Postnumber** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
 * If *Postfiliale* delivery service was chosen and no "Postnumber" was specified, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
