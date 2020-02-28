@@ -557,7 +557,9 @@ Error responses from the DHL Paket web service are added to the order comments h
 The accuracy of the message depends on the type of error. In cases where only a generic error message was added, the exact failure cause of an order with label status _Failed_ can be obtained by processing that particular order individually:
 
 * When shipping an order manually via the packaging popup, the error message from the web service is immediately visible.
+
   ![en__error_message_packaging_popup](uploads/8c60988828aecb2d83b785ec63712012/en__error_message_packaging_popup.png)
+
 * When shipping via the *Create Shipments* mass-action, the error cause(s) for the particular order is displayed above the orders listing.
 
   ![en__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
