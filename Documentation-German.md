@@ -487,44 +487,44 @@ Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruc
 
 #### Online-Retoure
 
-A return shipment label can be created on-demand by merchants or consumers after a shipment was created. This option integrates with the native RMA feature on Magento® Commerce (formerly Enterprise Edition) but is also available on Magento® Open Source (formerly Community Edition). The difference between both platforms is that Magento® Commerce allows to authorize a return first, while on Magento® Open Source the consumer can create a return shipment label anytime with no prior authorization. An on-demand return shipment label can be created with DHL Paket no matter which carrier delivered the original parcel.
+Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden, nachdem eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento® Commerce (ehemals Enterprise Edition) integrieren, ist jedoch auch in Magento® Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento® Commerce die vorige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento® Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit DHL Paket kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur das Paket geliefert hat.
 
-Both platform editions require the *DHL Paket Returns* feature to be enabled and account credentials to be configured:
-
-```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Returns
-```
-
-In Magento® Open Source, return shipment labels can be created from the order view page in the customer account.
+Für beide Plattform-Editionen muss die Funktion *DHL Paket Retoure* aktiviert werden und die Logindaten müssen konfiguriert sein:
 
 ```
-Mein Konto → Meine Bestellungen → View Order → Create Return Label
-Orders and Returns → Submit Order Data →  Create Return Label (Guest)
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Retoure
+```
+
+In Magento® Open Source können Retourenlabel in der Bestellansicht im Kundenkonto erstellt werden.
+
+```
+Mein Konto → Meine Bestellungen → Bestellung ansehen → Retourenlabel erstellen
+Bestellungen und Retouren → Bestelldaten absenden → Retourenlabel erstellen (Gast)
 ```
 
 ![de__ondemand_return_button_guest](uploads/c070ea130b12d8cc41abdaa73913e646/en__ondemand_return_button_guest.png)
 
-A form opens to review the sender address and select items to return. On form submission, a new page opens with the return shipment label PDF and (in case of domestic shipments) a QR-code image. The QR code image can be used to have the label printed by a courier or a drop-off location (e.g. post office) when handing over the return shipment.
+Es erscheint ein Formular, in dem Sie die Absenderadresse überprüfen und die Artikel auswählen können, die retourniert werden sollen. Beim Absenden des Formulars wird eine neue Seite mit dem Retourenlabel-PDF und (bei Versand im Inland) einem QR-Code-Bild geöffnet. Das QR-Code-Bild kann verwendet werden, um das Retourenlabel bei der Übergabe der Retoure von einem Paketboten oder einer Abgabestelle (z. B. einer Postfiliale) drucken zu lassen.
 
 ![de__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
-The same process is available to consumers on Magento® Commerce if the native RMA feature is disabled for store frontend.
+Der gleiche Ablauf steht Kunden in Magento® Commerce zur Verfügung, wenn die native RMA-Funktion für das Store-Frontend deaktiviert ist.
 
 ```
-Stores → Configuration → Sales → Sales → RMA Settings → Enable RMA on Storefront: No
+Stores → Konfiguration → Verkäufe → Verkäufe → RMA Einstellungen → RMA in Storefront aktivieren: Nein
 ```
 
-Otherwise, if enabled, the native RMA process requires consumers to request a return which can then be authorized or declined by the merchant. Refer to the [Magento® Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html) for more information about the native RMA process.
+Wenn der native RMA-Prozess hingegen aktiviert ist, muss der Käufer die Retoure zunächst anfragen, welche dann vom Händler genehmigt oder abgelehnt werden kann. Lesen Sie die dazu die [Magento® Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html).
 
 
 -----
 
-## Data privacy
+## Datenschutz
 
-The DHL Shipping extension sends customer data to the DHL web services for shipping fulfillment:
+Die DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an die DHL-Webservices:
 
-* In order to determine possible value-added services in checkout, the consumer's **postal code** is sent to the DHL Parcel Management API.
-* In order to book a shipping label in admin panel, the consumer's **shipping address** is sent to the DHL Business Customer Shipping API.
+* Um verfügbare Zusatzservices im Checkout zu ermitteln, wird die **Postleitzahl** des Käufers an die DHL Parcel Management API gesendet.
+* Um ein Versandlabel zu erstellen, wird die **Empfängeradresse** des Käufers an die DHL Business Customer Shipping API gesendet.
 * If the *Parcel Announcement* service was chosen, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery progress updates.
 * If the *Pickup Location Delivery* (Packstation or Postfiliale) service was chosen, the consumer's **Postnumber** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
 * If *Postfiliale* delivery service was chosen and no "Postnumber" was specified, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
