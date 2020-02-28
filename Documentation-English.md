@@ -381,7 +381,7 @@ To process a list of orders manually, navigate to the order list, select the ord
 
 To process all pending orders automatically
 * [set up cron](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) and
-* configure automated shipping label processing via `Stores → Configuration → Sales → DHL Shipping → General Configuration → General Settings → Bulk / Cron Settings`.
+* configure automated shipping label processing via `Stores → Configuration → Sales → DHL Shipping → General Configuration → Bulk / Cron Settings`.
 
 When using cron for fully automated processing, it is highly recommended to keep an eye on shipment statuses to avoid accumulation of failed label requests.
 
