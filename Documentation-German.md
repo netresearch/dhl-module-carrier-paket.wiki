@@ -531,85 +531,85 @@ Die DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an 
 * Wenn der Service *Wunschnachbar* ausgewählt wurde, wird die **Adresse des Nachbarn** an die DHL Business Customer Shipping API gesendet, damit der Paketbote das Paket dorthin liefert.
 * Um ein Retourenlabel zu buchen, wird die **Empfängeradresse** des Käufers an die DHL Retouren API gesendet.
 
-In addition to the Magento® database schema, the extension stores consumer data in the following database tables:
+Zusätzlich zum Standard Magento® Datenbank-Schema speichert die Extension folgende Kundendaten in den genannten Datenbank-Tabellen:
 
-* `dhlgw_recipient_street`: The `sales_order_address.street` field, split into parts (street name, street number, address addition)
-* `dhlgw_quote_address_shipping_option_selection` and `dhlgw_order_address_shipping_option_selection`: value-added service details specified in checkout, e.g.
-  * the consumer's "Postnumber" in case of pickup location delivery or
-  * the neighbour's address in case of preferred neighbour delivery.
+* `dhlgw_recipient_street`: Das `sales_order_address.street` Feld, aufgeteilt in Straßenname, Hausnummer, Adresszusatz
+* `dhlgw_quote_address_shipping_option_selection` und `dhlgw_order_address_shipping_option_selection`: Details zu Zusatzservices, die im Checkout gewählt wurden, z.B.
+  * die Postnummer des Käufers bei Lieferung an einen Abholort
+  * die Adresse des Nachbarn bei Nutzung des Wunschnachbar-Service
 
-If logging has been enabled, the DHL log files in the Magento® log directory may also contain the aforementioned data. Logging should be enabled for troubleshooting only, and the log files should be cleared regularly.
+Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien im Magento®-Logverzeichnis ebenfalls die oben genannten Daten enthalten. Die Protokollierung sollte nur zur Fehlerbehebung aktiviert sein, und die Log sollten regelmäßig gelöscht werden.
 
 -----
 
-## Troubleshooting
+## Fehlerbehebung
 
-The *Label Status* column in the orders grid indicates when a label creation failed. This section describes different ways to track down and fix error causes. In case of any questions not answered in this section, please have a look at the [Support Portal (FAQ)](http://dhl.support.netresearch.de/).
+Die Spalte *DHL Label Status* in der Bestellliste zeigt an, wenn eine Labelerstellung fehlgeschlagen ist. In diesem Abschnitt werden verschiedene Möglichkeiten zum Aufspüren und Beheben von Fehlerursachen beschrieben. Falls Sie Fragen haben, die in diesem Abschnitt nicht beantwortet wurden, schauen Sie bitte in das [Support Portal (FAQ)](http://dhl.support.netresearch.de/).
 
-### Review response messages
+### Webservice-Antworten prüfen
 
-Error responses from the DHL Paket web service are added to the order comments history.
+Fehlermeldungen vom DHL Paket Webservice werden zu den Bestellkommentaren hinzugefügt.
 
 ![de__error_message_comments_history](uploads/ed1fab84cbbfdd82cb23a392e2c1003e/en__error_message_comments_history.png)
 
-The accuracy of the message depends on the type of error. In cases where only a generic error message was added, the exact failure cause of an order with label status _Failed_ can be obtained by processing that particular order individually:
+Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur eine allgemeine Fehlermeldung erscheint, kann die genaue Fehlerursache ermittelt werden, indem die Bestellung einzeln (von Hand) verarbeitet wird:
 
-* When shipping an order manually via the packaging popup, the error message from the web service is immediately visible.
+* Wenn Sie eine Bestellung manuell über das Packaging-Popup versenden, wird die Fehlermeldung des Webservices sofort angezeigt.
   ![de__error_message_packaging_popup](uploads/8c60988828aecb2d83b785ec63712012/en__error_message_packaging_popup.png)
-* When shipping via the *Create Shipments* mass-action, the error cause(s) for the particular order is displayed above the orders listing.
-
+* Beim Nutzung der Massenaktion *Sendungen erstellen* werden die Fehlerursachen für die jeweilige Bestellung über der Auftragsliste angezeigt.
   ![de__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
 
-### Review log files
+### Log-Dateien prüfen
 
-The DHL Shipping extension can be configured to log web service communication. Navigate to the module configuration and enable logging.
+Die DHL Shipping-Erweiterung kann so konfiguriert werden, dass die Webservice-Kommunikation protokolliert wird. Navigieren Sie zur Modulkonfiguration und aktivieren Sie die Protokollierung (Logging).
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → General Settings → Logging: Yes
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → General Settings → Log Level
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Returns → General Settings → Logging: Yes
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Returns → General Settings → Log Level
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Allgemeine Einstellungen → Protokollierung
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Allgemeine Einstellungen → Protokollierungsstufe
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierung
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierungsstufe
 ```
 
-The *Log Level* setting allows to filter the messages by severity:
+Die *Protokollierungsstufe* filter die Meldungen je nach Schweregrad:
 
-* Errors: Requests that failed to create a label
-* Warnings: *Errors* + Requests that succeeded to create a label, but with issues solved at the web service
-* Info: *Errors* + *Warnings* + Requests that succeeded to create a label with no issues
+* Fehler: Requests, bei denen die Label-Erstellung fehlgeschlagen ist
+* Warnungen: *Fehler* + Requests mit erfolgreicher Label-Erstellungen, bei denen aber Probleme aufgetreten sind, die vom Webservice gelöst wurden
+* Info: *Fehler* + *Warnungen* + erfolgreiche Label-Erstellungen ohne Probleme
 
-Log files can be found in the Magento® log directory:
+Die Log-Dateien liegen im Magento® Log-Verzeichnis:
 * `var/log/dhl_paket.log`
 * `var/log/dhl_paket_returns.log`
 
-### Resolving errors
+### Fehler beheben:
 
-Once the error cause is known, the input data can be corrected to successfully create a label. The relevant data sets for shipping label creation are:
+Sobald die Fehlerursache bekannt ist, können die Daten korrigiert werden, um ein Label zu erstellen. Die relevanten Daten für die Erstellung von Labels sind:
 
-* Module configuration
-* Shipping address
-* Shipping options
+* Modulkonfiguration
+* Adressen (Absender und Empfänger)
+* Versandoptionen
 
-In the **module configuration**, make sure the DHL Business Customer account data (user, password, EKP) are properly configured. Participation numbers must be set according to the account contract positions. The contract position billing number consists of *EKP*, *Procedure* and *Participation.* Example:
+Stellen Sie in der **Modulkonfiguration** sicher, dass die DHL Geschäftskundendaten (Benutzer, Kennwort, EKP) korrekt konfiguriert sind. Die Teilnahmenummern müssen entsprechend den Vertragsdaten im DHL Konto eingetragen werden. Die Abrechnungsnummer besteht aus *EKP*, *Verfahren* und *Teilnahmenummer*. Beispiel:
 
-| Billing Number | EKP        | Procedure    | Participation |
-|----------------|------------|--------------|---------------|
-| 22222222220101 | 2222222222 | 01 (V01PAK)  | 01            |
-| 22222222225302 | 2222222222 | 53 (V53WPAK) | 02            |
-| 22222222220703 | 2222222222 | 07 (V07PAK)  | 03            |
 
-The consumer's **shipping address** can be edited in the order's *Address Information* section. Editing the address will trigger a mechanism to split the street into separate street name and house number fields. If that mechanism fails or does not lead to the desired result, the split address can be edited manually.
+| Abrechnungsnummer | EKP        | Verfahren    | Teilnahmenummer |
+|-------------------|------------|--------------|-----------------|
+| 22222222220101    | 2222222222 | 01 (V01PAK)  | 01              |
+| 22222222225302    | 2222222222 | 53 (V53WPAK) | 02              |
+| 22222222220703    | 2222222222 | 07 (V07PAK)  | 03              |
+
+Die **Empfängeradresse** des Käufers kann im Abschnitt *Adressinformationen* der Bestellung bearbeitet werden. Durch Bearbeiten der Adresse wird ein Mechanismus ausgelöst, mit dem die Straßenadresse in separate Felder für Straßenname, Hausnummer und Adresszusatz aufgeteilt wird. Wenn dieser Mechanismus fehlschlägt oder nicht zum gewünschten Ergebnis führt, kann die geteilte Adresse manuell nachbearbeitet werden.
 
 ![de__address_edit](uploads/a9349aebc4fe1886754f49cb69a3e774/en__address_edit.png)
 
-The _Print Only If Codeable_ option controls whether a shipping label should be booked even though address validation errors occur. If this option is enabled, any validation error will prevent the label from being created. If disabled, the DHL web service will attempt to correct minor mistakes in the address, if possible.
+Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeable) steuert, ob ein Versandetikett gebucht werden soll, obwohl Adressvalidierungsfehler auftreten. Wenn diese Option aktiviert ist, verhindert ein Validierungsfehler, dass das Etikett erstellt wird. Wenn deaktiviert, versucht der DHL-Webservice, kleinere Fehler in der Adresse zu korrigieren, sofern möglich.
 
-**Shipping options** (e.g. wrong weight or invalid service selections) can be corrected by shipping an order manually using the packaging popup.
+**Versandoptionen** (z.B. falsches Gewicht oder ungültige Serviceauswahl) können korrigiert werden, indem eine Bestellung manuell über das Packaging-Popup verarbeitet wird.
 
 -----
 
-## Uninstallation
+## Deinstallation
 
-Uninstalling the DHL Shipping extension consists of two steps: removing data from the database and removing files from the project:
+Die Deinstallation der DHL Shipping-Erweiterung besteht aus zwei Schritten: Entfernen von Daten aus der Datenbank und Entfernen von Dateien aus dem Projekt:
 
 ```
 ./bin/magento module:uninstall --remove-data Dhl_Paket Dhl_PaketReturns Dhl_UnifiedTracking Dhl_Ui Dhl_ShippingCore
