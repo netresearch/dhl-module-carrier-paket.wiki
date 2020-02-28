@@ -18,18 +18,18 @@ The DHL Shipping extension for Magento® 2 consists of multiple packages. As an 
 
 -----
 
-## Migration from previous "DHL Shipping" extension versions
+## Migration from previous "DHL Shipping" extension
 
-If you are upgrading from [DHL Shipping for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install the new DHL Shipping version **before** uninstalling the old DHL Shipping extension. Having both extensions installed in parallel has the following advantages:
+If you are switching from [DHL Versenden for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install the new DHL Shipping extension **before** uninstalling the old DHL Versenden extension. Having both extensions installed in parallel has the following advantages:
 * Product attributes are migrated automatically
 * The switch to the new module is a seamless experience in checkout
 * Orders placed using the old DHL Shipping extension can still be fulfilled/finalized
 
-Once the attributes are migrated and all shipments are processed, it is highly recommended to uninstall the [previous DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) including its data. Please refer to the extension's [uninstallation instructions](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
+Once the attributes are migrated and all shipments are processed, it is highly recommended to uninstall the [previous DHL Versenden extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) including its data. Please refer to the extension's [uninstallation instructions](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
 
 ### Attribute migration
 
-The [previous DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) already introduced the following additional product attributes:
+The [previous DHL Versenden extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) already introduced the following additional product attributes:
 
 * Tariff Number (HS Code)
 * DHL Item Description
@@ -41,15 +41,15 @@ These attributes' values are automatically copied during installation to new DHL
 php ./bin/magento dhlgw:migrate-attribute
 ```
 
-### Enable for Checkout
+### Enable for checkout
 
-The [previous DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) uses an offline shipping method for rates calculation. This assignment (mapping) is configured here:
+The [previous DHL Versenden extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) used an offline shipping method for rates calculation. This assignment (mapping) was configured here:
 
 ```
 Stores → Configuration → Sales → Shipping Methods → DHL Shipping → General Shipping Settings → Shipping Methods for DHL Shipping
 ```
 
-To disable [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html), go through all of the selected shipping methods and disable them. For example, if you used Flatrate in conjunction with [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html), do this:
+To disable [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html), go through all of the selected shipping methods and disable them. For example, if you used Flatrate in conjunction with [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html), do this:
 
 ```
 Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
@@ -59,13 +59,13 @@ To prepare DHL Shipping for checkout, follow the section [How to check out with 
 
 ### Order fulfillment
 
-Both extensions ([the old DHL Shipping extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) and the newer DHL Shipping) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process old DHL Shipping orders with the new DHL Shipping version or vice versa.
+Both extensions ([DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) and the newer DHL Shipping) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Versenden orders with the new DHL Shipping extension or vice versa.
 
-As long as [DHL Shipping](https://marketplace.magento.com/dhl-module-shipping-m2.html) is installed, shipping labels for it's orders can still be retrieved.
+As long as [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) is installed, shipping labels for it's orders can still be retrieved.
 
 -----
 
-## Production Requirements
+## Production requirements
 
 The DHL Shipping extension communicates with DHL Business Customer Shipping web services. The integration can be tested using the extension's sandbox mode.
 
@@ -87,7 +87,7 @@ The following section describes common use-cases of shipping fulfillment. The in
 
 ### How to check out with DHL Paket
 
-#### Store Configuration
+#### Store configuration
 
 The DHL Shipping extension supports shipping from Germany only. It is essential to have the store configuration set up accordingly:
 
@@ -105,7 +105,7 @@ Note that all addresses must be valid. Data like "test street 123" will not work
 
 #### Rates configuration
 
-In order to offer DHL shipping services to customers, at least one shipping method must be configured and linked to DHL Shipping. To configure a shipping method, navigate to the _Shipping Methods_ section. The following example uses the built-in _Flat Rate_ shipping method.
+In order to offer shipping with DHL to customers, at least one shipping method must be configured and linked to DHL Shipping. To configure a shipping method, navigate to the _Shipping Methods_ section. The following example uses the built-in _Flat Rate_ shipping method.
 
 Navigate to the _Flat Rate_ shipping method configuration:
 
@@ -115,7 +115,7 @@ Stores → Configuration → Sales → Shipping Methods → Flat Rate
 
 The shipping cost is subject to your individual contract. Configure the rates according to the method's capabilities. This sets the shipping price which will be collected from the customer.
 
-Set the display name to be shown in the checkout. Make sure the method itself (in this case *Flat Rate*) is **not enabled**.
+Set the display name to be shown in the checkout. Make sure the method itself (in this example _Flat Rate_) is **not enabled**.
 
 ![en__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/en__flatrate_settings.png)
 
@@ -127,7 +127,7 @@ Navigate to the _DHL Paket_ shipping method configuration.
 Stores → Configuration → Sales → DHL Shipping → DHL Paket
 ```
 
-In the _General Settings_ group, enable the shipping method. Note that this only controls the shipping method availability in the checkout. Features succeeding order placement (e.g. shipment processing, tracking history) are available regardless of this setting.
+In the _General Settings_ section, enable the shipping method. Note that this only controls the shipping method availability in the checkout. Features succeeding order placement (e.g. shipment processing, tracking history) are available regardless of this setting.
 
 In the _Checkout Presentation_ group, select the offline shipping method to be used for rates calculation (in this example: _Flat Rate_).
 
@@ -228,26 +228,27 @@ Sales → Orders → View → Shipments → View → Shipping and Tracking Infor
 Creating a cross-border (international) shipment is similar to [domestic shipments](#how-to-create-a-domestic-shipping-label). When a shipment requires a customs declaration, the DHL packaging popup displays additional form fields: 
 
 * Item customs value
-* Item export description
 * Tariff number (HS code)
 * Country of origin
+* Item export description
 * Package customs value
 * Package description
 * Terms of trade
 * Content type
+* Content description
 * Additional fee
 * Place of committal
 * Permit number
 * Attestation number
-* Electronic export notification
+* Electronic export notification (yes / no)
 
 ![en__packaging_popup_customs](uploads/ddfaf41a193cc6a4354c3a0c630e4fd9/en__packaging_popup_customs.png)
 
 The additional parameters are prefilled with default values from the catalog (product attributes) and store configuration:
 
-* Customs values are derived from the catalog prices and tax configuration.
-* Export description, HS code, and country of origin can be managed in the product catalog.
-* The package description and customs value are derived from the individual items.
+* Customs values are derived from the catalog prices and tax configuration
+* Export description, HS code, and country of origin can be managed in the product catalog
+* The package description and customs value are derived from the individual items
 * The remaining parameters can be configured in the module configuration:
 
 ```
