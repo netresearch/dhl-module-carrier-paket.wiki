@@ -54,7 +54,7 @@ Um [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) 
 Stores → Konfiguration → Verkäufe → Versandarten → Flatrate → Aktiviert: Nein
 ```
 
-Um DHL Shipping für den Checkout einzurichten, lesen Sie den Abschnitt [Checkout mit DHL über die Shipping-Extension](#checkout-mit-dhl-über-die-shipping-extension).
+Um den Versand  mit DHL für den Checkout einzurichten, lesen Sie den Abschnitt [Checkout mit DHL über die Shipping-Extension](#checkout-mit-dhl-über-die-shipping-extension).
 
 ### Bestellabwicklung
 
@@ -66,7 +66,7 @@ Solange [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.h
 
 ## Anforderungen für Produktivbetrieb
 
-Die DHL Shipping-Extension kommuniziert mit den Webservices des DHL Geschäftskundenversands. Die Integration kann im Sandbox-Modus getestet werden.
+Die Extension kommuniziert mit den Webservices des DHL Geschäftskundenversands. Die Integration kann im Sandbox-Modus getestet werden.
 
 Um die Extension im Produktivbetrieb nutzen zu können, ist ein DHL-Geschäftskundenvertrag erforderlich. Ein Konto bei DHL Paket Deutschland kann über das [DHL Registrierungsformular](https://www.dhl.de/de/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html) eingerichtet werden.
 
@@ -296,7 +296,7 @@ Beachten Sie bitte, dass hiermit nur die Versandlabel geöffnet werden können, 
 
 ### DHL-Zusatzservices anbieten (für Käufer)
 
-DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der DHL Shipping-Erweiterung können Händler dem Käufer diese Dienste über die Modulkonfiguration anbieten:
+DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der Extension können Händler dem Käufer diese Dienste über die Modulkonfiguration anbieten:
 
 ```
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen
@@ -312,7 +312,7 @@ Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht b
 
 ### Lieferungen an DHL-Abholorte (für Käufer)
 
-Mit der DHL Shipping-Erweiterung können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
+Mit der Extension können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
 
 ![de__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/de__parcel_station_search.png)
 
@@ -351,7 +351,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 
 ### Sendungsverfolgung (Tracking)
 
-Mit der DHL Shipping-Erweiterung können Käufer und Händler den Versandfortschritt direkt verfolgen. Auf das Tracking-Popup kann über die folgenden Pfade zugegriffen werden:
+Mit der Extension können Käufer und Händler den Versandfortschritt direkt verfolgen. Auf das Tracking-Popup kann über die folgenden Pfade zugegriffen werden:
 
 * Admin-Panel Benutzer:
   * `Verkäufe → Bestellungen → Ansehen → Abschnitt Versandinformationen → Bestellung verfolgen`
@@ -372,7 +372,7 @@ Wenn Trackinginformationen verfügbar sind, wird der Ablauf im Popup angezeigt. 
 
 ### Massenverarbeitung von Sendungen (Mass-Action)
 
-Das manuelle Erstellen von Sendungen kann für Händler mit einem hohen Sendungsvolumen zeitaufwändig sein. Um dieses Problem zu lösen, ermöglicht die Erweiterung DHL Shipping die Massenverarbeitung von Sendungen, entweder manuell oder vollautomatisch.
+Das manuelle Erstellen von Sendungen kann für Händler mit einem hohen Sendungsvolumen zeitaufwändig sein. Um dieses Problem zu lösen, ermöglicht die Extension die Massenverarbeitung von Sendungen, entweder manuell oder vollautomatisch.
 
 Für beide Varianten müssen Produktattribute und Standardeinstellungen in der Modulkonfiguration (zusätzliche Services, Zolleinstellungen usw.) korrekt festgelegt worden sein. Sendungen, die eine Händlerinteraktion erfordern (z.B. weil das Artikelgewicht nicht im Katalog konfiguriert ist), können nicht über die Massenverarbeitung verarbeitet werden.
 
@@ -402,7 +402,7 @@ Wenn die Stornierung der Trackingnummern über Webservice nicht fehlgeschlagen i
 Beachten Sie, dass in seltenen Fällen einer teilweisen Stornierung (d.h. einige der Trackingnummern konnten storniert werden, andere jedoch nicht) die Label dennoch aus dem System gelöscht werden.
 
 ### Überblick über den Label-Status von Bestellungen
-Der Magento®-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlabel* erstellt wurde oder nicht. Dafür fügt die Erweiterung DHL Shipping der Bestellliste eine separate Spalte *DHL Label Status* hinzu. Die möglichen Einträge sind:
+Der Magento®-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlabel* erstellt wurde oder nicht. Dafür fügt die Extension der Bestellliste eine separate Spalte *DHL Label Status* hinzu. Die möglichen Einträge sind:
 
 * *Ausstehend*: Versandlabel wurden storniert oder noch nicht erstellt.
 * *Teilweise*: Versandlabel wurden für einige der bestellten Artikel erstellt.
@@ -417,11 +417,11 @@ Um nach bestimmten Zuständen zu suchen kann die Filterfunktion genutzt werden:
 
 ![de__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
 
-Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Shipping for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
+Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
 
 ### Export von Versandinformationen
 
-Die DHL Shipping-Erweiterung sammelt verschiedene Daten für die Versanderfüllung, die nicht Teil des Standard-Magento®-Datenschemas sind:
+Die Extension sammelt verschiedene Daten für die Versanderfüllung, die nicht Teil des Standard-Magento®-Datenschemas sind:
 
 * Paket-Parameter: Paket-Voreinstellungen, Zollinformationen
 * Artikel-Parameter: zusätzliche Produktattribute, Zollinformationen
@@ -464,13 +464,13 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
 
 ### Nutzung von Retouren
 
-The DHL Shipping extension enables merchants and consumers to create return shipment labels, either together with the regular shipping label or on demand.
+Mit der Extension können Retourenlabel entweder zusammen mit dem regulären Versandetikett oder nachträglich auf Anfrage erstellt werden.
 
-> To use the returns feature in production, the DHL Business Customer account contract must include the *Returns* feature as well as a billing number for the *Returns* shipping product.
+> Um die Retourenfunktion nutzen zu können, muss der DHL Geschäftskundenvertrag die Funktion *Retouren* sowie eine Abrechnungsnummer für das Produkt *Retoure* enthalten.
 
-#### Beilegeretoure
+#### Beilegeretoure (für Händler)
 
-Ein Retourenlabel kann zusammen mit dem regulären Versandlabel angefordert werden. Dies kann pro Sendung im Packaging-Popup oder standardmäßig über die Modulkonfiguration erreicht werden.
+Ein Retourenlabel kann durch den Händler zusammen mit dem regulären Versandlabel angefordert werden. Dies kann pro Sendung im Packaging-Popup oder standardmäßig über die Modulkonfiguration erreicht werden.
 
 Um ein Retourenlabel für eine einzelne Sendung zu buchen, wählen Sie im Packaging-Popup den Service _Beilegeretoure_.
 
@@ -484,11 +484,11 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 
 ![de__enclosed_return_label_default_setting](uploads/12864ca0815e9c86ab13702464fe37d4/en__enclosed_return_label_default_setting.png)
 
-Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruckt](#how-to-access-shipping-labels) und beim Versand ins Paket gelegt werden.
+Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruckt](#zugriff-auf-versandlabel) und beim Versand ins Paket gelegt werden.
 
-#### Online-Retoure
+#### Online-Retoure (für Händler und Käufer)
 
-Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden, nachdem eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento® Commerce (ehemals Enterprise Edition) integrieren, ist jedoch auch in Magento® Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento® Commerce die vorige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento® Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit DHL Paket kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur das Paket geliefert hat.
+Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden, nachdem eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento® Commerce (ehemals Enterprise Edition) integrieren, ist aber auch in Magento® Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento® Commerce die vorige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento® Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit der Extension kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur das Paket geliefert hat.
 
 Für beide Plattform-Editionen muss die Funktion *DHL Paket Retoure* aktiviert werden und die Logindaten müssen konfiguriert sein:
 
