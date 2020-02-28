@@ -525,11 +525,11 @@ Die DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an 
 
 * Um verfügbare Zusatzservices im Checkout zu ermitteln, wird die **Postleitzahl** des Käufers an die DHL Parcel Management API gesendet.
 * Um ein Versandlabel zu erstellen, wird die **Empfängeradresse** des Käufers an die DHL Business Customer Shipping API gesendet.
-* If the *Parcel Announcement* service was chosen, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery progress updates.
-* If the *Pickup Location Delivery* (Packstation or Postfiliale) service was chosen, the consumer's **Postnumber** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
-* If *Postfiliale* delivery service was chosen and no "Postnumber" was specified, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
-* If the *Preferred Neighbour* service was chosen, the **neighbour's address** is sent to the DHL Business Customer Shipping API to have the courier deliver the parcel to an alternate location.
-* In order to book a return shipment label, the consumer's **shipping address** is sent to the DHL Returns API.
+* Wenn der Dienst *Paketankündigung* ausgewählt wurde, wird die **E-Mail-Adresse** des Käufers an die DHL Business Customer Shipping API gesendet, um den Käufer über den Paketzustellungs-Fortschritt zu informieren.
+* Wenn der Service *Zustellung an Abholort* (Packstation oder Postfiliale) ausgewählt wurde, wird die **Postnummer des Käufers** an die DHL Business Customer Shipping API gesendet, um den Käufer über die Paketzustellung zu informieren.
+* Wenn die Zustellung an eine *Postfiliale* ausgewählt wurde und keine Postnummer angegeben wurde, wird die **E-Mail-Adresse** des Käufers an die DHL Business Customer Shipping API gesendet, um den Käufer über die Paketzustellung zu informieren.
+* Wenn der Service *Wunschnachbar* ausgewählt wurde, wird die **Adresse des Nachbarn** an die DHL Business Customer Shipping API gesendet, damit der Paketbote das Paket dorthin liefert.
+* Um ein Retourenlabel zu buchen, wird die **Empfängeradresse** des Käufers an die DHL Retouren API gesendet.
 
 In addition to the Magento® database schema, the extension stores consumer data in the following database tables:
 
