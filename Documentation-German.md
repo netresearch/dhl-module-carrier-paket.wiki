@@ -367,25 +367,25 @@ Mit der DHL Shipping-Erweiterung können Käufer und Händler den Versandfortsch
   * `Bestellungen und Retouren → Lieferungen → Diese Sendung verfolgen`
   * `Bestellungen und Retouren → Lieferungen → [Tracking-Nummer]`
 
-If a tracking history is available, tracking events will be displayed in the popup. Otherwise (e.g. if the shipping label has been created but not yet been scanned/processed by DHL Paket), an external link to the DHL Track & Trace portal will be shown.
+Wenn Trackinginformationen verfügbar sind, wird der Ablauf im Popup angezeigt. Andernfalls (z. B. wenn das Versandetikett erstellt, aber noch nicht von DHL Paket gescannt / verarbeitet wurde) wird ein externer Link zum DHL Track & Trace-Portal angezeigt.
 
-### How to batch process shipments (mass-action)
+### Massenverarbeitung von Sendungen (Mass-Action)
 
-Creating shipments manually can be time-consuming for merchants with a high shipment volume. To solve this problem, the DHL Shipping extension allows batch processing shipments either manually or fully automated.
+Das manuelle Erstellen von Sendungen kann für Händler mit einem hohen Sendungsvolumen zeitaufwändig sein. Um dieses Problem zu lösen, ermöglicht die Erweiterung DHL Shipping die Massenverarbeitung von Sendungen, entweder manuell oder vollautomatisch.
 
-Both variants require product attributes and module configuration defaults (additional services, customs settings, etc.) to be properly set. Shipments that require merchant interaction (e.g. because item weight is not configured in the catalog) cannot be mass-processed.
+Für beide Varianten müssen Produktattribute und Standardeinstellungen in der Modulkonfiguration (zusätzliche Services, Zolleinstellungen usw.) korrekt festgelegt worden sein. Sendungen, die eine Händlerinteraktion erfordern (z.B. weil das Artikelgewicht nicht im Katalog konfiguriert ist), können nicht über die Massenverarbeitung verarbeitet werden.
 
-To process a list of orders manually, navigate to the order list, select the orders to process, and use the _Create Shipments_ mass action:
+Um mehrere bestimmte Bestellungen manuell zu verarbeiten, navigieren Sie zur Bestellliste, wählen Sie die zu verarbeitenden Bestellungen aus und verwenden Sie die Massenaktion _Sendungen erstellen_:
 
 ![de__orders_grid_mass_create](uploads/52129a3656f3ad2170e843f3c3a1a02b/en__orders_grid_mass_create.png)
 
-To process all pending orders automatically
-* [set up cron](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) and
-* configure automated shipping label processing via `Stores → Konfiguration → Verkäufe → Versenden mit DHL → General Configuration → General Settings → Bulk / Cron Settings`.
+Um alle wartenden Bestellungen automatisch zu verarbeiten
+* [richten Sie Cronjobs ein](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) und
+* konfigurieren Sie die automatische Label-Erstellung unter `Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Einstellungen für automatische Sendungserstellung`.
 
-When using cron for fully automated processing, it is highly recommended to keep an eye on shipment statuses to avoid accumulation of failed label requests.
+Wenn Sie Cronjobs für die vollautomatische Verarbeitung verwenden, wird dringend empfohlen, den Versandstatus im Auge zu behalten, um eine Anhäufung fehlgeschlagener Sendungen zu vermeiden.
 
-### How to cancel a shipment
+### Stornieren von Sendungen
 
 Labels created via the DHL Paket web service are liable for costs as soon as they are manifested – no matter if they end up being used or not. The shipment manifestation happens automatically every day in the DHL Business Customer Portal.
 
