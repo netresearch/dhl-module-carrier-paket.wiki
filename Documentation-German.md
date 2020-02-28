@@ -408,58 +408,58 @@ Der Magento®-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandl
 * *Verarbeitet*: Versandlabel wurden für alle bestellten Artikel erstellt.
 * *Fehlgeschlagen*: Versandlabel-Erstellung wurde versucht, ist aber fehlgeschlagen.
 
-To display the label status column, enable it in the *Columns* grid action:
+Damit der Label-Status in der Tabelle angezeigt wird, muss die Spalte in den Einstellungen aktiviert werden:
 
 ![de__orders_grid_label_status_column](uploads/440fdff277935e664fbc3acede68cda3/en__orders_grid_label_status_column.png)
 
-To search for particular statuses, select them in the *Filters* grid action:
+Um nach bestimmten Zuständen zu suchen kann die Filterfunktion genutzt werden:
 
 ![de__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
 
-Note that you might see two columns with DHL label statuses if you still have the [DHL Shipping for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installed.
+Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Shipping for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
 
-### How to export shipment data
+### Export von Versandinformationen
 
-The DHL Shipping extension collects various data for shipping fulfillment that is not part of the default Magento® data schema:
+Die DHL Shipping-Erweiterung sammelt verschiedene Daten für die Versanderfüllung, die nicht Teil des Standard-Magento®-Datenschemas sind:
 
-* Package options: parcel presets, customs values
-* Item options: additional product attributes, customs values
-* Service options: value-added services, incl. service charges
+* Paket-Parameter: Paket-Voreinstellungen, Zollinformationen
+* Artikel-Parameter: zusätzliche Produktattribute, Zollinformationen
+* Service-Parameter: DHL Zusatzservices incl. Mehrkosten
 
-This data is collected from various sources during the order and fulfillment process:
+Diese Daten werden von verschiedenen Quellen während des Bestell- und Verarbeitungsprozesses gesammelt:
 
-* user input in checkout
-* catalog data
-* user input in admin panel
-* module configuration
+* Nutzereingaben Checkout
+* Katalogdaten
+* Eingaben im Admin-Panel
+* Modulkonfiguration
 
-In order to enable third-party systems to fulfill shipments, the DHL Shipping extension extends the schema of the Magento® order.
+Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die Extension das Schema von Magento®-Bestellungen.
 
-Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevant for shipping fulfillment can be found in the following fields:
+Über einen REST API Aufruf von `{{baseUrl}}/V1/orders/:id` können die notwendigen Zusatzinformationen zur Versandverarbeitung aus folgenden Feldern gelesen werden:
 
 * `extension_attributes.shipping_assignments.shipping.`
   * `address.extension_attributes.`
-    * `dhlgw_street_name`: The name part of the shipping street
-    * `dhlgw_street_number`: The number part of the shipping street
-    * `dhlgw_street_supplement`: Additional street address information
+    * `dhlgw_street_name`: Straßenname (ohne Hausnummer)
+    * `dhlgw_street_number`: Hausnummer
+    * `dhlgw_street_supplement`: Zusatzangaben zur Straßenadresse
   * `total.extension_attributes.`
-    * `dhlgw_additional_fee`: The net service charge amount in the store currency
-    * `dhlgw_additional_fee_incl_tax`: The gross service charge amount in the store currency
-    * `base_dhlgw_additional_fee`: The net service charge amount in the base currency
-    * `base_dhlgw_additional_fee_incl_tax`: The gross service charge amount in the base currency
+    * `dhlgw_additional_fee`: Netto-Serviceaufschlag in Währung des Shops
+    * `dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Währung des Shops
+    * `base_dhlgw_additional_fee`: Netto-Serviceaufschlag in Basiswährung des Shops
+    * `base_dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Basiswährung des Shops
   * `extension_attributes.`
-    * `dhlgw_shipping_options.package`: Properties describing the parcel, e.g. weight, dimensions, shipping product to use
-    * `dhlgw_shipping_options.services`: Features and services to be booked with the shipment order, e.g. Cash on Delivery, Additional Insurance
+    * `dhlgw_shipping_options.package`: Paket-Parameter, z.B. Gewicht, Maße, DHL-Versandprodukt
+    * `dhlgw_shipping_options.services`: Weitere Services, z.B. Nachnahme, Zusatzversicherung
 * `extension_attributes.shipping_assignments.items[].`
   * `extension_attributes.`
-    * `dhlgw_country_of_manufacture`: The product's country of manufacture
-    * `dhlgw_dg_category`: The product's dangerous goods category
-    * `dhlgw_tariff_number`: The product's HS code
-    * `dhlgw_export_description`: The product's customs description
+    * `dhlgw_country_of_manufacture`: Herstellungsland des Artikels
+    * `dhlgw_dg_category`: Gefahrgut-Kategorie des Artikels
+    * `dhlgw_tariff_number`: Zoll-HS-Code des Artikels
+    * `dhlgw_export_description`: Zollbeschreibung des Artikels
 * `extension_attributes.item_applied_taxes[type=dhlgw_fee].applied_taxes[].`
-  * `percent`: tax percentage applied on service charges
-  * `amount`: tax amount applied on service charges in the store currency
-  * `base_amount`: tax amount applied on service charges in the base currency
+  * `percent`: Steuer-Prozentsatz auf Serviceaufschlag
+  * `amount`: Steuerbetrag für Serviceaufschlag in Währung des Shops
+  * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung des Shops
 
 ### How to offer return shipments
 
