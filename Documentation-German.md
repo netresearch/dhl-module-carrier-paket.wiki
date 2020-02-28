@@ -20,22 +20,21 @@ Die DHL Shipping-Extension für Magento® 2 besteht aus mehreren Paketen. Als In
 
 ## Migration von früherer "DHL Versenden" Extension
 
-Wenn Sie ein Upgrade von [DHL Versenden für Magento® 2] (https://marketplace.magento.com/dhl-module-shipping-m2.html) durchführen, müssen Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
+Wenn Sie ein Upgrade von [DHL Versenden für Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) durchführen, sollten Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
 * Produkt-Attribute werden automatisch migriert
 * Umstellung auf die neue Extension erfolgt im Checkout nahtlos
-* Bestellungen, die mit der alten DHL Versenden Extension erstellt wurden, können abgeschlossen/finalisiert werden
+* Bestellungen, die mit der alten Extension erstellt wurden, können abgeschlossen werden
 
-Sobald die Attribute migriert und alle alten Sendungen verarbeitet wurden, wird dringend empfohlen, die [vorherige DHL Versenden-Extension] (https://marketplace.magento.com/dhl-module-shipping-m2.html) einschließlich ihrer Daten zu deinstallieren. Bitte lesen Sie dazu die [Deinstallationsanweisungen] der Extension (https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
+Sobald die Attribute migriert und alle alten Sendungen verarbeitet wurden, wird dringend empfohlen, die [alte DHL Versenden-Extension] (https://marketplace.magento.com/dhl-module-shipping-m2.html) einschließlich ihrer Daten zu deinstallieren. Bitte lesen Sie dazu die [Deinstallationsanweisungen](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
 
 ### Attribut-Migration
 
-Die [frühere DHL Versenden Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) hat bereits folgende Produkt-Attribute hinzugefügt:
-
+Die [frühere DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) hat bereits folgende Produkt-Attribute hinzugefügt:
 * Tariff Number (Zolltarif, HS Code)
 * DHL Item Description (Artikelbeschreibung)
 * Dangerous Goods Category (Gefahrgut-Kategorie)
 
-Die Werte dieser bestehenden Attribute werden während der Installation automatisch in die neuen DHL Shipping Produkt-Attribute kopiert. Dieser Vorgang kann nach der Installation über die Kommandozeileerneut ausgeführt werden:
+Die Werte dieser bestehenden Attribute werden während der Installation automatisch in die neuen Produkt-Attribute der DHL-Extension kopiert. Dieser Vorgang kann nach der Installation über die Kommandozeile erneut ausgeführt werden:
 
 ```bash
 php ./bin/magento dhlgw:migrate-attribute
@@ -43,7 +42,7 @@ php ./bin/magento dhlgw:migrate-attribute
 
 ### Aktivierung für Checkout
 
-Die [frühere DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendet eine Offline-Versandmethode für die Versandkostenberechnung. Die Zuordnung (Mapping) wird hier konfiguriert:
+Die [frühere DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendet eine Offline-Versandmethode für die Versandkostenberechnung. Die Zuordnung (Mapping) wurde hier konfiguriert:
 
 ```
 Stores → Konfiguration → Verkäufe → Versandarten → DHL Versenden → Allgemeine Versandeinstellungen → Versandarten für DHL Versenden
@@ -55,11 +54,11 @@ Um [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) 
 Stores → Konfiguration → Verkäufe → Versandarten → Flatrate → Aktiviert: Nein
 ```
 
-Um DHL Shipping für den Checkout einzurichten, befolgen Sie den Abschnitt [Checkout mit DHL über die Shipping Solutions-Extension](#checkout-mit-dhl-über-die-shipping-solutions-extension).
+Um DHL Shipping für den Checkout einzurichten, lesen Sie den Abschnitt [Checkout mit DHL über die Shipping-Extension](#checkout-mit-dhl-über-die-shipping-extension).
 
 ### Bestellabwicklung
 
-Beide Extensions ([die vorige DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) und die neuere DHL Shipping Extension) rufen nur Versandetiketten für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der DHL Shipping Extension zu bearbeiten oder umgekehrt.
+Beide Extensions ([DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) und die neuere DHL Shipping Extension) rufen nur Versandetiketten für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der DHL Shipping-Extension zu bearbeiten oder umgekehrt.
 
 Solange [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist, können die zugehörigen Versandlabel weiterhin abgerufen werden.
 
@@ -67,7 +66,7 @@ Solange [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.h
 
 ## Anforderungen für Produktivbetrieb
 
-Die DHL Shipping Extension kommuniziert mit den Webservices des DHL Geschäftskundenversands. Die Integration kann im Sandbox-Modus getestet werden.
+Die DHL Shipping-Extension kommuniziert mit den Webservices des DHL Geschäftskundenversands. Die Integration kann im Sandbox-Modus getestet werden.
 
 Um die Extension im Produktivbetrieb nutzen zu können, ist ein DHL-Geschäftskundenvertrag erforderlich. Ein Konto bei DHL Paket Deutschland kann über das [DHL Registrierungsformular](https://www.dhl.de/de/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html) eingerichtet werden.
 
@@ -85,11 +84,11 @@ Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
 
 Im folgenden Abschnitt werden allgemeine Anwendungsfälle für die Versandabwicklung beschrieben. Die einzelnen Kapitel erläutern die Anforderungen und Abläufe.
 
-### Checkout mit DHL über die Shipping Solutions Extension
+### Checkout mit DHL über die Shipping-Extension
 
 #### Store-Konfiguration
 
-Die DHL Shipping Extension unterstützt nur den Versand aus Deutschland. Es ist wichtig, die Store-Konfiguration dementsprechend vorzunehmen:
+Die Extension unterstützt nur den Versand aus Deutschland. Es ist wichtig, die Store-Konfiguration dementsprechend vorzunehmen:
 
 * `Stores → Konfiguration → Allgemein → Allgemein → Store-Information`
   * Store Name
@@ -105,7 +104,7 @@ Beachten Sie, dass alle Adressen gültig sein müssen. Daten wie "Teststr. 123" 
 
 #### Konfiguration der Versandkosten
 
-Um DHL-Versand für Kunden anbieten zu können, muss mindestens eine Versandmethode konfiguriert und mit DHL Shipping verknüpft sein. Navigieren Sie zum Konfigurieren einer Versandart zum Abschnitt _Versandarten_. Im folgenden Beispiel wird die integrierte Versandmethode _Flat Rate (Festpreis)_ verwendet.
+Um den DHL-Versand für Kunden anbieten zu können, muss mindestens eine Versandmethode konfiguriert und mit der Extension verknüpft sein. Navigieren Sie zum Konfigurieren einer Versandart zum Abschnitt _Versandarten_. Im folgenden Beispiel wird die integrierte Versandmethode _Flat Rate (Festpreis)_ verwendet.
 
 Gehen Sie in die Konfiguration der Versandart _Flat Rate_:
 
@@ -115,7 +114,7 @@ Stores → Konfiguration → Verkäufe → Versandarten → Flat Rate (Festpreis
 
 Die Versandkosten richten sich nach Ihrem individuellen Vertrag. Konfigurieren Sie die Kosten je nach Möglichkeit der Versandart. Hier wird der Versandpreis festgelegt, der dem Kunden berechnet wird.
 
-Tragen Sie einen Namen ein, der dem Kunden im Checkout angezeigt werden soll Stellen Sie sicher, dass die Versandart (hier _Flat Rate_) **nicht aktiviert** ist.
+Tragen Sie einen Namen ein, der dem Käufer im Checkout angezeigt werden soll. Stellen Sie sicher, dass die Versandart (in diesem Beispiel _Flat Rate_) **nicht aktiviert** ist.
 
 ![de__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/de__flatrate_settings.png)
 
@@ -127,9 +126,9 @@ Navigieren Sie in die Konfiguration der Versandart _DHL Paket_:
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket
 ```
 
-Aktivieren Sie im Abschnitt _Allgemeine Einstellungen_ die Versandart. Beachten Sie, dass dies nur die Verfügbarkeit der Versandart im Checkout steuert. Funktionen, die nach der Auftragserteilung erfolgen (z.B. Versandabwicklung, Nachverfolgung), sind unabhängig von dieser Einstellung verfügbar.
+Aktivieren Sie im Abschnitt _Allgemeine Einstellungen_ die Versandart. Beachten Sie, dass dies nur die Verfügbarkeit der Versandart im Checkout steuert. Funktionen, die nach der Auftragserteilung erfolgen (z.B. Versandabwicklung, Sendungsverfolgung/Tracking), sind unabhängig von dieser Einstellung verfügbar.
 
-Wählen Sie im Abschnitt _Checkout Darstellung_ die Offline-Versandart aus, die für die Kostenberechnung verwendet werden soll (in diesem Beispiel: _Flat Rate_).
+Wählen Sie im Abschnitt _Checkout Darstellung_ die Offline-Versandart aus, die für die Kostenberechnung verwendet werden soll (in diesem Beispiel _Flat Rate_).
 
 ![de__paket_checkout_presentation](uploads/cb4f0a720a53d585d6f79442878b0a66/de__paket_checkout_presentation.png)
 
@@ -159,29 +158,29 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 
 #### Zahlarten zuweisen
 
-In der Modulkonfiguration müssen die gewünschten Zahlungsarten mit Nachnahmezahlungen verknüpft sein. Wenn der Kunde eine Bestellung mit einer dieser Zahlarten aufgibt, ist auf dem Versandetikett ein Nachnahme-Indikator (schwarzes Dreieck) zu sehen, und der Zusteller holt die Zahlung beim Empfänger ab.
+In der Modulkonfiguration müssen die gewünschten Zahlungsarten mit Nachnahmezahlungen verknüpft sein. Wenn der Kunde eine Bestellung mit einer dieser Zahlarten aufgibt, ist auf dem Versandetikett ein Nachnahme-Indikator (schwarzes Dreieck) zu sehen, und der Paketbote holt die Zahlung beim Empfänger ab.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration 
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Nachnahmezahlungsmethoden
 ```
 
-Wählen Sie im Abschnitt _Allgemeinen Einstellungen_ die Zahlarten für Nachnahmezahlungen aus.
+Wählen Sie die Zahlart(en) für Nachnahmezahlungen aus.
 
 ![de__cod_payment_methods](uploads/048c7456af631f87074eac61ab8c5862/en__cod_payment_methods.png)
 
-Zahlarten, die hier mit Nachnahme verknüpft wurde, werden im Checkout automatisch ausgeblendet, wenn:
-* Nachnahmezahlungen für das Zielland nicht verfügbar sind, oder
-* Services gewählt wurde, die mit Nachnahme nicht kompatibel sind (z.B. Zustellung an Nachbarn)
+Zahlarten, die hier mit Nachnahme verknüpft wurden, werden im Checkout automatisch ausgeblendet, wenn:
+* Nachnahmezahlungen für das Empfängerland nicht verfügbar sind, oder
+* Zusatzservices gewählt wurden, die mit Nachnahme nicht kompatibel sind (z.B. Zustellung an Nachbarn)
 
 > Beachten Sie, dass Nachnahmesendungen nicht in mehrere Teilsendungen (Partial Shipments) aufgeteilt werden können.
 
 ### Erstellen eines nationalen Versandauftrags
 
-Sofern die [Konfiguration der Versandkosten](#Checkout mit DHL über die Shipping Solutions Extension) vollständig ist, können Bestellungen mit der DHL Versandart angelegt werden.
+Sofern die [Konfiguration der Versandkosten](#Checkout mit DHL über die Shipping-Extension) vollständig ist, können Bestellungen mit der DHL Versandart angelegt werden.
 
 ![de__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
 
-Um ein Versandlabel zu erhalten, muss eine _Sendung_ im Adminpanel erstellt werden.
+Um ein Versandlabel zu erstellen, muss eine _Sendung_ (Lieferung) im Adminpanel erstellt werden.
 
 Navigieren Sie zur Seite _Neue Sendung_, wählen Sie die zu versendenden Artikel aus und aktivieren Sie die Checkbox _Versandetikett erstellen_.
 
@@ -191,20 +190,20 @@ Verkäufe → Bestellungen → Ansehen → Versenden
 
 ![de__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
 
-Wenn Sie auf die Schaltfläche _Sendung übermitteln…_ klicken, wird das Popup für DHL geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
+Wenn Sie auf die Schaltfläche _Sendung übermitteln…_ klicken, wird das Packaging-Popup geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
 
 ![de__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
 
 > Beachten Sie, dass die Zuordnung von Artikeln zu verschiedenen Paketen zu mehreren Versandetiketten ohne Bezug zueinander führt. Sogenannte *Multi-Colli*-Sendungen werden derzeit nicht von DHL Paket unterstützt.
 
-Das DHL-Popup ist mit Standardwerten aus dem Katalog (Produktattribute) und der Store-Konfiguration vorbelegt. Wenn alles richtig eingestellt ist, ist das Versandetikett nur einen Klick entfernt: Überprüfen Sie die Paket-Einstellungen und klicken Sie auf die Schaltfläche "Versandetikett erstellen".
+Das DHL Packaging-Popup ist mit Standardwerten aus dem Katalog (Produktattribute) und der Store-Konfiguration vorbelegt. Wenn alles richtig eingestellt ist, ist das Versandetikett nur einen Klick entfernt: Überprüfen Sie die Paket-Einstellungen und klicken Sie auf die Schaltfläche "Versandetikett erstellen".
 
 Für nationale Sendungen sind die wichtigsten Parameter:
 * Artikelgewicht
 * Verpackungsgewicht (Tara)
 * Verpackungsmaße (optional)
 
-Das Artikelgewicht kann im Produktkatalog verwaltet werden:
+Das Artikelgewicht kann (und sollte) im Produktkatalog verwaltet werden:
 
 ```
 Katalog → Produkte → Bearbeiten → Gewicht
@@ -216,7 +215,7 @@ Verpackungsgewicht und -abmessungen können in der Modulkonfiguration eingestell
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Meine Pakete
 ```
 
-> Wenn bereits eine Sendung ohne Buchung eines DHL-Versandetiketts erstellt wurde, können Sie das DHL-Popup auch erneut über die Seite mit den Sendungsdetails aufrufen:
+> Wenn bereits eine Sendung (Lieferung) ohne Buchung eines DHL-Versandetiketts erstellt wurde, können Sie das DHL Packaging-Popup auch nachträglich über die Seite mit den Sendungsdetails aufrufen:
 
 ```
 Verkäufe → Sendungen → Anzeigen → Versand und Tracking Information → Versandetikett erstellen...
@@ -225,29 +224,31 @@ Verkäufe → Bestellungen → Anzeigen → Sendungen → Anzeigen → Versand u
 
 ### Erstellen eines internationalen Versandauftrags mit Zollpapieren
 
-Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](#erstellen-eines-nationalen-versandauftrags). Wenn eine Sendung Zollpapiere erfordert erscheinen im DHL-Popup zusätzliche Eingabefelder:
+Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](#erstellen-eines-nationalen-versandauftrags). Wenn eine Sendung Zollpapiere erfordert, erscheinen im Packaging-Popup zusätzliche Eingabefelder:
 
 * Zollwert
-* Artikel Exportbeschreibung
 * Tarifnummer (HS Code)
 * Ursprungsland
+* Exportbeschreibung (pro Artikel)
+
 * Zollwert des Pakets
 * Paketbeschreibung
 * Handelsklauseln
 * Inhaltskategorie
+* Beschreibung des Inhalts
 * Zusatzentgelte
 * Einlieferungsstelle
 * Genehmigungs-Nummer
 * Bescheinigungs-Nummer
-* Elektronische Export-Benachrichtigung
+* Elektronische Export-Benachrichtigung (ja / nein)
 
 ![de__packaging_popup_customs](uploads/ddfaf41a193cc6a4354c3a0c630e4fd9/en__packaging_popup_customs.png)
 
 Die zusätzlichen Angaben sind mit den Standardwerten aus Katalog (Produkt-Attribute) und Modulkonfiguration vorbefüllt:
 
-* Zollwert wird berechnet aus Artikelpreisen und Steuerkonfiguration.
-* Exportbeschreibung, HS code und Ursprungsland können im Katalog verwaltet werden.
-* Paketbeschreibung basiert auf den einzelnen Artikeln.
+* Zollwert wird berechnet aus Artikelpreisen und Steuerkonfiguration
+* Exportbeschreibung, HS-Code und Ursprungsland können im Katalog verwaltet werden
+* Paketbeschreibung basiert auf den einzelnen Artikeln
 * Die übrigen Parameter können in der Modulkonfiguration eingestellt werden:
 
 ```
