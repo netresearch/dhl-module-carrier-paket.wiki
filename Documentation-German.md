@@ -182,15 +182,15 @@ Sofern die [Konfiguration der Versandkosten](#Checkout mit DHL über die Shippin
 
 Um ein Versandlabel zu erstellen, muss eine _Sendung_ (Lieferung) im Adminpanel erstellt werden.
 
-Navigieren Sie zur Seite _Neue Sendung_, wählen Sie die zu versendenden Artikel aus und aktivieren Sie die Checkbox _Versandetikett erzeugen_ (Create shipping labels).
+Navigieren Sie zur Seite _Neue Sendung_, wählen Sie die zu versendenden Artikel aus und aktivieren Sie die Checkbox _Versandetikett erstellen (Create shipping labels).
 
 ```
 Verkäufe → Bestellungen → Ansehen → Versenden
 ```
 
-![en__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
+![de__new_shipment](uploads/4c04665c1e2dccd1f3beaa6a5a30508f/de__new_shipment.png)
 
-Wenn Sie auf die Schaltfläche _Sendung übermitteln…_ (Submit shipment) klicken, wird das Packaging-Popup geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
+Wenn Sie auf die Schaltfläche _Lieferschein erstellen…_ (Submit shipment) klicken, wird das Packaging-Popup geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
 
 ![de__packaging_popup_domestic](uploads/21f26971c3c7044bc3e1dcfdd468a260/de__packaging_popup_domestic.png)
 
@@ -273,7 +273,7 @@ Verkäufe → Lieferungen → Ansehen
 Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 ```
 
-![de__print_shipping_label](uploads/bf26d1638f873aa1a3b1a3f5b0aed1e7/de__print_shipping_label.png)
+![de__print_shipping_label](uploads/9ec7521c63670a9b842a7a4bb706ed64/de__print_shipping_label.png)
 
 Zum Öffnen der Versandlabel mehrerer Lieferungen auf einmal:
 * gehen Sie in die Liste der Bestellungen oder der Lieferungen,
@@ -378,7 +378,7 @@ Für beide Varianten müssen Produktattribute und Standardeinstellungen in der M
 
 Um mehrere bestimmte Bestellungen manuell zu verarbeiten, navigieren Sie zur Bestellliste, wählen Sie die zu verarbeitenden Bestellungen aus und verwenden Sie die Massenaktion _Sendungen erstellen_:
 
-![de__orders_grid_mass_create](uploads/52129a3656f3ad2170e843f3c3a1a02b/en__orders_grid_mass_create.png)
+![de__orders_grid_mass_create](uploads/931633dba6f0e69fa47405257a0fcb72/de__orders_grid_mass_create.png)
 
 Um alle wartenden Bestellungen automatisch zu verarbeiten
 * [richten Sie Cronjobs ein](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) und
