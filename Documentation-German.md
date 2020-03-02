@@ -314,7 +314,7 @@ Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht b
 
 Mit der Extension können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
 
-![en__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
+![de__parcel_station_search](uploads/acc2492bc3891075256ff46af67c4dff/de__parcel_station_search.png)
 
 Konfigurieren Sie dazu ein [MapBox-API-Token](https://account.mapbox.com/access-tokens) für OpenStreetMap und aktivieren Sie den Dienst in der Modulkonfiguration:
 
