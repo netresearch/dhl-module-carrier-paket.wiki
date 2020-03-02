@@ -306,7 +306,7 @@ Der Service _Paketankündigung überträgt die E-Mail-Adresse des Käufers an DH
 
 Mit den Diensten _Wunschtag_ und _Wunschzeit_ können Käufer ein Zeitfenster für die Zustellung angeben. Diese Services sind mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
 
-![de__service_surcharge](uploads/66e367dfa235f70999430920502ca9d6/de__service_surcharge.png)
+![de__service_surcharge](uploads/9a5b3710f6ff610696e39f0d10472f68/de__service_surcharge.png)
 
 Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Wunschtag auszuwählen).
 
@@ -314,7 +314,7 @@ Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht b
 
 Mit der Extension können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
 
-![de__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/de__parcel_station_search.png)
+![en__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
 
 Konfigurieren Sie dazu ein [MapBox-API-Token](https://account.mapbox.com/access-tokens) für OpenStreetMap und aktivieren Sie den Dienst in der Modulkonfiguration:
 
@@ -340,7 +340,7 @@ Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DH
 
 Beim Erstellen eines Versandlabels über das Packaging-Popup können Händler die gewünschten Services wählen:
 
-![de__additional_services](uploads/28c853d436a8aa073273fdfbf3f4d683/en__additional_services.png)
+![de__additional_services](uploads/e177a00a33fdfdb1452d3d31f2615338/de__additional_services.png)
 
 Um die wiederholte Service-Auswahl zu vereinfachen können Standardeinstellungen in der Modulkonfiguration gesetzt werden:
 
