@@ -152,7 +152,7 @@ Um eingehende Zahlungen den Bestellungen zuordnen zu können, kann in der Modulk
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Verwendungszweck Nachnahmezahlung
 ```
 
-![de__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
+![de__cod_reason_for_payment](uploads/766e52969ca9e5df525c39a0e96e70b4/de__cod_reason_for_payment.png)
 
 > Beachten Sie, dass der DHL Paket Webservice hier maximal 70 Zeichen akzeptiert. Konfigurieren Sie die Platzhalter so, dass die Gesamtlänge diese Grenze nicht überschreitet. Anderenfalls werden Teile des Verwendungszwecks abgeschnitten.
 
@@ -166,7 +166,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konf
 
 Wählen Sie die Zahlart(en) für Nachnahmezahlungen aus.
 
-![de__cod_payment_methods](uploads/048c7456af631f87074eac61ab8c5862/en__cod_payment_methods.png)
+![de__cod_payment_methods](uploads/fe172374332dd09fa8cb5d04ac8d17af/de__cod_payment_methods.png)
 
 Zahlarten, die hier mit Nachnahme verknüpft wurden, werden im Checkout automatisch ausgeblendet, wenn:
 * Nachnahmezahlungen für das Empfängerland nicht verfügbar sind, oder
@@ -178,21 +178,21 @@ Zahlarten, die hier mit Nachnahme verknüpft wurden, werden im Checkout automati
 
 Sofern die [Konfiguration der Versandkosten](#Checkout mit DHL über die Shipping-Extension) vollständig ist, können Bestellungen mit der DHL Versandart angelegt werden.
 
-![de__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
+![en__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
 
 Um ein Versandlabel zu erstellen, muss eine _Sendung_ (Lieferung) im Adminpanel erstellt werden.
 
-Navigieren Sie zur Seite _Neue Sendung_, wählen Sie die zu versendenden Artikel aus und aktivieren Sie die Checkbox _Versandetikett erstellen_.
+Navigieren Sie zur Seite _Neue Sendung_, wählen Sie die zu versendenden Artikel aus und aktivieren Sie die Checkbox _Versandetikett erzeugen_ (Create shipping labels).
 
 ```
 Verkäufe → Bestellungen → Ansehen → Versenden
 ```
 
-![de__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
+![en__new_shipment](uploads/6bc0d79fc1b85c6881454af4c64e7045/en__new_shipment.png)
 
-Wenn Sie auf die Schaltfläche _Sendung übermitteln…_ klicken, wird das Packaging-Popup geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
+Wenn Sie auf die Schaltfläche _Sendung übermitteln…_ (Submit shipment) klicken, wird das Packaging-Popup geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
 
-![de__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
+![de__packaging_popup_domestic](uploads/21f26971c3c7044bc3e1dcfdd468a260/de__packaging_popup_domestic.png)
 
 > Beachten Sie, dass die Zuordnung von Artikeln zu verschiedenen Paketen zu mehreren Versandetiketten ohne Bezug zueinander führt. Sogenannte *Multi-Colli*-Sendungen werden derzeit nicht von DHL Paket unterstützt.
 
@@ -242,7 +242,7 @@ Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](
 * Bescheinigungs-Nummer
 * Elektronische Export-Benachrichtigung (ja / nein)
 
-![de__packaging_popup_customs](uploads/ddfaf41a193cc6a4354c3a0c630e4fd9/en__packaging_popup_customs.png)
+![de__packaging_popup_customs](uploads/35751feafcc0fdec78a22b3345bfd003/de__packaging_popup_customs.png)
 
 Die zusätzlichen Angaben sind mit den Standardwerten aus Katalog (Produkt-Attribute) und Modulkonfiguration vorbefüllt:
 
@@ -273,7 +273,7 @@ Verkäufe → Lieferungen → Ansehen
 Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 ```
 
-![de__print_shipping_label](uploads/0ea4af87d1f3ff0f64d2e741c0d797d4/en__print_shipping_label.png)
+![de__print_shipping_label](uploads/bf26d1638f873aa1a3b1a3f5b0aed1e7/de__print_shipping_label.png)
 
 Zum Öffnen der Versandlabel mehrerer Lieferungen auf einmal:
 * gehen Sie in die Liste der Bestellungen oder der Lieferungen,
@@ -284,13 +284,13 @@ Zum Öffnen der Versandlabel mehrerer Lieferungen auf einmal:
 Verkäufe → Lieferungen
 ```
 
-![de__shipments_grid_mass_print](uploads/438afb28296543c88eb26f4a45f3f730/en__shipments_grid_mass_print.png)
+![de__shipments_grid_mass_print](uploads/3ab5f0f216eda87780e3718e89b2506b/de__shipments_grid_mass_print.png)
 
 ```
 Verkäufe → Bestellungen
 ```
 
-![de__orders_grid_mass_print](uploads/cb42d98987a5f909f1970147361a2ba0/en__orders_grid_mass_print.png)
+![de__orders_grid_mass_print2](uploads/6ea3921f070d68de3a3e8fd6bf6d9aaa/de__orders_grid_mass_print2.png)
 
 Beachten Sie bitte, dass hiermit nur die Versandlabel geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
