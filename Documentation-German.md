@@ -178,7 +178,7 @@ Zahlarten, die hier mit Nachnahme verknüpft wurden, werden im Checkout automati
 
 Sofern die [Konfiguration der Versandkosten](#Checkout mit DHL über die Shipping-Extension) vollständig ist, können Bestellungen mit der DHL Versandart angelegt werden.
 
-![en__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
+![de__orders_grid](uploads/6d6d434505dd1b72564ad2cb2d14c819/de__orders_grid.png)
 
 Um ein Versandlabel zu erstellen, muss eine _Sendung_ (Lieferung) im Adminpanel erstellt werden.
 
