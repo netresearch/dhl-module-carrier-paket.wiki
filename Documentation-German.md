@@ -278,13 +278,13 @@ Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 Zum Öffnen der Versandlabel mehrerer Lieferungen auf einmal:
 * gehen Sie in die Liste der Bestellungen oder der Lieferungen,
 * wählen Sie die gewünschten Bestellungen oder Lieferungen,
-* wählen Sie die Massenaktion _Versandaufkleber drucken_.
+* wählen Sie die Massenaktion _Paketaufkleber drucken_.
 
 ```
 Verkäufe → Lieferungen
 ```
 
-![de__shipments_grid_mass_print](uploads/3ab5f0f216eda87780e3718e89b2506b/de__shipments_grid_mass_print.png)
+![de__shipments_grid_mass_print](uploads/25182eb1bb44f7f79eb42dfd4ade7c00/de__shipments_grid_mass_print.png)
 
 ```
 Verkäufe → Bestellungen
