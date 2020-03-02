@@ -290,7 +290,7 @@ Verkäufe → Lieferungen
 Verkäufe → Bestellungen
 ```
 
-![de__orders_grid_mass_print2](uploads/6ea3921f070d68de3a3e8fd6bf6d9aaa/de__orders_grid_mass_print2.png)
+![de__orders_grid_mass_print](uploads/89772127d85d22f2384ddcfa62e4c1ed/de__orders_grid_mass_print.png)
 
 Beachten Sie bitte, dass hiermit nur die Versandlabel geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
