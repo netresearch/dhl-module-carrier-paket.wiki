@@ -444,8 +444,8 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
   * `total.extension_attributes.`
     * `dhlgw_additional_fee`: Netto-Serviceaufschlag in Währung des Shops
     * `dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Währung des Shops
-    * `base_dhlgw_additional_fee`: Netto-Serviceaufschlag in Basiswährung des Shops
-    * `base_dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Basiswährung des Shops
+    * `base_dhlgw_additional_fee`: Netto-Serviceaufschlag in Basiswährung
+    * `base_dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Basiswährung
   * `extension_attributes.`
     * `dhlgw_shipping_options.package`: Paket-Parameter, z.B. Gewicht, Maße, DHL-Versandprodukt
     * `dhlgw_shipping_options.services`: Weitere Services, z.B. Nachnahme, Zusatzversicherung
@@ -458,7 +458,7 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
 * `extension_attributes.item_applied_taxes[type=dhlgw_fee].applied_taxes[].`
   * `percent`: Steuer-Prozentsatz auf Serviceaufschlag
   * `amount`: Steuerbetrag für Serviceaufschlag in Währung des Shops
-  * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung des Shops
+  * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung
 
 ### Nutzung von Retouren
 
