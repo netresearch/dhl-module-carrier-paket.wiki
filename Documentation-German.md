@@ -329,7 +329,7 @@ Verbraucher müssen eine *Post-Nummer* angeben, wenn *Packstation*-Lieferung aus
 
 Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DHL-Extension die [Buchung weiterer Services](https://www.dhl.de/de/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html) für Händler:
 
-* Adress-Validierung
+* Adress-Validierung (Leitkodierung)
 * Alterssichtprüfung
 * Beilege-Retoure
 * Zusatzversicherung
