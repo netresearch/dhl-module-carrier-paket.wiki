@@ -23,7 +23,7 @@ Die DHL Shipping-Extension für Magento® 2 besteht aus mehreren Paketen. Als In
 Wenn Sie eine Umstellung von [DHL Versenden für Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) durchführen, sollten Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
 * Produkt-Attribute werden automatisch migriert
 * Umstellung auf die neue Extension erfolgt im Checkout nahtlos
-* Bestellungen, die mit der alten Extension erstellt wurden, können abgeschlossen werden
+* Bestellungen, die mit der alten [DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) erstellt wurden, können abgeschlossen werden
 
 Sobald die Attribute migriert und alle alten Sendungen verarbeitet wurden, wird dringend empfohlen, die [alte DHL Versenden-Extension] (https://marketplace.magento.com/dhl-module-shipping-m2.html) einschließlich ihrer Daten zu deinstallieren. Bitte lesen Sie dazu die [Deinstallationsanweisungen](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
 
