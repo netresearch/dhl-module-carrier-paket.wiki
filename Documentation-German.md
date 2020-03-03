@@ -411,11 +411,11 @@ Der Magento®-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandl
 
 Damit der Label-Status in der Tabelle angezeigt wird, muss die Spalte in den Einstellungen aktiviert werden:
 
-![de__orders_grid_label_status_column](uploads/440fdff277935e664fbc3acede68cda3/en__orders_grid_label_status_column.png)
+![de_orders_grid_label_status_column](uploads/84508397ae264cdfeefd2e8f9f4a0f75/de_orders_grid_label_status_column.png)
 
 Um nach bestimmten Zuständen zu suchen kann die Filterfunktion genutzt werden:
 
-![de__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
+![de__orders_grid_label_status_filter](uploads/7707112e2f4980fdbf01522e683422fb/de__orders_grid_label_status_filter.png)
 
 Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
 
@@ -474,7 +474,7 @@ Ein Retourenlabel kann durch den Händler zusammen mit dem regulären Versandlab
 
 Um ein Retourenlabel für eine einzelne Sendung zu buchen, wählen Sie im Packaging-Popup den Service _Beilegeretoure_.
 
-![de__enclosed_return_label_service_selection](uploads/0c963598870d26e0f17a7ac038953839/en__enclosed_return_label_service_selection.png)
+![de__enclosed_return_label_service_selection](uploads/a43089eb91b6da77c18e90c377a1ec90/de__enclosed_return_label_service_selection.png)
 
 Um standardmäßig ein Retourenlabel bei der Massenverarbeitung von Sendungen zu erstellen, aktivieren Sie _Beilegeretoure_ in der Modulkonfiguration.
 
@@ -482,7 +482,7 @@ Um standardmäßig ein Retourenlabel bei der Massenverarbeitung von Sendungen zu
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure verwenden
 ```
 
-![de__enclosed_return_label_default_setting](uploads/12864ca0815e9c86ab13702464fe37d4/en__enclosed_return_label_default_setting.png)
+![de__enclosed_return_label_default_setting](uploads/3dfb67b7d351319fca3deefedbab3489/de__enclosed_return_label_default_setting.png)
 
 Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruckt](#zugriff-auf-versandlabel) und beim Versand ins Paket gelegt werden.
 
@@ -503,11 +503,11 @@ Mein Konto → Meine Bestellungen → Bestellung ansehen → Retourenlabel erste
 Bestellungen und Retouren → Bestelldaten absenden → Retourenlabel erstellen (Gast)
 ```
 
-![de__ondemand_return_button_guest](uploads/c070ea130b12d8cc41abdaa73913e646/en__ondemand_return_button_guest.png)
+![de__ondemand_return_button_guest](uploads/8b1bf38833fba5c3c9ea874105b57763/de__ondemand_return_button_guest.png)
 
 Es erscheint ein Formular, in dem Sie die Absenderadresse überprüfen und die Artikel auswählen können, die retourniert werden sollen. Beim Absenden des Formulars wird eine neue Seite mit dem Retourenlabel-PDF und (bei Versand im Inland) einem QR-Code-Bild geöffnet. Das QR-Code-Bild kann verwendet werden, um das Retourenlabel bei der Übergabe der Retoure von einem Paketboten oder einer Abgabestelle (z. B. einer Postfiliale) drucken zu lassen.
 
-![de__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
+![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
 Der gleiche Ablauf steht Kunden in Magento® Commerce zur Verfügung, wenn die native RMA-Funktion für das Store-Frontend deaktiviert ist.
 
@@ -551,17 +551,17 @@ Die Spalte *DHL Label Status* in der Bestellliste zeigt an, wenn eine Labelerste
 
 Fehlermeldungen vom DHL Paket Webservice werden zu den Bestellkommentaren hinzugefügt.
 
-![de__error_message_comments_history](uploads/ed1fab84cbbfdd82cb23a392e2c1003e/en__error_message_comments_history.png)
+![de__error_message_comments_history](uploads/66c31b5d7aada044c9c4cfbce53b3837/de__error_message_comments_history.png)
 
 Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur eine allgemeine Fehlermeldung erscheint, kann die genaue Fehlerursache ermittelt werden, indem die Bestellung einzeln (von Hand) verarbeitet wird:
 
 * Wenn Sie eine Bestellung manuell über das Packaging-Popup versenden, wird die Fehlermeldung des Webservices sofort angezeigt.
 
-  ![de__error_message_packaging_popup](uploads/8c60988828aecb2d83b785ec63712012/en__error_message_packaging_popup.png)
+  ![de__error_message_packaging_popup](uploads/af721e668f9f08f3c4910b28290851ee/de__error_message_packaging_popup.png)
 
 * Beim Nutzung der Massenaktion *Sendungen erstellen* werden die Fehlerursachen für die jeweilige Bestellung über der Auftragsliste angezeigt.
 
-  ![de__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
+  ![de__error_message_orders_grid](uploads/35abbca43771acd173478790af4c2a8e/de__error_message_orders_grid.png)
 
 
 ### Log-Dateien prüfen
@@ -604,7 +604,7 @@ Stellen Sie in der **Modulkonfiguration** sicher, dass die DHL Geschäftskundend
 
 Die **Empfängeradresse** des Käufers kann im Abschnitt *Adressinformationen* der Bestellung bearbeitet werden. Durch Bearbeiten der Adresse wird ein Mechanismus ausgelöst, mit dem die Straßenadresse in separate Felder für Straßenname, Hausnummer und Adresszusatz aufgeteilt wird. Wenn dieser Mechanismus fehlschlägt oder nicht zum gewünschten Ergebnis führt, kann die geteilte Adresse manuell nachbearbeitet werden.
 
-![de__address_edit](uploads/a9349aebc4fe1886754f49cb69a3e774/en__address_edit.png)
+![de__address_edit](uploads/0f114519790decccf88065410ba0a9b9/de__address_edit.png)
 
 Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeable) steuert, ob ein Versandetikett gebucht werden soll, obwohl Adressvalidierungsfehler auftreten. Wenn diese Option aktiviert ist, verhindert ein Validierungsfehler, dass das Etikett erstellt wird. Wenn deaktiviert, versucht der DHL-Webservice, kleinere Fehler in der Adresse zu korrigieren, sofern möglich.
 
