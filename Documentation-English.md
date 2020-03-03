@@ -77,7 +77,7 @@ The following data is needed to properly configure the extension:
 * EKP (account number)
 * Participation numbers
 
-![en__account_settings](uploads/864c5bcc352728354ecec8ea69b60083/en__account_settings.png)
+![en__account_settings](uploads/72053bb7211f5402dfef4e1a96b642f7/en__account_settings.png)
 
 -----
 
