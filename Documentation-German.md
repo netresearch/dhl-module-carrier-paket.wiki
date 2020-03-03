@@ -54,7 +54,7 @@ Um [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) 
 Stores → Konfiguration → Verkäufe → Versandarten → Flatrate → Aktiviert: Nein
 ```
 
-Um den Versand  mit DHL für den Checkout einzurichten, lesen Sie den Abschnitt [Checkout mit DHL über die Shipping-Extension](#checkout-mit-dhl-über-die-shipping-extension).
+Um den Versand  mit DHL für den Checkout einzurichten, lesen Sie den Abschnitt [Checkout mit DHL Paket](#checkout-mit-dhl-paket).
 
 ### Bestellabwicklung
 
@@ -84,7 +84,7 @@ Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
 
 Im folgenden Abschnitt werden allgemeine Anwendungsfälle für die Versandabwicklung beschrieben. Die einzelnen Kapitel erläutern die Anforderungen und Abläufe.
 
-### Checkout mit DHL über die Shipping-Extension
+### Checkout mit DHL Paket
 
 #### Store-Konfiguration
 
