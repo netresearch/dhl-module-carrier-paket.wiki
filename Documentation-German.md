@@ -573,7 +573,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Retur
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierungsstufe
 ```
 
-Die *Protokollierungsstufe* filter die Meldungen je nach Schweregrad:
+Die *Protokollierungsstufe* filtert die Meldungen je nach Schweregrad:
 
 * Fehler: Requests, bei denen die Label-Erstellung fehlgeschlagen ist
 * Warnungen: *Fehler* + Requests mit erfolgreicher Label-Erstellungen, bei denen aber Probleme aufgetreten sind, die vom Webservice gelöst wurden
@@ -604,9 +604,9 @@ Die **Empfängeradresse** des Käufers kann im Abschnitt *Adressinformationen* d
 
 ![de__address_edit](uploads/0f114519790decccf88065410ba0a9b9/de__address_edit.png)
 
-Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeable) steuert, ob ein Versandetikett gebucht werden soll, obwohl Adressvalidierungsfehler auftreten. Wenn diese Option aktiviert ist, verhindert ein Validierungsfehler, dass das Etikett erstellt wird. Wenn deaktiviert, versucht der DHL-Webservice, kleinere Fehler in der Adresse zu korrigieren, sofern möglich.
+Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeable) steuert, ob ein Versandetikett gebucht werden soll, obwohl Adressvalidierungsfehler auftreten. Wenn diese Option aktiviert ist, verhindert ein Validierungsfehler, dass das Etikett erstellt wird. Ist die Option deaktiviert, versucht der DHL-Webservice, kleinere Fehler in der Adresse zu korrigieren, sofern möglich.
 
-**Versandoptionen** (z.B. falsches Gewicht oder ungültige Serviceauswahl) können korrigiert werden, indem eine Bestellung manuell über das Packaging-Popup verarbeitet wird.
+**Versandoptionen** (z.B. falsches Gewicht oder ungültige Serviceauswahl bzw. -kombination) können korrigiert werden, indem eine Bestellung manuell über das Packaging-Popup verarbeitet wird.
 
 -----
 
