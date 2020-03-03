@@ -340,7 +340,7 @@ Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DH
 
 Beim Erstellen eines Versandlabels über das Packaging-Popup können Händler die gewünschten Services wählen:
 
-![de__additional_services](uploads/e177a00a33fdfdb1452d3d31f2615338/de__additional_services.png)
+![de__additional_services](uploads/596cc5548124645dd319921c48d312c1/de__additional_services.png)
 
 Um die wiederholte Service-Auswahl zu vereinfachen können Standardeinstellungen in der Modulkonfiguration gesetzt werden:
 
