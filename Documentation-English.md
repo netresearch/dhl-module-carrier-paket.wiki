@@ -177,7 +177,7 @@ The payment methods marked as _Cash on Delivery_ will automatically be disabled 
 
 ### How to create a domestic shipping label
 
-When the [rates configuration](#how-to-check-out-with-dhl-paket) is completed, orders can be placed using the DHL shipping method.
+When the [module configuration](#how-to-check-out-with-dhl-paket) is completed, orders can be placed using the DHL shipping method.
 
 ![en__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
 
