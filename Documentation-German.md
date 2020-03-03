@@ -42,7 +42,7 @@ php ./bin/magento dhlgw:migrate-attribute
 
 ### Aktivierung für Checkout
 
-Die [frühere DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendet eine Offline-Versandmethode für die Versandkostenberechnung. Die Zuordnung (Mapping) wurde hier konfiguriert:
+Die [frühere DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendete eine Offline-Versandmethode für die Versandkostenberechnung. Die Zuordnung (Mapping) wurde hier konfiguriert:
 
 ```
 Stores → Konfiguration → Verkäufe → Versandarten → DHL Versenden → Allgemeine Versandeinstellungen → Versandarten für DHL Versenden
