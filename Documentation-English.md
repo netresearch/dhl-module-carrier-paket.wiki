@@ -418,7 +418,7 @@ To search for particular statuses, select them in the *Filters* grid action:
 
 ![en__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
 
-Note that you might see two columns with DHL label statuses if you still have [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) installed.
+> Note that you might see two columns with DHL label statuses if you still have [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) installed.
 
 ### How to export shipment data
 
