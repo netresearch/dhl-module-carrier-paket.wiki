@@ -477,7 +477,7 @@ Um ein Retourenlabel für eine einzelne Sendung zu buchen, wählen Sie im Packag
 Um standardmäßig ein Retourenlabel bei der Massenverarbeitung von Sendungen zu erstellen, aktivieren Sie _Beilegeretoure_ in der Modulkonfiguration.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure verwenden
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure
 ```
 
 ![de__enclosed_return_label_default_setting](uploads/3dfb67b7d351319fca3deefedbab3489/de__enclosed_return_label_default_setting.png)
