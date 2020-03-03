@@ -6,7 +6,7 @@
 
 ## Einführung
 
-Mit der Extension DHL Shipping für Magento® 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandetiketten können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden.
+Mit der Extension DHL Shipping für Magento® 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden.
 
 -----
 
@@ -58,7 +58,7 @@ Um den Versand  mit DHL für den Checkout einzurichten, lesen Sie den Abschnitt 
 
 ### Bestellabwicklung
 
-Beide Extensions ([DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) und die neuere DHL Shipping Extension) rufen nur Versandetiketten für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der DHL Shipping-Extension zu bearbeiten oder umgekehrt.
+Beide Extensions ([DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) und die neuere DHL Shipping Extension) rufen nur Versandlabel für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der DHL Shipping-Extension zu bearbeiten oder umgekehrt.
 
 Solange [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist, können die zugehörigen Versandlabel weiterhin abgerufen werden.
 
@@ -194,7 +194,7 @@ Wenn Sie auf die Schaltfläche _Lieferschein erstellen…_ (Submit shipment) kli
 
 ![de__packaging_popup_domestic](uploads/21f26971c3c7044bc3e1dcfdd468a260/de__packaging_popup_domestic.png)
 
-> Beachten Sie, dass die Zuordnung von Artikeln zu verschiedenen Paketen zu mehreren Versandetiketten ohne Bezug zueinander führt. Sogenannte *Multi-Colli*-Sendungen werden derzeit nicht von DHL Paket unterstützt.
+> Beachten Sie, dass die Zuordnung von Artikeln zu verschiedenen Paketen zu mehreren Versandlabeln ohne Bezug zueinander führt. Sogenannte *Multi-Colli*-Sendungen werden derzeit nicht von DHL Paket unterstützt.
 
 Das DHL Packaging-Popup ist mit Standardwerten aus dem Katalog (Produktattribute) und der Store-Konfiguration vorbelegt. Wenn alles richtig eingestellt ist, ist das Versandetikett nur einen Klick entfernt: Überprüfen Sie die Paket-Einstellungen und klicken Sie auf die Schaltfläche "Versandetikett erstellen".
 
@@ -321,7 +321,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konf
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen → Lieferung an Paketstation anbieten
 ```
 
-DHL Paket unterstützt zwei Arten von Abholorten für die Erstellung von Versandetiketten: *DHL Packstation* und *DHL Postfiliale*. Der Typ *Paketshop* wird nicht unterstützt und ist daher auf der Karte nicht verfügbar.
+DHL Paket unterstützt zwei Arten von Abholorten für die Erstellung von Versandlabeln: *DHL Packstation* und *DHL Postfiliale*. Der Typ *Paketshop* wird nicht unterstützt und ist daher auf der Karte nicht verfügbar.
 
 Verbraucher müssen eine *Post-Nummer* angeben, wenn *Packstation*-Lieferung ausgewählt ist. Für *Postfiliale*-Lieferungen ist eine E-Mail-Adresse ausreichend.
 
@@ -353,10 +353,10 @@ Mit der Extension können Käufer und Händler den Versandfortschritt direkt ver
 
 * Admin-Panel Benutzer:
   * `Verkäufe → Bestellungen → Ansehen → Abschnitt Versandinformationen → Bestellung verfolgen`
-  * `Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformation → Sendung verfolgen`
-  * `Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformation → [Tracking-Nummer]`
-  * `Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformation → Diese Sendung verfolgen`
-  * `Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformation → [Tracking-Nummer]`
+  * `Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformationen → Sendung verfolgen`
+  * `Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformationen → [Tracking-Nummer]`
+  * `Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformationen → Diese Sendung verfolgen`
+  * `Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformationen → [Tracking-Nummer]`
 * Registrierte Benutzer im Shop-Frontend:
   * `Mein Konto → Meine Bestellungen → Lieferungen → Alle Sendungen verfolgen`
   * `Mein Konto → Meine Bestellungen → Lieferungen → Diese Sendung verfolgen`
@@ -453,7 +453,7 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
   * `extension_attributes.`
     * `dhlgw_country_of_manufacture`: Herstellungsland des Artikels
     * `dhlgw_dg_category`: Gefahrgut-Kategorie des Artikels
-    * `dhlgw_tariff_number`: Zoll-HS-Code des Artikels
+    * `dhlgw_tariff_number`: Zolltarifnummer (HS-Code) des Artikels
     * `dhlgw_export_description`: Zollbeschreibung des Artikels
 * `extension_attributes.item_applied_taxes[type=dhlgw_fee].applied_taxes[].`
   * `percent`: Steuer-Prozentsatz auf Serviceaufschlag
