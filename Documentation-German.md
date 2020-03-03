@@ -225,12 +225,10 @@ Verkäufe → Bestellungen → Anzeigen → Sendungen → Anzeigen → Versand u
 ### Erstellen eines internationalen Versandauftrags mit Zollpapieren
 
 Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](#erstellen-eines-nationalen-versandauftrags). Wenn eine Sendung Zollpapiere erfordert, erscheinen im Packaging-Popup zusätzliche Eingabefelder:
-
 * Zollwert
 * Tarifnummer (HS Code)
 * Ursprungsland
 * Exportbeschreibung (pro Artikel)
-
 * Zollwert des Pakets
 * Paketbeschreibung
 * Handelsklauseln
