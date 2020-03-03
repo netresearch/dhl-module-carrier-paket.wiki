@@ -415,7 +415,7 @@ Um nach bestimmten Zuständen zu suchen kann die Filterfunktion genutzt werden:
 
 ![de__orders_grid_label_status_filter](uploads/7707112e2f4980fdbf01522e683422fb/de__orders_grid_label_status_filter.png)
 
-Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
+> Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
 
 ### Export von Versandinformationen
 
