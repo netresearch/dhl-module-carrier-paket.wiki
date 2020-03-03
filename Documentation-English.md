@@ -331,7 +331,7 @@ Consumers must provide a *Post number* (DHL user account number) when *Packstati
 
 Besides the value-added services for consumers (available during checkout), the extension allows merchants to book [additional services for shipments](https://www.dhl.de/en/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html):
 
-* Routing validation
+* Routing validation (print only if codeable)
 * Visual check of age
 * Return shipment
 * Additional insurance
