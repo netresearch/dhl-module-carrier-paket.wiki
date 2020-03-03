@@ -18,7 +18,7 @@ The DHL Shipping extension for Magento® 2 consists of multiple packages. As an 
 
 -----
 
-## Migration from previous "DHL Shipping" extension
+## Migration from previous "DHL Versenden" extension
 
 If you are switching from [DHL Versenden for Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install the new DHL Shipping extension **before** uninstalling the old DHL Versenden extension. Having both extensions installed in parallel has the following advantages:
 * Product attributes are migrated automatically
