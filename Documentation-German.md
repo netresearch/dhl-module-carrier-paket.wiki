@@ -304,7 +304,7 @@ DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der Extension k�
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen
 ```
 
-Der Service _Paketankündigung überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Diensten _Wunschort_ und _Wunschnachbar_ können Käufer einen alternativen Ablageort für ihre Lieferung angeben.
+Der Service _Paketankündigung_ überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Diensten _Wunschort_ und _Wunschnachbar_ können Käufer einen alternativen Ablageort für ihre Lieferung angeben.
 
 Mit den Diensten _Wunschtag_ und _Wunschzeit_ können Käufer ein Zeitfenster für die Zustellung angeben. Diese Services sind mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
 
