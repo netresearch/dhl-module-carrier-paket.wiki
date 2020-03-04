@@ -91,15 +91,17 @@ The following section describes common use-cases of shipping fulfillment. The in
 
 The extension supports shipping from Germany only. It is essential to have the store configuration set up accordingly:
 
-* `Stores → Configuration → General → General → Store-Information`
+```
+* Stores → Configuration → General → General → Store-Information
   * Store Name
   * Store Contact Telephone
-* `Stores → Configuration → Sales → Shipping Settings → Origin`
+* Stores → Configuration → Sales → Shipping Settings → Origin
   * Country (must be Germany)
   * Region / State
   * ZIP / Postal Code
   * City
   * Street Address
+```
 
 Note that all addresses must be valid. Data like "test street 123" will not work.
 
