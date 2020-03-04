@@ -80,7 +80,7 @@ Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
 
 -----
 
-## Szenarios
+## Szenarien
 
 Im folgenden Abschnitt werden allgemeine Anwendungsfälle für die Versandabwicklung beschrieben. Die einzelnen Kapitel erläutern die Anforderungen und Abläufe.
 
