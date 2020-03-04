@@ -92,16 +92,18 @@ The following section describes common use-cases of shipping fulfillment. The in
 The extension supports shipping from Germany only. It is essential to have the store configuration set up accordingly:
 
 ```
-* Stores → Configuration → General → General → Store-Information
-  * Store Name
-  * Store Contact Telephone
-* Stores → Configuration → Sales → Shipping Settings → Origin
-  * Country (must be Germany)
-  * Region / State
-  * ZIP / Postal Code
-  * City
-  * Street Address
+Stores → Configuration → General → General → Store-Information
 ```
+* Store Name
+* Store Contact Telephone
+```
+Stores → Configuration → Sales → Shipping Settings → Origin
+```
+* Country (must be Germany)
+* Region / State
+* ZIP / Postal Code
+* City
+* Street Address
 
 Note that all addresses must be valid. Data like "test street 123" will not work.
 
@@ -356,19 +358,25 @@ Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment D
 The extension enables consumers and merchants to track delivery progress directly within the application. The tracking popup can be accessed through the following paths:
 
 * Admin panel users:
-  * `Sales → Orders → View → Shipping & Handling Information Section → Track Order`
-  * `Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → Track this shipment`
-  * `Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]`
-  * `Sales → Shipments → View → Shipping and Tracking Information Section → Track this shipment`
-  * `Sales → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]`
+  ```
+  Sales → Orders → View → Shipping & Handling Information Section → Track Order
+  Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → Track this shipment
+  Sales → Orders → View → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]
+  Sales → Shipments → View → Shipping and Tracking Information Section → Track this shipment
+  Sales → Shipments → View → Shipping and Tracking Information Section → [Tracking Number]
+  ```
 * Registered users in shop frontend:
-  * `My Account → My Orders → Order Shipments → Track All Shipments`
-  * `My Account → My Orders → Order Shipments → Track this shipment`
-  * `My Account → My Orders → Order Shipments → [Tracking Number]`
+  ```
+  My Account → My Orders → Order Shipments → Track All Shipments
+  My Account → My Orders → Order Shipments → Track this shipment
+  My Account → My Orders → Order Shipments → [Tracking Number]
+  ```
 * Guests in shop frontend:
-  * Orders and Returns → Order Shipments → Track All Shipments
-  * Orders and Returns → Order Shipments → Track this shipment
-  * Orders and Returns → Order Shipments → [Tracking Number]
+  ```
+  Orders and Returns → Order Shipments → Track All Shipments
+  Orders and Returns → Order Shipments → Track this shipment
+  Orders and Returns → Order Shipments → [Tracking Number]
+  ```
 
 If a tracking history is available, tracking events will be displayed in the popup. Otherwise (e.g. if the shipping label has been created but not yet been scanned/processed by DHL Paket), an external link to the DHL Track & Trace portal will be shown.
 
