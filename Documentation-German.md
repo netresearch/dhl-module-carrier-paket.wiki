@@ -596,7 +596,7 @@ Die Log-Dateien liegen im Magento® Log-Verzeichnis:
 * `var/log/dhl_paket.log`
 * `var/log/dhl_paket_returns.log`
 
-### Fehler beheben:
+### Fehler beheben
 
 Sobald die Fehlerursache bekannt ist, können die Daten korrigiert werden, um ein Label zu erstellen. Die relevanten Daten für die Erstellung von Labels sind:
 
