@@ -90,15 +90,19 @@ Im folgenden Abschnitt werden allgemeine Anwendungsfälle für die Versandabwick
 
 Die Extension unterstützt nur den Versand aus Deutschland. Es ist wichtig, die Store-Konfiguration dementsprechend vorzunehmen:
 
-* `Stores → Konfiguration → Allgemein → Allgemein → Store-Information`
-  * Store Name
-  * Store Kontakt Telefon
-* `Stores → Konfiguration → Verkäufe → Versandeinstellungen → Ursprung`
-  * Land (muss Deutschland sein)
-  * Region / Bundesland
-  * Postleitzahl
-  * Stadt
-  * Adresse
+```
+Stores → Konfiguration → Allgemein → Allgemein → Store-Information
+```
+* Store Name
+* Store Kontakt Telefon
+```
+Stores → Konfiguration → Verkäufe → Versandeinstellungen → Ursprung
+```
+* Land (muss Deutschland sein)
+* Region / Bundesland
+* Postleitzahl
+* Stadt
+* Adresse
 
 Beachten Sie, dass alle Adressen gültig sein müssen. Daten wie "Teststr. 123" funktionieren nicht.
 
@@ -352,19 +356,25 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 Mit der Extension können Käufer und Händler den Versandfortschritt direkt verfolgen. Auf das Tracking-Popup kann über die folgenden Pfade zugegriffen werden:
 
 * Admin-Panel Benutzer:
-  * `Verkäufe → Bestellungen → Ansehen → Abschnitt Versandinformationen → Bestellung verfolgen`
-  * `Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformationen → Sendung verfolgen`
-  * `Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformationen → [Tracking-Nummer]`
-  * `Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformationen → Diese Sendung verfolgen`
-  * `Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformationen → [Tracking-Nummer]`
+```
+Verkäufe → Bestellungen → Ansehen → Abschnitt Versandinformationen → Bestellung verfolgen
+Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformationen → Sendung verfolgen
+Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen → Versand und Trackinginformationen → [Tracking-Nummer]
+Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformationen → Diese Sendung verfolgen
+Verkäufe → Lieferungen → Ansehen → Versand und Trackinginformationen → [Tracking-Nummer]
+```
 * Registrierte Benutzer im Shop-Frontend:
-  * `Mein Konto → Meine Bestellungen → Lieferungen → Alle Sendungen verfolgen`
-  * `Mein Konto → Meine Bestellungen → Lieferungen → Diese Sendung verfolgen`
-  * `Mein Konto → Meine Bestellungen → Lieferungen → [Tracking-Nummer]`
+```
+Mein Konto → Meine Bestellungen → Lieferungen → Alle Sendungen verfolgen
+Mein Konto → Meine Bestellungen → Lieferungen → Diese Sendung verfolgen
+Mein Konto → Meine Bestellungen → Lieferungen → [Tracking-Nummer]
+```
 * Gäste im Shop-Frontend:
-  * `Bestellungen und Retouren → Lieferungen → Alle Sendungen verfolgen`
-  * `Bestellungen und Retouren → Lieferungen → Diese Sendung verfolgen`
-  * `Bestellungen und Retouren → Lieferungen → [Tracking-Nummer]`
+```
+Bestellungen und Retouren → Lieferungen → Alle Sendungen verfolgen
+Bestellungen und Retouren → Lieferungen → Diese Sendung verfolgen
+Bestellungen und Retouren → Lieferungen → [Tracking-Nummer]
+```
 
 Wenn Trackinginformationen verfügbar sind, wird der Ablauf im Popup angezeigt. Andernfalls (z. B. wenn das Versandetikett erstellt, aber noch nicht von DHL Paket gescannt / verarbeitet wurde) wird ein externer Link zum DHL Track & Trace-Portal angezeigt.
 
@@ -380,7 +390,10 @@ Um mehrere bestimmte Bestellungen manuell zu verarbeiten, navigieren Sie zur Bes
 
 Um alle wartenden Bestellungen automatisch zu verarbeiten
 * [richten Sie Cronjobs ein](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) und
-* konfigurieren Sie die automatische Label-Erstellung unter `Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Einstellungen für automatische Sendungserstellung`.
+* konfigurieren Sie die automatische Label-Erstellung unter
+  ```
+  Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Einstellungen für automatische Sendungserstellung
+  ```
 
 Wenn Sie Cronjobs für die vollautomatische Verarbeitung verwenden, wird dringend empfohlen, den Versandstatus im Auge zu behalten, um eine Anhäufung fehlgeschlagener Sendungen zu vermeiden.
 
