@@ -186,7 +186,7 @@ Sofern die [Konfiguration der Extension](#checkout-mit-dhl-paket) vollständig i
 
 Um ein Versandlabel zu erstellen, muss eine _Sendung_ (Lieferung) im Adminpanel erstellt werden.
 
-Navigieren Sie zur Seite _Neue Sendung_, wählen Sie die zu versendenden Artikel aus und aktivieren Sie die Checkbox _Versandetikett erstellen (Create shipping labels).
+Navigieren Sie zur Seite _Neue Sendung_, wählen Sie die zu versendenden Artikel aus und aktivieren Sie die Checkbox _Versandetikett erstellen_ (Create shipping labels).
 
 ```
 Verkäufe → Bestellungen → Ansehen → Versenden
