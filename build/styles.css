@@ -52,13 +52,82 @@ h1::after {
     margin: 50px 0;
 }
 
-hr {
-    height: 0;
-    border: none;
-    opacity: 0;
-    page-break-before: always;
-    page-break-after: avoid;
+/**
+ * TOC styling
+ */
+.toc {
+    page-break-inside: avoid;
+    counter-reset: section;
 }
+
+.toc a {
+    text-decoration: none;
+}
+
+.toc ul {
+    counter-reset: item;
+}
+
+.toc > ul {
+    padding-left: 0;
+}
+
+.toc li {
+    list-style: none;
+    margin-bottom: .2em;
+}
+
+/* Add chapter numbers to toc entries */
+/**
+.toc li::before {
+    content: counters(item, ".") " ";
+    margin-right: .2em;
+    counter-increment: item
+}
+*/
+
+/* Add horizontal lines after toc entries */
+.toc li > a {
+    position: relative;
+}
+.toc li > a::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: calc(100% + .5em);
+    bottom: .2em;
+    width: 100000px;
+    height: 1px;
+    background: lightgray;
+}
+
+/* Boldface top-level headings*/
+.toc > ul > li > a {
+    font-weight: bold;
+}
+
+/* Style third-and-up-level headings */
+.toc > ul > li > ul > li > ul li > a {
+    font-style: italic;
+    font-size: .9em;
+}
+
+/* Offset anchor scroll position a bit for better readability */
+.toc-anchor {
+    display: block;
+    position: relative;
+    top: -120px;
+    visibility: hidden;
+}
+
+/* Add page breaks before h2 elements */
+.toc-anchor.anchor-level-2 {
+    page-break-before: always;
+}
+
+
+
+
 
 h2, h3, h4, h5 {
     page-break-after: avoid;

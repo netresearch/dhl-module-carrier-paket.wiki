@@ -1,22 +1,18 @@
 # DHL Shipping for Magento® 2
 
-[[_TOC_]]
+## Table of contents
 
------
+[[_TOC_]]
 
 ## Introduction
 
 The DHL Shipping extension for Magento® 2 enables merchants shipping from Germany to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
-
------
 
 ## Installation
 
 The DHL Shipping extension for Magento® 2 consists of multiple packages. As an integrator, you acquire the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` from the [Magento® Marketplace](https://marketplace.magento.com/) which defines the composition of required packages. Proceed with the [installation via Magento® Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
 
 > @TODO ADD LINK TO MARKETPLACE PAGE ONCE AVAILABLE
-
------
 
 ## Migration from previous "DHL Versenden" extension
 
@@ -63,8 +59,6 @@ Both extensions ([DHL Versenden](https://marketplace.magento.com/dhl-module-ship
 
 As long as [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) is installed, shipping labels for it's orders can still be retrieved.
 
------
-
 ## Production requirements
 
 The extension communicates with DHL Business Customer Shipping web services. The integration can be tested using the extension's sandbox mode.
@@ -78,8 +72,6 @@ The following data is needed to properly configure the extension:
 * Participation numbers
 
 ![en__account_settings](uploads/72053bb7211f5402dfef4e1a96b642f7/en__account_settings.png)
-
------
 
 ## Scenarios
 
@@ -532,8 +524,6 @@ Stores → Configuration → Sales → Sales → RMA Settings → Enable RMA on 
 Otherwise, if enabled, the native RMA process requires consumers to request a return which can then be authorized or declined by the merchant. Refer to the [Magento® Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html) for more information about the native RMA process.
 
 
------
-
 ## Data privacy
 
 The extension sends customer data to the DHL web services for shipping fulfillment:
@@ -554,8 +544,6 @@ In addition to the Magento® database schema, the extension stores consumer data
   * the neighbour's address in case of preferred neighbour delivery.
 
 If logging has been enabled, the DHL log files in the Magento® log directory may also contain the aforementioned data. Logging should be enabled for troubleshooting only, and the log files should be cleared regularly.
-
------
 
 ## Troubleshooting
 
@@ -621,8 +609,6 @@ The consumer's **shipping address** can be edited in the order's *Address Inform
 The _Print Only If Codeable_ option controls whether a shipping label should be booked even though address validation errors occur. If this option is enabled, any validation error will prevent the label from being created. If disabled, the DHL web service will attempt to correct minor mistakes in the address, if possible.
 
 **Shipping options** (e.g. wrong weight or invalid service selections) can be corrected by shipping an order manually using the packaging popup.
-
------
 
 ## Uninstallation
 

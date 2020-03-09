@@ -1,22 +1,18 @@
 # DHL Shipping für Magento® 2
 
-[[_TOC_]]
+## Inhalt
 
------
+[[_TOC_]]
 
 ## Einführung
 
 Mit der Extension DHL Shipping für Magento® 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden.
-
------
 
 ## Installation
 
 Die DHL Shipping-Extension für Magento® 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` vom [Magento® Marketplace](https://marketplace.magento.com), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento® Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
 
 > @TODO ADD LINK TO MARKETPLACE PAGE ONCE AVAILABLE
-
------
 
 ## Migration von früherer "DHL Versenden" Extension
 
@@ -62,8 +58,6 @@ Beide Extensions ([DHL Versenden](https://marketplace.magento.com/dhl-module-shi
 
 Solange [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist, können die zugehörigen Versandlabel weiterhin abgerufen werden.
 
------
-
 ## Anforderungen für Produktivbetrieb
 
 Die Extension kommuniziert mit den Webservices des DHL Geschäftskundenversands. Die Integration kann im Sandbox-Modus getestet werden.
@@ -77,8 +71,6 @@ Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
 * Teilnahmenummern
 
 ![de__account_settings](uploads/828834a62423715425a8ca765f37e311/de__account_settings.png)
-
------
 
 ## Szenarien
 
@@ -529,8 +521,6 @@ Stores → Konfiguration → Verkäufe → Verkäufe → RMA Einstellungen → R
 Wenn der native RMA-Prozess hingegen aktiviert ist, muss der Käufer die Retoure zunächst anfragen, welche dann vom Händler genehmigt oder abgelehnt werden kann. Lesen Sie die dazu die [Magento® Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html).
 
 
------
-
 ## Datenschutz
 
 Die DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an die DHL-Webservices:
@@ -551,8 +541,6 @@ Zusätzlich zum Standard Magento® Datenbank-Schema speichert die Extension folg
   * die Adresse des Nachbarn bei Nutzung des Wunschnachbar-Service
 
 Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien im Magento®-Logverzeichnis ebenfalls die oben genannten Daten enthalten. Die Protokollierung sollte nur zur Fehlerbehebung aktiviert sein, und die Log sollten regelmäßig gelöscht werden.
-
------
 
 ## Fehlerbehebung
 
@@ -606,7 +594,6 @@ Sobald die Fehlerursache bekannt ist, können die Daten korrigiert werden, um ei
 
 Stellen Sie in der **Modulkonfiguration** sicher, dass die DHL Geschäftskundendaten (Benutzer, Kennwort, EKP) korrekt konfiguriert sind. Die Teilnahmenummern müssen entsprechend den Vertragsdaten im DHL Konto eingetragen werden. Die Abrechnungsnummer besteht aus *EKP*, *Verfahren* und *Teilnahmenummer*. Beispiel:
 
-
 | Abrechnungsnummer | EKP        | Verfahren    | Teilnahmenummer |
 |-------------------|------------|--------------|-----------------|
 | 22222222220101    | 2222222222 | 01 (V01PAK)  | 01              |
@@ -620,8 +607,6 @@ Die **Empfängeradresse** des Käufers kann im Abschnitt *Adressinformationen* d
 Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeable) steuert, ob ein Versandetikett gebucht werden soll, obwohl Adressvalidierungsfehler auftreten. Wenn diese Option aktiviert ist, verhindert ein Validierungsfehler, dass das Etikett erstellt wird. Ist die Option deaktiviert, versucht der DHL-Webservice, kleinere Fehler in der Adresse zu korrigieren, sofern möglich.
 
 **Versandoptionen** (z.B. falsches Gewicht oder ungültige Serviceauswahl bzw. -kombination) können korrigiert werden, indem eine Bestellung manuell über das Packaging-Popup verarbeitet wird.
-
------
 
 ## Deinstallation
 
