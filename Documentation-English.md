@@ -445,28 +445,28 @@ In order to enable third-party systems to fulfill shipments, the extension exten
 Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevant for shipping fulfillment can be found in the following fields:
 
 * `extension_attributes.shipping_assignments.shipping.`
-  * `address.extension_attributes.`
-    * `dhlgw_street_name`: The name part of the shipping street
-    * `dhlgw_street_number`: The number part of the shipping street
-    * `dhlgw_street_supplement`: Additional street address information
-  * `total.extension_attributes.`
-    * `dhlgw_additional_fee`: The net service charge amount in the store currency
-    * `dhlgw_additional_fee_incl_tax`: The gross service charge amount in the store currency
-    * `base_dhlgw_additional_fee`: The net service charge amount in the base currency
-    * `base_dhlgw_additional_fee_incl_tax`: The gross service charge amount in the base currency
-  * `extension_attributes.`
-    * `dhlgw_shipping_options.package`: Properties describing the parcel, e.g. weight, dimensions, shipping product to use
-    * `dhlgw_shipping_options.services`: Features and services to be booked with the shipment order, e.g. Cash on Delivery, Additional Insurance
+    * `address.extension_attributes.`
+        * `dhlgw_street_name`: The name part of the shipping street
+        * `dhlgw_street_number`: The number part of the shipping street
+        * `dhlgw_street_supplement`: Additional street address information
+    * `total.extension_attributes.`
+        * `dhlgw_additional_fee`: The net service charge amount in the store currency
+        * `dhlgw_additional_fee_incl_tax`: The gross service charge amount in the store currency
+        * `base_dhlgw_additional_fee`: The net service charge amount in the base currency
+        * `base_dhlgw_additional_fee_incl_tax`: The gross service charge amount in the base currency
+    * `extension_attributes.`
+        * `dhlgw_shipping_options.package`: Properties describing the parcel, e.g. weight, dimensions, shipping product to use
+        * `dhlgw_shipping_options.services`: Features and services to be booked with the shipment order, e.g. Cash on Delivery, Additional Insurance
 * `extension_attributes.shipping_assignments.items[].`
-  * `extension_attributes.`
-    * `dhlgw_country_of_manufacture`: The product's country of manufacture
-    * `dhlgw_dg_category`: The product's dangerous goods category
-    * `dhlgw_tariff_number`: The product's HS code
-    * `dhlgw_export_description`: The product's customs description
+    * `extension_attributes.`
+        * `dhlgw_country_of_manufacture`: The product's country of manufacture
+        * `dhlgw_dg_category`: The product's dangerous goods category
+        * `dhlgw_tariff_number`: The product's HS code
+        * `dhlgw_export_description`: The product's customs description
 * `extension_attributes.item_applied_taxes[type=dhlgw_fee].applied_taxes[].`
-  * `percent`: tax percentage applied on service charges
-  * `amount`: tax amount applied on service charges in the store currency
-  * `base_amount`: tax amount applied on service charges in the base currency
+    * `percent`: tax percentage applied on service charges
+    * `amount`: tax amount applied on service charges in the store currency
+    * `base_amount`: tax amount applied on service charges in the base currency
 
 ### How to offer return shipments
 
@@ -540,8 +540,8 @@ In addition to the Magento® database schema, the extension stores consumer data
 
 * `dhlgw_recipient_street`: The `sales_order_address.street` field, split into parts (street name, street number, address addition)
 * `dhlgw_quote_address_shipping_option_selection` and `dhlgw_order_address_shipping_option_selection`: value-added service details specified in checkout, e.g.
-  * the consumer's "Postnumber" in case of pickup location delivery or
-  * the neighbour's address in case of preferred neighbour delivery.
+    * the consumer's "Postnumber" in case of pickup location delivery or
+    * the neighbour's address in case of preferred neighbour delivery.
 
 If logging has been enabled, the DHL log files in the Magento® log directory may also contain the aforementioned data. Logging should be enabled for troubleshooting only, and the log files should be cleared regularly.
 
@@ -596,11 +596,11 @@ Once the error cause is known, the input data can be corrected to successfully c
 
 In the **module configuration**, make sure the DHL Business Customer account data (user, password, EKP) are properly configured. Participation numbers must be set according to the account contract positions. The contract position billing number consists of *EKP*, *Procedure* and *Participation.* Example:
 
-| Billing Number | EKP        | Procedure    | Participation |
+| Billing Number | EKP          | Procedure    | Participation |
 |----------------|------------|--------------|---------------|
-| 22222222220101 | 2222222222 | 01 (V01PAK)  | 01            |
-| 22222222225302 | 2222222222 | 53 (V53WPAK) | 02            |
-| 22222222220703 | 2222222222 | 07 (V07PAK)  | 03            |
+| 22222222220101 | 2222222222 | 01 (V01PAK)  | 01                |
+| 22222222225302 | 2222222222 | 53 (V53WPAK) | 02                |
+| 22222222220703 | 2222222222 | 07 (V07PAK)  | 03                |
 
 The consumer's **shipping address** can be edited in the order's *Address Information* section. Editing the address will trigger a mechanism to split the street into separate street name and house number fields. If that mechanism fails or does not lead to the desired result, the split address can be edited manually.
 

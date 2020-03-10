@@ -442,28 +442,28 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
 Über einen REST API Aufruf von `{{baseUrl}}/V1/orders/:id` können die notwendigen Zusatzinformationen zur Versandverarbeitung aus folgenden Feldern gelesen werden:
 
 * `extension_attributes.shipping_assignments.shipping.`
-  * `address.extension_attributes.`
-    * `dhlgw_street_name`: Straßenname (ohne Hausnummer)
-    * `dhlgw_street_number`: Hausnummer
-    * `dhlgw_street_supplement`: Zusatzangaben zur Straßenadresse
-  * `total.extension_attributes.`
-    * `dhlgw_additional_fee`: Netto-Serviceaufschlag in Währung des Shops
-    * `dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Währung des Shops
-    * `base_dhlgw_additional_fee`: Netto-Serviceaufschlag in Basiswährung
-    * `base_dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Basiswährung
-  * `extension_attributes.`
-    * `dhlgw_shipping_options.package`: Paket-Parameter, z.B. Gewicht, Maße, DHL-Versandprodukt
-    * `dhlgw_shipping_options.services`: Weitere Services, z.B. Nachnahme, Zusatzversicherung
+    * `address.extension_attributes.`
+        * `dhlgw_street_name`: Straßenname (ohne Hausnummer)
+        * `dhlgw_street_number`: Hausnummer
+        * `dhlgw_street_supplement`: Zusatzangaben zur Straßenadresse
+    * `total.extension_attributes.`
+        * `dhlgw_additional_fee`: Netto-Serviceaufschlag in Währung des Shops
+        * `dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Währung des Shops
+        * `base_dhlgw_additional_fee`: Netto-Serviceaufschlag in Basiswährung
+        * `base_dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Basiswährung
+    * `extension_attributes.`
+        * `dhlgw_shipping_options.package`: Paket-Parameter, z.B. Gewicht, Maße, DHL-Versandprodukt
+        * `dhlgw_shipping_options.services`: Weitere Services, z.B. Nachnahme, Zusatzversicherung
 * `extension_attributes.shipping_assignments.items[].`
-  * `extension_attributes.`
-    * `dhlgw_country_of_manufacture`: Herstellungsland des Artikels
-    * `dhlgw_dg_category`: Gefahrgut-Kategorie des Artikels
-    * `dhlgw_tariff_number`: Zolltarifnummer (HS-Code) des Artikels
-    * `dhlgw_export_description`: Zollbeschreibung des Artikels
+    * `extension_attributes.`
+        * `dhlgw_country_of_manufacture`: Herstellungsland des Artikels
+        * `dhlgw_dg_category`: Gefahrgut-Kategorie des Artikels
+        * `dhlgw_tariff_number`: Zolltarifnummer (HS-Code) des Artikels
+        * `dhlgw_export_description`: Zollbeschreibung des Artikels
 * `extension_attributes.item_applied_taxes[type=dhlgw_fee].applied_taxes[].`
-  * `percent`: Steuer-Prozentsatz auf Serviceaufschlag
-  * `amount`: Steuerbetrag für Serviceaufschlag in Währung des Shops
-  * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung
+    * `percent`: Steuer-Prozentsatz auf Serviceaufschlag
+    * `amount`: Steuerbetrag für Serviceaufschlag in Währung des Shops
+    * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung
 
 ### Nutzung von Retouren
 
@@ -537,8 +537,8 @@ Zusätzlich zum Standard Magento® Datenbank-Schema speichert die Extension folg
 
 * `dhlgw_recipient_street`: Das `sales_order_address.street` Feld, aufgeteilt in Straßenname, Hausnummer, Adresszusatz
 * `dhlgw_quote_address_shipping_option_selection` und `dhlgw_order_address_shipping_option_selection`: Details zu Zusatzservices, die im Checkout gewählt wurden, z.B.
-  * die Postnummer des Käufers bei Lieferung an einen Abholort
-  * die Adresse des Nachbarn bei Nutzung des Wunschnachbar-Service
+    * die Postnummer des Käufers bei Lieferung an einen Abholort
+    * die Adresse des Nachbarn bei Nutzung des Wunschnachbar-Service
 
 Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien im Magento®-Logverzeichnis ebenfalls die oben genannten Daten enthalten. Die Protokollierung sollte nur zur Fehlerbehebung aktiviert sein, und die Log sollten regelmäßig gelöscht werden.
 
