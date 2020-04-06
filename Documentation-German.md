@@ -1,31 +1,27 @@
 # DHL Shipping für Magento® 2
 
+Mit der Extension DHL Shipping für Magento® 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden.
+
 ## Inhalt
 
 [[_TOC_]]
 
-## Einführung
-
-Mit der Extension DHL Shipping für Magento® 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden.
-
 ## Installation
 
-Die DHL Shipping-Extension für Magento® 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` vom [Magento® Marketplace](https://marketplace.magento.com), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento® Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
+Die DHL Shipping-Extension für Magento® 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` vom [Magento® Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento® Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
 
-> @TODO ADD LINK TO MARKETPLACE PAGE ONCE AVAILABLE
+### Migration von früherer "DHL Versenden" Extension
 
-## Migration von früherer "DHL Versenden" Extension
-
-Wenn Sie eine Umstellung von [DHL Versenden für Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) durchführen, sollten Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
+Wenn Sie eine Umstellung von [DHL Versenden für Magento® 2 (Vorgängermodul bis Version 0.11.1)](https://marketplace.magento.com/dhl-module-shipping-m2.html) durchführen, sollten Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
 * Produkt-Attribute werden automatisch migriert
 * Umstellung auf die neue Extension erfolgt im Checkout nahtlos
-* Bestellungen, die mit der alten [DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) erstellt wurden, können abgeschlossen werden
+* Bestellungen, die mit der alten [DHL Versenden-Extension (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) erstellt wurden, können abgeschlossen werden
 
-Sobald die Attribute migriert und alle alten Sendungen verarbeitet wurden, wird dringend empfohlen, die [alte DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) einschließlich ihrer Daten zu deinstallieren. Bitte lesen Sie dazu die [Deinstallationsanweisungen](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
+Sobald die Attribute migriert und alle alten Sendungen verarbeitet wurden, wird dringend empfohlen, die [alte DHL Versenden-Extension (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) einschließlich ihrer Daten zu deinstallieren. Bitte lesen Sie dazu die [Deinstallationsanweisungen](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
 
-### Attribut-Migration
+#### Attribut-Migration
 
-Die [frühere DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) hat bereits folgende Produkt-Attribute hinzugefügt:
+Die [frühere DHL Versenden-Extension (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) hat bereits folgende Produkt-Attribute hinzugefügt:
 * Tariff Number (Zolltarif, HS Code)
 * DHL Item Description (Artikelbeschreibung)
 * Dangerous Goods Category (Gefahrgut-Kategorie)
@@ -36,15 +32,15 @@ Die Werte dieser bestehenden Attribute werden während der Installation automati
 php ./bin/magento dhlgw:migrate-attribute
 ```
 
-### Aktivierung für Checkout
+#### Aktivierung für Checkout
 
-Die [frühere DHL Versenden-Extension](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendete eine Offline-Versandmethode für die Versandkostenberechnung. Die Zuordnung (Mapping) wurde hier konfiguriert:
+Die [frühere DHL Versenden-Extension (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendete eine Offline-Versandmethode für die Versandkostenberechnung. Die Zuordnung (Mapping) wurde hier konfiguriert:
 
 ```
 Stores → Konfiguration → Verkäufe → Versandarten → DHL Versenden → Allgemeine Versandeinstellungen → Versandarten für DHL Versenden
 ```
 
-Um [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) zu deaktivieren, gehen Sie alle ausgewählten Versandmethoden durch und deaktivieren Sie sie. Wenn Sie beispielsweise Flatrate in Verbindung mit [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendet haben, gehen Sie folgendermaßen vor:
+Um [DHL Versenden (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) zu deaktivieren, gehen Sie alle ausgewählten Versandmethoden durch und deaktivieren Sie sie. Wenn Sie beispielsweise Flatrate in Verbindung mit [DHL Versenden (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) verwendet haben, gehen Sie folgendermaßen vor:
 
 ```
 Stores → Konfiguration → Verkäufe → Versandarten → Flatrate → Aktiviert: Nein
@@ -52,11 +48,11 @@ Stores → Konfiguration → Verkäufe → Versandarten → Flatrate → Aktivie
 
 Um den Versand  mit DHL für den Checkout einzurichten, lesen Sie den Abschnitt [Checkout mit DHL Paket](#checkout-mit-dhl-paket).
 
-### Bestellabwicklung
+#### Bestellabwicklung
 
-Beide Extensions ([DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) und die neuere DHL Shipping Extension) rufen nur Versandlabel für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der DHL Shipping-Extension zu bearbeiten oder umgekehrt.
+Beide Extensions ([DHL Versenden (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) und die neuere DHL Shipping Extension) rufen nur Versandlabel für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der DHL Shipping-Extension zu bearbeiten oder umgekehrt.
 
-Solange [DHL Versenden](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist, können die zugehörigen Versandlabel weiterhin abgerufen werden.
+Solange [DHL Versenden (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist, können die zugehörigen Versandlabel weiterhin abgerufen werden.
 
 ## Anforderungen für Produktivbetrieb
 
@@ -420,7 +416,7 @@ Um nach bestimmten Zuständen zu suchen kann die Filterfunktion genutzt werden:
 
 ![de__orders_grid_label_status_filter](uploads/7707112e2f4980fdbf01522e683422fb/de__orders_grid_label_status_filter.png)
 
-> Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento® 2](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
+> Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento® 2 (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
 
 ### Export von Versandinformationen
 
@@ -616,3 +612,9 @@ Die Deinstallation der DHL Shipping-Erweiterung besteht aus zwei Schritten: Entf
 ./bin/magento module:uninstall --remove-data Dhl_Paket Dhl_PaketReturns Dhl_UnifiedTracking Dhl_Ui Dhl_ShippingCore
 composer remove dhl/shipping-solutions
 ```
+
+## Technischer Support
+
+Wenn Sie Fragen haben oder auf Probleme stoßen, werfen Sie bitte zuerst einen Blick in das Support-Portal (FAQ): https://dhl.support.netresearch.de
+
+Sollte sich das Problem damit nicht beheben lassen, können Sie das Support-Team über das o.g. Portal oder per Mail unter <dhl.support@netresearch.de> kontaktieren.
