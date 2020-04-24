@@ -1,4 +1,4 @@
-# DHL Shipping for Magento® 2
+# DHL Paket for Magento® 2
 
 The DHL Shipping extension for Magento® 2 enables merchants shipping from Germany to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
 
