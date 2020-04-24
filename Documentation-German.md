@@ -294,7 +294,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Z
 
 Der Service _Paketankündigung_ überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Diensten _Wunschort_ und _Wunschnachbar_ können Käufer einen alternativen Ablageort für ihre Lieferung angeben.
 
-Mit den Diensten _Wunschtag_ und _Wunschzeit_ können Käufer ein Zeitfenster für die Zustellung angeben. Diese Services sind mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
+Mit dem Dienst _Wunschtag_ können Käufer einen Tag für die Zustellung angeben. Dieser Service ist mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
 
 ![de__service_surcharge](uploads/9a5b3710f6ff610696e39f0d10472f68/de__service_surcharge.png)
 
