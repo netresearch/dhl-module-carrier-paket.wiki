@@ -606,12 +606,7 @@ Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeabl
 
 ## Deinstallation
 
-Die Deinstallation der DHL Shipping-Erweiterung besteht aus zwei Schritten: Entfernen von Daten aus der Datenbank und Entfernen von Dateien aus dem Projekt:
-
-```
-./bin/magento module:uninstall --remove-data Dhl_Paket Dhl_PaketReturns Dhl_UnifiedTracking Dhl_Ui Dhl_ShippingCore
-composer remove dhl/shipping-solutions
-```
+Ausführliche Anweisungen zur Deinstallation des Moduls finden Sie in der Datei `README.md`. 
 
 ## Technischer Support
 
