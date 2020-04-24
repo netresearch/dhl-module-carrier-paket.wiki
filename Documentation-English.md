@@ -608,12 +608,7 @@ The _Print Only If Codeable_ option controls whether a shipping label should be 
 
 ## Uninstallation
 
-Uninstalling the extension consists of two steps: removing data from the database and removing files from the project:
-
-```
-./bin/magento module:uninstall --remove-data Dhl_Paket Dhl_PaketReturns Dhl_UnifiedTracking Dhl_Ui Dhl_ShippingCore
-composer remove dhl/shipping-solutions
-```
+Please see the file `README.md` for detailed uninstallation instructions.
 
 ## Technical Support
 
