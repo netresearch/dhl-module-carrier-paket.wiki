@@ -1,6 +1,6 @@
-# DHL Paket für Magento® 2
+# DHL Paket für Magento 2
 
-Mit der Extension DHL Shipping für Magento® 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden.
+Mit der Extension DHL Shipping für Magento 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden.
 
 ## Inhalt
 
@@ -8,11 +8,11 @@ Mit der Extension DHL Shipping für Magento® 2 können Händler, die aus Deutsc
 
 ## Installation
 
-Die DHL Shipping-Extension für Magento® 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` vom [Magento® Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento® Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
+Die DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` vom [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
 
 ### Migration von früherer "DHL Versenden" Extension
 
-Wenn Sie eine Umstellung von [DHL Versenden für Magento® 2 (Vorgängermodul bis Version 0.11.1)](https://marketplace.magento.com/dhl-module-shipping-m2.html) durchführen, sollten Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
+Wenn Sie eine Umstellung von [DHL Versenden für Magento 2 (Vorgängermodul bis Version 0.11.1)](https://marketplace.magento.com/dhl-module-shipping-m2.html) durchführen, sollten Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
 * Produkt-Attribute werden automatisch migriert
 * Umstellung auf die neue Extension erfolgt im Checkout nahtlos
 * Bestellungen, die mit der alten [DHL Versenden-Extension (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) erstellt wurden, können abgeschlossen werden
@@ -396,12 +396,12 @@ Verkäufe → Lieferungen → Ansehen
 Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 ```
 
-Wenn die Stornierung der Trackingnummern über Webservice nicht fehlgeschlagen ist, werden alle für diese Sendung erstellten DHL-Label storniert und entfernt. Es ist nicht möglich, einzelne Label einer Lieferung mit mehreren Paketen zu stornieren, da Magento® es nicht erlaubt, sie einzeln neu zu erstellen.
+Wenn die Stornierung der Trackingnummern über Webservice nicht fehlgeschlagen ist, werden alle für diese Sendung erstellten DHL-Label storniert und entfernt. Es ist nicht möglich, einzelne Label einer Lieferung mit mehreren Paketen zu stornieren, da Magento es nicht erlaubt, sie einzeln neu zu erstellen.
 
 Beachten Sie, dass in seltenen Fällen einer teilweisen Stornierung (d.h. einige der Trackingnummern konnten storniert werden, andere jedoch nicht) die Label dennoch aus dem System gelöscht werden.
 
 ### Überblick über den Label-Status von Bestellungen
-Der Magento®-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlabel* erstellt wurde oder nicht. Dafür fügt die Extension der Bestellliste eine separate Spalte *DHL Label Status* hinzu. Die möglichen Einträge sind:
+Der Magento-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlabel* erstellt wurde oder nicht. Dafür fügt die Extension der Bestellliste eine separate Spalte *DHL Label Status* hinzu. Die möglichen Einträge sind:
 
 * *Ausstehend*: Versandlabel wurden storniert oder noch nicht erstellt.
 * *Teilweise*: Versandlabel wurden für einige der bestellten Artikel erstellt.
@@ -416,11 +416,11 @@ Um nach bestimmten Zuständen zu suchen kann die Filterfunktion genutzt werden:
 
 ![de__orders_grid_label_status_filter](uploads/7707112e2f4980fdbf01522e683422fb/de__orders_grid_label_status_filter.png)
 
-> Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento® 2 (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
+> Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento 2 (Vorgängermodul)](https://marketplace.magento.com/dhl-module-shipping-m2.html) installiert ist.
 
 ### Export von Versandinformationen
 
-Die Extension sammelt verschiedene Daten für die Versanderfüllung, die nicht Teil des Standard-Magento®-Datenschemas sind:
+Die Extension sammelt verschiedene Daten für die Versanderfüllung, die nicht Teil des Standard-Magento-Datenschemas sind:
 
 * Paket-Parameter: Paket-Voreinstellungen, Zollinformationen
 * Artikel-Parameter: zusätzliche Produktattribute, Zollinformationen
@@ -433,7 +433,7 @@ Diese Daten werden von verschiedenen Quellen während des Bestell- und Verarbeit
 * Eingaben im Admin-Panel
 * Modulkonfiguration
 
-Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die Extension das Schema von Magento®-Bestellungen.
+Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die Extension das Schema von Magento-Bestellungen.
 
 Über einen REST API Aufruf von `{{baseUrl}}/V1/orders/:id` können die notwendigen Zusatzinformationen zur Versandverarbeitung aus folgenden Feldern gelesen werden:
 
@@ -487,7 +487,7 @@ Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruc
 
 #### Online-Retoure (für Händler und Käufer)
 
-Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden, nachdem eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento® Commerce (ehemals Enterprise Edition) integrieren, ist aber auch in Magento® Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento® Commerce die vorige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento® Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit der Extension kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur das Paket geliefert hat.
+Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden, nachdem eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento Commerce (ehemals Enterprise Edition) integrieren, ist aber auch in Magento Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento Commerce die vorige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit der Extension kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur das Paket geliefert hat.
 
 Für beide Plattform-Editionen muss die Funktion *DHL Paket Retoure* aktiviert werden und die Logindaten müssen konfiguriert sein:
 
@@ -495,7 +495,7 @@ Für beide Plattform-Editionen muss die Funktion *DHL Paket Retoure* aktiviert w
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Retoure
 ```
 
-In Magento® Open Source können Retourenlabel in der Bestellansicht im Kundenkonto erstellt werden.
+In Magento Open Source können Retourenlabel in der Bestellansicht im Kundenkonto erstellt werden.
 
 ```
 Mein Konto → Meine Bestellungen → Bestellung ansehen → Retourenlabel erstellen
@@ -508,13 +508,13 @@ Es erscheint ein Formular, in dem Sie die Absenderadresse überprüfen und die A
 
 ![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
-Der gleiche Ablauf steht Kunden in Magento® Commerce zur Verfügung, wenn die native RMA-Funktion für das Store-Frontend deaktiviert ist.
+Der gleiche Ablauf steht Kunden in Magento Commerce zur Verfügung, wenn die native RMA-Funktion für das Store-Frontend deaktiviert ist.
 
 ```
 Stores → Konfiguration → Verkäufe → Verkäufe → RMA Einstellungen → RMA in Storefront aktivieren: Nein
 ```
 
-Wenn der native RMA-Prozess hingegen aktiviert ist, muss der Käufer die Retoure zunächst anfragen, welche dann vom Händler genehmigt oder abgelehnt werden kann. Lesen Sie die dazu die [Magento® Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html).
+Wenn der native RMA-Prozess hingegen aktiviert ist, muss der Käufer die Retoure zunächst anfragen, welche dann vom Händler genehmigt oder abgelehnt werden kann. Lesen Sie die dazu die [Magento Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html).
 
 
 ## Datenschutz
@@ -529,14 +529,14 @@ Die DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an 
 * Wenn der Service *Wunschnachbar* ausgewählt wurde, wird die **Adresse des Nachbarn** an die DHL Business Customer Shipping API gesendet, damit der Paketbote das Paket dorthin liefert.
 * Um ein Retourenlabel zu buchen, wird die **Empfängeradresse** des Käufers an die DHL Retouren API gesendet.
 
-Zusätzlich zum Standard Magento® Datenbank-Schema speichert die Extension folgende Kundendaten in den genannten Datenbank-Tabellen:
+Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgende Kundendaten in den genannten Datenbank-Tabellen:
 
 * `dhlgw_recipient_street`: Das `sales_order_address.street` Feld, aufgeteilt in Straßenname, Hausnummer, Adresszusatz
 * `dhlgw_quote_address_shipping_option_selection` und `dhlgw_order_address_shipping_option_selection`: Details zu Zusatzservices, die im Checkout gewählt wurden, z.B.
     * die Postnummer des Käufers bei Lieferung an einen Abholort
     * die Adresse des Nachbarn bei Nutzung des Wunschnachbar-Service
 
-Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien im Magento®-Logverzeichnis ebenfalls die oben genannten Daten enthalten. Die Protokollierung sollte nur zur Fehlerbehebung aktiviert sein, und die Log sollten regelmäßig gelöscht werden.
+Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien im Magento-Logverzeichnis ebenfalls die oben genannten Daten enthalten. Die Protokollierung sollte nur zur Fehlerbehebung aktiviert sein, und die Log sollten regelmäßig gelöscht werden.
 
 ## Fehlerbehebung
 
@@ -576,7 +576,7 @@ Die *Protokollierungsstufe* filtert die Meldungen je nach Schweregrad:
 * Warnungen: *Fehler* + Requests mit erfolgreicher Label-Erstellungen, bei denen aber Probleme aufgetreten sind, die vom Webservice gelöst wurden
 * Info: *Fehler* + *Warnungen* + erfolgreiche Label-Erstellungen ohne Probleme
 
-Die Log-Dateien liegen im Magento® Log-Verzeichnis:
+Die Log-Dateien liegen im Magento Log-Verzeichnis:
 * `var/log/dhl_paket.log`
 * `var/log/dhl_paket_returns.log`
 

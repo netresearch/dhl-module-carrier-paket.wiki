@@ -1,6 +1,6 @@
-# DHL Paket for Magento® 2
+# DHL Paket for Magento 2
 
-The DHL Shipping extension for Magento® 2 enables merchants shipping from Germany to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
+The DHL Shipping extension for Magento 2 enables merchants shipping from Germany to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature.
 
 ## Table of Contents
 
@@ -8,11 +8,11 @@ The DHL Shipping extension for Magento® 2 enables merchants shipping from Germa
 
 ## Installation
 
-The DHL Shipping extension for Magento® 2 consists of multiple packages. As an integrator, you acquire the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` from the [Magento® Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html) which defines the composition of required packages. Proceed with the [installation via Magento® Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
+The DHL Shipping extension for Magento 2 consists of multiple packages. As an integrator, you acquire the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` from the [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html) which defines the composition of required packages. Proceed with the [installation via Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
 
 ### Migration from previous "DHL Versenden" extension
 
-If you are switching from [DHL Versenden for Magento® 2 (legacy version up to 0.11.1)](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install the new DHL Shipping extension **before** uninstalling the old DHL Versenden extension. Having both extensions installed in parallel has the following advantages:
+If you are switching from [DHL Versenden for Magento 2 (legacy version up to 0.11.1)](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install the new DHL Shipping extension **before** uninstalling the old DHL Versenden extension. Having both extensions installed in parallel has the following advantages:
 * Product attributes are migrated automatically
 * The switch to the new module is a seamless experience in checkout
 * Orders placed using the old [DHL Versenden extension (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html) can still be completed
@@ -398,13 +398,13 @@ Sales → Shipments → View
 Sales → Orders → View → Shipments → View
 ```
 
-If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL Paket labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento® does not allow to recreate them individually.
+If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL Paket labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento does not allow to recreate them individually.
 
 Note that in the rare case of partial success (i.e. some of the shipment's tracking numbers could be cancelled but others could not) the labels and tracks will still be deleted from the system.
 
 ### How to review order fulfillment status
 
-The Magento® order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the extension introduces a separate *DHL Label Status* column to the order list. The possible statuses are:
+The Magento order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the extension introduces a separate *DHL Label Status* column to the order list. The possible statuses are:
 
 * *Pending*: Shipping labels for the order were either cancelled or not yet created.
 * *Partial*: Shipping labels were successfully created for some order items.
@@ -423,7 +423,7 @@ To search for particular statuses, select them in the *Filters* grid action:
 
 ### How to export shipment data
 
-The extension collects various data for shipping fulfillment that is not part of the default Magento® data schema:
+The extension collects various data for shipping fulfillment that is not part of the default Magento data schema:
 
 * Package options: parcel presets, customs values
 * Item options: additional product attributes, customs values
@@ -436,7 +436,7 @@ This data is collected from various sources during the order and fulfillment pro
 * user input in admin panel
 * module configuration
 
-In order to enable third-party systems to fulfill shipments, the extension extends the schema of the Magento® order.
+In order to enable third-party systems to fulfill shipments, the extension extends the schema of the Magento order.
 
 Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevant for shipping fulfillment can be found in the following fields:
 
@@ -490,7 +490,7 @@ The return shipment label will be available as additional page in the label PDF 
 
 #### On-demand returns
 
-A return shipment label can be created on-demand by merchants or consumers after a shipment was created. This option integrates with the native RMA feature on Magento® Commerce (formerly Enterprise Edition) but is also available on Magento® Open Source (formerly Community Edition). The difference between both platforms is that Magento® Commerce allows to authorize a return first, while on Magento® Open Source the consumer can create a return shipment label anytime with no prior authorization. An on-demand return shipment label can be created with DHL Paket no matter which carrier delivered the original parcel.
+A return shipment label can be created on-demand by merchants or consumers after a shipment was created. This option integrates with the native RMA feature on Magento Commerce (formerly Enterprise Edition) but is also available on Magento Open Source (formerly Community Edition). The difference between both platforms is that Magento Commerce allows to authorize a return first, while on Magento Open Source the consumer can create a return shipment label anytime with no prior authorization. An on-demand return shipment label can be created with DHL Paket no matter which carrier delivered the original parcel.
 
 Both platform editions require the *DHL Paket Returns* feature to be enabled and account credentials to be configured:
 
@@ -498,7 +498,7 @@ Both platform editions require the *DHL Paket Returns* feature to be enabled and
 Stores → Configuration → Sales → DHL Shipping → DHL Paket Returns
 ```
 
-In Magento® Open Source, return shipment labels can be created from the order view page in the customer account.
+In Magento Open Source, return shipment labels can be created from the order view page in the customer account.
 
 ```
 My Account → My Orders → View Order → Create Return Label
@@ -511,13 +511,13 @@ A form opens to review the sender address and select items to return. On form su
 
 ![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
-The same process is available to consumers on Magento® Commerce if the native RMA feature is disabled for store frontend.
+The same process is available to consumers on Magento Commerce if the native RMA feature is disabled for store frontend.
 
 ```
 Stores → Configuration → Sales → Sales → RMA Settings → Enable RMA on Storefront: No
 ```
 
-Otherwise, if enabled, the native RMA process requires consumers to request a return which can then be authorized or declined by the merchant. Refer to the [Magento® Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html) for more information about the native RMA process.
+Otherwise, if enabled, the native RMA process requires consumers to request a return which can then be authorized or declined by the merchant. Refer to the [Magento Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html) for more information about the native RMA process.
 
 
 ## Data privacy
@@ -532,14 +532,14 @@ The extension sends customer data to the DHL web services for shipping fulfillme
 * If the *Preferred Neighbour* service was chosen, the **neighbour's address** is sent to the DHL Business Customer Shipping API to have the courier deliver the parcel to an alternate location.
 * In order to book a return shipment label, the consumer's **shipping address** is sent to the DHL Returns API.
 
-In addition to the Magento® database schema, the extension stores consumer data in the following database tables:
+In addition to the Magento database schema, the extension stores consumer data in the following database tables:
 
 * `dhlgw_recipient_street`: The `sales_order_address.street` field, split into parts (street name, street number, address addition)
 * `dhlgw_quote_address_shipping_option_selection` and `dhlgw_order_address_shipping_option_selection`: value-added service details specified in checkout, e.g.
     * the consumer's "Postnumber" in case of pickup location delivery or
     * the neighbour's address in case of preferred neighbour delivery.
 
-If logging has been enabled, the DHL log files in the Magento® log directory may also contain the aforementioned data. Logging should be enabled for troubleshooting only, and the log files should be cleared regularly.
+If logging has been enabled, the DHL log files in the Magento log directory may also contain the aforementioned data. Logging should be enabled for troubleshooting only, and the log files should be cleared regularly.
 
 ## Troubleshooting
 
@@ -578,7 +578,7 @@ The *Log Level* setting allows to filter the messages by severity:
 * Warnings: *Errors* + Requests that succeeded to create a label, but with issues solved at the web service
 * Info: *Errors* + *Warnings* + Requests that succeeded to create a label with no issues
 
-Log files can be found in the Magento® log directory:
+Log files can be found in the Magento log directory:
 * `var/log/dhl_paket.log`
 * `var/log/dhl_paket_returns.log`
 

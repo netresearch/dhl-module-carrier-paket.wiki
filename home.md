@@ -1,1 +1,3 @@
-Please see the separate pages for the German and English documentation.
+# DHL Paket for Magento 2
+
+Please see the separate pages for the [German](Documentation-German) and [English](Documentation-English) documentation.
