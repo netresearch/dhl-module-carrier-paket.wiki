@@ -341,9 +341,9 @@ Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment D
 Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment Defaults → Additional Services
 ```
 
-### How to provide customers chosen additonal services in confirmation emails
+### How to display selected additional services in confirmation emails
 
-For displaying additional services chosen by the customer, add the following to your confirmation email template contents at the desired position:
+To display additional services chosen by the customer, add the following to your confirmation email template at the desired position:
 
 `{{block class='Dhl\\Ui\\Block\\Order\\Services' area='frontend' template='Dhl_Ui::order/email/shipping-services.phtml' order_id=$order.entity_id}}` 
 
