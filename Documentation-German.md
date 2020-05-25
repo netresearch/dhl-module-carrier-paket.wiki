@@ -339,6 +339,13 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen
 ```
 
+### DHL-Zusatzservices in Bestellbestätigungs- und Versandbestätigungsemail
+
+Möchten Sie die vom Kunden in Checkout gewählten Zusatzservices in den Bestätigungsemails mit aufführen, geben sie Folgendes in Ihrem Kunden - und Gastemail Template Content an gewünschter Stelle an:
+
+`{{block class='Dhl\\Ui\\Block\\Order\\Services' area='frontend' template='Dhl_Ui::order/email/shipping-services.phtml' order_id=$order.entity_id}}`
+
+
 ### Sendungsverfolgung (Tracking)
 
 Mit der Extension können Käufer und Händler den Versandfortschritt direkt verfolgen. Auf das Tracking-Popup kann über die folgenden Pfade zugegriffen werden:
