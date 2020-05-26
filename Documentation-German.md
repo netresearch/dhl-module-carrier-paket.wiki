@@ -344,7 +344,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 Möchten Sie die vom Kunden in Checkout gewählten Zusatzservices in Bestätigungsemails aufführen, geben Sie Folgendes in Ihren E-Mail Templates an der gewünschten Stelle an:
 
 ```
-{{block class='Dhl\\Ui\\Block\\Order\\Services' area='frontend' template='Dhl_Ui::order/email/shipping-services.phtml' order_id=$order.entity_id}}
+{{layout handle="sales_email_shipping_services" order_id=$order.entity_id area="frontend"}}
 ```
 
 ### Sendungsverfolgung (Tracking)

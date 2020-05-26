@@ -345,7 +345,7 @@ Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment D
 
 To display additional services chosen by the customer, add the following to your confirmation email template at the desired position:
 
-`{{block class='Dhl\\Ui\\Block\\Order\\Services' area='frontend' template='Dhl_Ui::order/email/shipping-services.phtml' order_id=$order.entity_id}}` 
+`{{layout handle="sales_email_shipping_services" order_id=$order.entity_id area="frontend"}}` 
 
 ### How to track a shipment
 
