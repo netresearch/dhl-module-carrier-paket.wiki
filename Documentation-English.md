@@ -142,7 +142,7 @@ Ship → Administration → Cash on delivery settings
 To assign incoming payments to orders, a *Reason for Payment* with placeholders can be set in the module configuration. This information will be visible on the bank account statement.
 
 ```
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment Defaults → Cash on Delivery Reason for Payment
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults → Cash on Delivery Reason for Payment
 ```
 
 ![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
@@ -185,7 +185,7 @@ Sales → Orders → View → Ship
 
 When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. This form allows to allocate the shipment's items to parcels and specify the parameters.
 
-![en__packaging_popup_domestic](uploads/6c336906a508fbcc362f61240f666ee1/en__packaging_popup_domestic.png)
+![en__packaging_popup_domestic](uploads/374c6c257578db28d8c5be122ae6be42/en__packaging_popup_domestic.png)
 
 > Note that item allocation to different parcels will result in multiple shipping labels with no reference to each other. So-called *multi-colli* shipments are currently not supported by DHL Paket.
 
@@ -193,6 +193,7 @@ The DHL packaging popup is prefilled with default values from the catalog (produ
 
 For domestic shipments, the most important parameters are
 * item weight
+* shipping product
 * package tare weight
 * package dimensions (optional)
 
@@ -201,6 +202,16 @@ The item weight can be managed in the product catalog:
 ```
 Catalog → Products → Edit → Weight
 ```
+
+The shipping product default value can be set in the module configuration:
+
+```
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults → Default Products
+```
+
+For domestic orders, the following products are available:
+* National Shipment (Paket National) for parcels up to 31.5 kg
+* Merchandise Shipment (Warenpost) for smaller/low weight goods 
 
 Package weight and dimensions can be configured in the module configuration:
 
@@ -251,7 +262,7 @@ Catalog → Products → Edit → Country of Manufacture
 
 ```
 Stores → Configuration → Sales → DHL Shipping → General Configuration → Shipment Defaults
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment Defaults
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults
 ```
 
 ### How to access shipping labels
@@ -291,7 +302,7 @@ Please note that only shipping labels which are already stored in the shop syste
 DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The extension enables merchants to offer these services to the consumer via the module configuration:
 
 ```
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipping Services in Checkout → Additional Services
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Additional Services
 ```
 
 The _Parcel Announcement_ service transmits the customer's email address to DHL for delivery progress notifications. The _Preferred Location_ and _Preferred Neighbour_ services allow customers to declare an alternate storage place for their delivery.
@@ -312,7 +323,7 @@ To offer pickup location delivery to consumers, configure a [MapBox API token](h
 
 ```
 Stores → Configuration → Sales → DHL Shipping → General Configuration → Location Finder Settings → MapBox API Token
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipping Services in Checkout → Additional Services → Offer Parcel Station Delivery
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Additional Services → Offer Parcel Station Delivery
 ```
 
 DHL Paket supports two types of pickup locations for shipping label creation: *DHL Packstation* and *DHL Postfiliale* (post office). The *Paketshop* type is not supported and therefore not available on the map.
@@ -337,8 +348,8 @@ When creating a shipping label via the packaging popup, merchants can select whi
 To simplify recurring selection of services, default settings can be configured in module configuration:
 
 ```
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment Defaults → Print Only If Codeable
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment Defaults → Additional Services
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults → Print Only If Codeable
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults → Additional Services
 ```
 
 ### How to display selected additional services in confirmation emails
@@ -487,7 +498,7 @@ To book a return shipment label individually per shipment, select the _Return Sh
 To book a return shipment label by default with mass-processed shipments, select the _Return Shipment_ service in the module configuration.
 
 ```
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → Shipment Defaults → Additional Services → Use Return Shipment Service: Yes
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults → Additional Services → Use Return Shipment Service: Yes
 ```
 
 ![en__enclosed_return_label_default_setting](uploads/12864ca0815e9c86ab13702464fe37d4/en__enclosed_return_label_default_setting.png)
@@ -572,8 +583,8 @@ The accuracy of the message depends on the type of error. In cases where only a 
 The extension can be configured to log web service communication. Navigate to the module configuration and enable logging.
 
 ```
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → General Settings → Logging: Yes
-Stores → Configuration → Sales → DHL Shipping → DHL Paket → General Settings → Log Level
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → General Settings → Logging: Yes
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → General Settings → Log Level
 Stores → Configuration → Sales → DHL Shipping → DHL Paket Returns → General Settings → Logging: Yes
 Stores → Configuration → Sales → DHL Shipping → DHL Paket Returns → General Settings → Log Level
 ```
