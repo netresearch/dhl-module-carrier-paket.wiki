@@ -210,7 +210,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konf
 
 Für nationale Sendungen stehen folgende Versandprodukte zur Verfügung:
 * Paket National für Sendungen bis 31,5 kg
-* Warenpost (Merchandise Shipment) für kleinere/leichtere Sendungen
+* Warenpost National (Merchandise Shipment) für kleinere/leichtere Sendungen
 
 Verpackungsgewicht und -abmessungen können in der Modulkonfiguration eingestellt werden:
 
