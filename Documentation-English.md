@@ -161,8 +161,8 @@ In the _General Settings_ group, select your desired _Cash on Delivery_ payment 
 
 ![en__cod_payment_methods](uploads/048c7456af631f87074eac61ab8c5862/en__cod_payment_methods.png)
 
-The payment methods marked as _Cash on Delivery_ will automatically be disabled in checkout if CoD payment
-* is not supported in the customer destination country, or
+The payment methods marked as _Cash on Delivery_ will automatically be disabled in checkout if
+* CoD payment is not supported in the customer destination country, or
 * incompatible value-added services are selected (e.g. delivery to a neighbour).
 
 > Note that orders with CoD payment cannot be split into multiple partial shipments.
@@ -208,7 +208,7 @@ Package weight and dimensions can be configured in the module configuration:
 Stores → Configuration → Sales → DHL Shipping → General Configuration → General Settings → My Own Packages
 ```
 
-> If a shipment has already been created without booking a DHL shipping label, the packaging popup can also be accessed again from the shipment details page:
+> If a shipment has already been created without booking a DHL shipping label, the packaging popup can be accessed again from the shipment details page:
 
 ```
 Sales → Shipments → View → Shipping and Tracking Information → Create Shipping Label...
