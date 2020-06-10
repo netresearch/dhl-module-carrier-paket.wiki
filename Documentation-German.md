@@ -184,7 +184,7 @@ Verkäufe → Bestellungen → Ansehen → Versenden
 
 Wenn Sie auf die Schaltfläche _Lieferschein erstellen…_ (Submit shipment) klicken, wird das Packaging-Popup geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
 
-![de__packaging_popup_domestic](uploads/21f26971c3c7044bc3e1dcfdd468a260/de__packaging_popup_domestic.png)
+![de__packaging_popup_domestic](uploads/ad8d97b2774e028c9bfe18a4fb12cf4b/de__packaging_popup_domestic.png)
 
 > Beachten Sie, dass die Zuordnung von Artikeln zu verschiedenen Paketen zu mehreren Versandlabeln ohne Bezug zueinander führt. Sogenannte *Multi-Colli*-Sendungen werden derzeit nicht von DHL Paket unterstützt.
 
@@ -192,6 +192,7 @@ Das DHL Packaging-Popup ist mit Standardwerten aus dem Katalog (Produktattribute
 
 Für nationale Sendungen sind die wichtigsten Parameter:
 * Artikelgewicht
+* Versandprodukt
 * Verpackungsgewicht (Tara)
 * Verpackungsmaße (optional)
 
@@ -200,6 +201,16 @@ Das Artikelgewicht kann (und sollte) im Produktkatalog verwaltet werden:
 ```
 Katalog → Produkte → Bearbeiten → Gewicht
 ```
+
+Der Standardwert für das Versandprodukt kann in der Modulkonfiguration eingestellt werden:
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Voreinstellungen für Lieferungen → Versandprodukte
+```
+
+Für nationale Sendungen stehen folgende Versandprodukte zur Verfügung:
+* Paket National für Sendungen bis 31,5 kg
+* Warenpost (Merchandise Shipment) für kleinere/leichtere Sendungen
 
 Verpackungsgewicht und -abmessungen können in der Modulkonfiguration eingestellt werden:
 
