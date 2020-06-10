@@ -206,7 +206,7 @@ Catalog → Products → Edit → Weight
 The shipping product default value can be set in the module configuration:
 
 ```
-Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults → Default Products
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults → Shipping Products
 ```
 
 For domestic orders, the following products are available:
