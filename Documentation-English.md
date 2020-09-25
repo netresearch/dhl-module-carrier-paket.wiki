@@ -12,16 +12,16 @@ The DHL Shipping extension for Magento 2 consists of multiple packages. As an in
 
 ### Migration from previous "DHL Versenden" extension
 
-If you are switching from [DHL Versenden for Magento 2 (legacy version up to 0.11.1)](https://marketplace.magento.com/dhl-module-shipping-m2.html), make sure to install the new DHL Shipping extension **before** uninstalling the old DHL Versenden extension. Having both extensions installed in parallel has the following advantages:
+If you are switching from [DHL Versenden for Magento 2 (legacy version up to 0.11.1)](https://github.com/netresearch/dhl-module-shipping-m2), make sure to install the new DHL Shipping extension **before** uninstalling the old DHL Versenden extension. Having both extensions installed in parallel has the following advantages:
 * Product attributes are migrated automatically
 * The switch to the new module is a seamless experience in checkout
-* Orders placed using the old [DHL Versenden extension (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html) can still be completed
+* Orders placed using the old [DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) can still be completed
 
-Once the attributes are migrated and all shipments are processed, it is highly recommended to uninstall the [previous DHL Versenden extension (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html) including its data. Please refer to the extension's [uninstallation instructions](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
+Once the attributes are migrated and all shipments are processed, it is highly recommended to uninstall the [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) including its data. Please refer to the extension's [uninstallation instructions](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
 
 #### Attribute migration
 
-The [previous DHL Versenden extension (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html) already introduced the following additional product attributes:
+The [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) already introduced the following additional product attributes:
 
 * Tariff Number (HS Code)
 * DHL Item Description
@@ -35,13 +35,13 @@ php ./bin/magento dhlgw:migrate-attribute
 
 #### Enable for checkout
 
-The [previous DHL Versenden extension (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html) used an offline shipping method for rates calculation. This assignment (mapping) was configured here:
+The [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) used an offline shipping method for rates calculation. This assignment (mapping) was configured here:
 
 ```
 Stores → Configuration → Sales → Shipping Methods → DHL Shipping → General Shipping Settings → Shipping Methods for DHL Shipping
 ```
 
-To disable [DHL Versenden (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html), go through all of the selected shipping methods and disable them. For example, if you used Flatrate in conjunction with [DHL Versenden (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html), do this:
+To disable [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2), go through all of the selected shipping methods and disable them. For example, if you used Flatrate in conjunction with [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2), do this:
 
 ```
 Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
@@ -51,9 +51,9 @@ To prepare shipping with DHL for checkout, follow the section [How to check out 
 
 #### Order fulfillment
 
-Both extensions ([DHL Versenden (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html) and the newer DHL Shipping) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Versenden orders with the new DHL Shipping extension or vice versa.
+Both extensions ([DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) and the newer DHL Shipping) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Versenden orders with the new DHL Shipping extension or vice versa.
 
-As long as [DHL Versenden (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html) is installed, shipping labels for it's orders can still be retrieved.
+As long as [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) is installed, shipping labels for it's orders can still be retrieved.
 
 ## Production requirements
 
@@ -436,7 +436,7 @@ To search for particular statuses, select them in the *Filters* grid action:
 
 ![en__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
 
-> Note that you might see two columns with DHL label statuses if you still have [DHL Versenden (legacy)](https://marketplace.magento.com/dhl-module-shipping-m2.html) installed.
+> Note that you might see two columns with DHL label statuses if you still have [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) installed.
 
 ### How to export shipment data
 
