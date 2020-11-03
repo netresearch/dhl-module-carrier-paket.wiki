@@ -163,7 +163,7 @@ In the _General Settings_ group, select your desired _Cash on Delivery_ payment 
 
 The payment methods marked as _Cash on Delivery_ will automatically be disabled in checkout if
 * CoD payment is not supported in the customer destination country, or
-* incompatible value-added services are selected (e.g. delivery to a neighbour).
+* incompatible value-added services are selected (e.g. delivery to a neighbor).
 
 > Note that orders with CoD payment cannot be split into multiple partial shipments.
 
@@ -305,13 +305,13 @@ DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The 
 Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Additional Services
 ```
 
-The _Parcel Announcement_ service transmits the customer's email address to DHL for delivery progress notifications. The _Preferred Location_ and _Preferred Neighbour_ services allow customers to declare an alternate storage place for their delivery.
+The _Parcel Announcement_ service transmits the customer's email address to DHL for delivery progress notifications. The _Drop-off Location_ and _Neighbor Delivery_ services allow customers to declare an alternate storage place for their delivery.
 
-The _Preferred Day_ service allow consumers to specify a day for their delivery. This service has extra costs which can be added to the consumer's order amount. If the additional charge is specified, it will be shown up as separate position in the order totals.
+The _Delivery Day_ service allows consumers to specify a day for their delivery. This service has extra costs which can be added to the consumer's order amount. If the additional charge is specified, it will be shown up as separate position in the order totals.
 
 ![en__service_surcharge](uploads/66e367dfa235f70999430920502ca9d6/en__service_surcharge.png)
 
-Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, the consumer's selection can only be disabled completely. It is not possible to alter the selected value (i.e. select another _Preferred Day_).
+Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, the consumer's selection can only be disabled completely. It is not possible to alter the selected value (i.e. select another _Delivery Day_).
 
 ### How to offer pickup location deliveries for recipients
 
@@ -546,7 +546,7 @@ The extension sends customer data to the DHL web services for shipping fulfillme
 * If the *Parcel Announcement* service was chosen, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery progress updates.
 * If the *Pickup Location Delivery* (Packstation or Postfiliale) service was chosen, the consumer's **Postnumber** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
 * If *Postfiliale* delivery service was chosen and no "Postnumber" was specified, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
-* If the *Preferred Neighbour* service was chosen, the **neighbour's address** is sent to the DHL Business Customer Shipping API to have the courier deliver the parcel to an alternate location.
+* If the *Neighbor Delivery* service was chosen, the **neighbor's address** is sent to the DHL Business Customer Shipping API to have the courier deliver the parcel to an alternate location.
 * In order to book a return shipment label, the consumer's **shipping address** is sent to the DHL Returns API.
 
 In addition to the Magento database schema, the extension stores consumer data in the following database tables:
@@ -554,7 +554,7 @@ In addition to the Magento database schema, the extension stores consumer data i
 * `dhlgw_recipient_street`: The `sales_order_address.street` field, split into parts (street name, street number, address addition)
 * `dhlgw_quote_address_shipping_option_selection` and `dhlgw_order_address_shipping_option_selection`: value-added service details specified in checkout, e.g.
     * the consumer's "Postnumber" in case of pickup location delivery or
-    * the neighbour's address in case of preferred neighbour delivery.
+    * the neighbor's address in case of neighbor delivery.
 
 If logging has been enabled, the DHL log files in the Magento log directory may also contain the aforementioned data. Logging should be enabled for troubleshooting only, and the log files should be cleared regularly.
 

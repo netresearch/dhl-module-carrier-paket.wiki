@@ -303,13 +303,13 @@ DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der Extension k�
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen
 ```
 
-Der Service _Paketankündigung_ überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Diensten _Wunschort_ und _Wunschnachbar_ können Käufer einen alternativen Ablageort für ihre Lieferung angeben.
+Der Service _Paketankündigung_ überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Services _Ablageort_ und _Nachbarschaftszustellung_ können Käufer einen alternativen Zustellort für ihre Lieferung angeben.
 
-Mit dem Dienst _Wunschtag_ können Käufer einen Tag für die Zustellung angeben. Dieser Service ist mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
+Mit dem Dienst _Liefertag_ können Käufer einen Tag für die Zustellung angeben. Dieser Service ist mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
 
 ![de__service_surcharge](uploads/9a5b3710f6ff610696e39f0d10472f68/de__service_surcharge.png)
 
-Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Wunschtag auszuwählen).
+Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Liefertag auszuwählen).
 
 ### Lieferungen an DHL-Abholorte (für Käufer)
 
@@ -545,7 +545,7 @@ Die DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an 
 * Wenn der Dienst *Paketankündigung* ausgewählt wurde, wird die **E-Mail-Adresse** des Käufers an die DHL Business Customer Shipping API gesendet, um den Käufer über den Paketzustellungs-Fortschritt zu informieren.
 * Wenn der Service *Zustellung an Abholort* (Packstation oder Postfiliale) ausgewählt wurde, wird die **Postnummer des Käufers** an die DHL Business Customer Shipping API gesendet, um den Käufer über die Paketzustellung zu informieren.
 * Wenn die Zustellung an eine *Postfiliale* ausgewählt wurde und keine Postnummer angegeben wurde, wird die **E-Mail-Adresse** des Käufers an die DHL Business Customer Shipping API gesendet, um den Käufer über die Paketzustellung zu informieren.
-* Wenn der Service *Wunschnachbar* ausgewählt wurde, wird die **Adresse des Nachbarn** an die DHL Business Customer Shipping API gesendet, damit der Paketbote das Paket dorthin liefert.
+* Wenn der Service *Nachbarschaftszustellung* ausgewählt wurde, wird die **Adresse des Nachbarn** an die DHL Business Customer Shipping API gesendet, damit der Paketbote das Paket dorthin liefert.
 * Um ein Retourenlabel zu buchen, wird die **Empfängeradresse** des Käufers an die DHL Retouren API gesendet.
 
 Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgende Kundendaten in den genannten Datenbank-Tabellen:
@@ -553,7 +553,7 @@ Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgen
 * `dhlgw_recipient_street`: Das `sales_order_address.street` Feld, aufgeteilt in Straßenname, Hausnummer, Adresszusatz
 * `dhlgw_quote_address_shipping_option_selection` und `dhlgw_order_address_shipping_option_selection`: Details zu Zusatzservices, die im Checkout gewählt wurden, z.B.
     * die Postnummer des Käufers bei Lieferung an einen Abholort
-    * die Adresse des Nachbarn bei Nutzung des Wunschnachbar-Service
+    * die Adresse des Nachbarn bei Nutzung der Nachbarschaftszustellung
 
 Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien im Magento-Logverzeichnis ebenfalls die oben genannten Daten enthalten. Die Protokollierung sollte nur zur Fehlerbehebung aktiviert sein, und die Log sollten regelmäßig gelöscht werden.
 
