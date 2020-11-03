@@ -625,6 +625,28 @@ The _Print Only If Codeable_ option controls whether a shipping label should be 
 
 **Shipping options** (e.g. wrong weight or invalid service selections) can be corrected by shipping an order manually using the packaging popup.
 
+## Deutsche Post Direkt
+
+DHL Paket can support German online retailers with maintaining the quality of address data in their system.
+Deutsche Post Direkt GmbH, a subsidiary of the Deutsche Post DHL Group, offers interesting additional services related to shipping fulfillment:
+
+- **Datafactory AUTOCOMPLETE** offers automatic completion of German billing and delivery addresses in the store front.
+- **ADDRESSFACTORY** analyzes and revises shipping addresses in the system.
+
+Both services can be used optionally, individually or in combination.
+You can selectively install and use the corresponding modules individually or, if necessary, exclude them from the metapackage installation.
+
+The metapackage `dhl/shipping-m2` includes the modules `PostDirekt_Autocomplete` and `PostDirekt_Addressfactory` as supplementary modules for using the services of Deutsche Post Direkt.
+
+The modules communicate with the corresponding Deutsche Post Direkt web services. To receive necessary access credentials, a contract must be concluded with the provider.
+
+You can place an offer request [here](https://www.deutschepost.de/en/d/deutsche-post-direkt/kontakt-auswahl.html).
+
+You can find detailed documentation about the Deutsche Post Direkt modules' configuration and usage here:
+
+- [Datafactory AUTOCOMPLETE](https://postdirekt.support.netresearch.de/support/solutions/articles/12000053438)
+- [ADDRESSFACTORY](https://postdirekt.support.netresearch.de/support/solutions/articles/12000072297)
+
 ## Uninstallation
 
 Please see the file `README.md` for detailed uninstallation instructions.

@@ -625,6 +625,28 @@ Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeabl
 
 **Versandoptionen** (z.B. falsches Gewicht oder ungültige Serviceauswahl bzw. -kombination) können korrigiert werden, indem eine Bestellung manuell über das Packaging-Popup verarbeitet wird.
 
+## Deutsche Post Direkt
+
+DHL Paket kann Sie als Versandhändler in Deutschland bei Ihrer Aufgabe der Erhaltung der Adressdatenqualität in Ihrem System unterstützen.
+Die Deutsche Post Direkt GmbH, eine 100%ige Konzerntochter, bietet hierzu interessante versandnahe Zusatzservices an:
+
+- **Datafactory AUTOCOMPLETE** bietet Kunden im Shop-Frontend eine automatische Vervollständigung für Rechnungs- und Lieferadressen in Deutschland.
+- **ADDRESSFACTORY** ermöglicht Ihnen die automatische Analyse und Korrektur von Versandadressen in Ihrem Shopsystem.
+
+Beide Services können optional, einzeln oder in Kombination genutzt werden.
+Sie können die entsprechenden Module selektiv einzeln installieren und nutzen oder diese ggf. auch von der Installation durch das Metapackage ausschließen.
+
+Das Metapackage `dhl/shipping-m2` bringt die Module `PostDirekt_Autocomplete` und `PostDirekt_Addressfactory` als ergänzenden Module für die Nutzung der Services der Deutschen Post Direkt mit.
+
+Die Module kommunizieren mit den entsprechenden Services der Deutsche Post Direkt. Zur Nutzung ist eine entsprechende vertragliche Grundlage mit dem Anbieter Deutsche Post Direkt erforderlich. In diesem Rahmen erhalten Sie auch die notwendigen Zugangsdaten zur Nutzung der Module vom Anbieter.
+
+Eine entsprechende Angebotsanfrage können Sie [hier platzieren](https://www.deutschepost.de/de/d/deutsche-post-direkt/kontakt-auswahl.html).
+
+Ausführliche Anwendungs-Dokumentationen rund um Konfiguration und Nutzung der Module von Deutsche Post Direkt finden Sie hier:
+
+- [Dokumentation Datafactory AUTOCOMPLETE](https://postdirekt.support.netresearch.de/support/solutions/articles/12000053438)
+- [Dokumentation ADDRESSFACTORY](https://postdirekt.support.netresearch.de/support/solutions/articles/12000072297)
+
 ## Deinstallation
 
 Ausführliche Anweisungen zur Deinstallation des Moduls finden Sie in der Datei `README.md`. 
