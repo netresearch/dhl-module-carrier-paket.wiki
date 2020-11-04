@@ -12,6 +12,8 @@ Die DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Inte
 
 ### Migration von früherer "DHL Versenden" Extension
 
+> Bitte beachten Sie, dass die Migration nur mit DHL Shipping Version 1.1.0 möglich ist. Nach erfolgreicher Migration können Sie auf die aktuelle Version aktualisieren.
+
 Wenn Sie eine Umstellung von [DHL Versenden für Magento 2 (Vorgängermodul bis Version 0.11.1)](https://github.com/netresearch/dhl-module-shipping-m2) durchführen, sollten Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
 * Produkt-Attribute werden automatisch migriert
 * Umstellung auf die neue Extension erfolgt im Checkout nahtlos
