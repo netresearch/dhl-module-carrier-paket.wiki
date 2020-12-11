@@ -245,9 +245,11 @@ Creating a cross-border (international) shipment is similar to [domestic shipmen
 * Place of committal
 * Permit number
 * Attestation number
+* Sender's customs reference
+* Addressee's customs reference
 * Electronic export notification (yes / no)
 
-![en__packaging_popup_customs](uploads/ddfaf41a193cc6a4354c3a0c630e4fd9/en__packaging_popup_customs.png)
+![en__packaging_popup_customs](uploads/d878b33aedce6405a19a91fe2fa9247e/en__packaging_popup_customs.png)
 
 The additional parameters are prefilled with default values from the catalog (product attributes) and store configuration:
 
