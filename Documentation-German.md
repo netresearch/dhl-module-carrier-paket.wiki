@@ -247,7 +247,7 @@ Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](
 * Zollreferenz des Empfängers
 * Elektronische Export-Benachrichtigung (ja / nein)
 
-![de__packaging_popup_customs](uploads/35751feafcc0fdec78a22b3345bfd003/de__packaging_popup_customs.png)
+![de__packaging_popup_customs](uploads/9d6b031a7a1b1bd283dab4491ede14f2/de__packaging_popup_customs.png)
 
 Die zusätzlichen Angaben sind mit den Standardwerten aus Katalog (Produkt-Attribute) und Modulkonfiguration vorbefüllt:
 
