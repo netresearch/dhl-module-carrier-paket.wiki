@@ -269,6 +269,14 @@ Stores → Configuration → Sales → DHL Shipping → General Configuration �
 Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults
 ```
 
+An individual value list for the optional _Customs Reference Numbers_ field can be set here. 
+
+```
+Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults
+```
+
+![en__shipmentdefaults_customsrefno](uploads/d923abf3e7c49e30d74617457fbb35ee/en__shipmentdefaults_customsrefno.png)
+
 ### How to access shipping labels
 
 Shipping label PDFs can be accessed either individually per shipment or combined for multiple shipments (mass-action).
