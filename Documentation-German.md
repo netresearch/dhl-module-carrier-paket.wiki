@@ -229,7 +229,7 @@ Verkäufe → Bestellungen → Anzeigen → Lieferungen → Anzeigen → Versand
 
 ### Erstellen eines internationalen Versandauftrags mit Zollpapieren
 
-Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](#erstellen-eines-nationalen-versandauftrags). Wenn eine Sendung Zollpapiere erfordert, erscheinen im Packaging-Popup zusätzliche Eingabefelder:
+Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](#erstellen-eines-nationalen-versandauftrags). Wenn eine Sendung Zollpapiere erfordert, erscheinen im DHL Packaging-Popup zusätzliche Eingabefelder:
 * Zollwert
 * Tarifnummer (HS Code)
 * Ursprungsland
@@ -243,6 +243,8 @@ Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](
 * Einlieferungsstelle
 * Genehmigungs-Nummer
 * Bescheinigungs-Nummer
+* Kennnummern für Zollzwecke (Sender's customs reference)
+* Addressee's customs reference
 * Elektronische Export-Benachrichtigung (ja / nein)
 
 ![de__packaging_popup_customs](uploads/35751feafcc0fdec78a22b3345bfd003/de__packaging_popup_customs.png)
@@ -262,6 +264,12 @@ Katalog → Produkte → Bearbeiten → Herstellungsland
 
 ```
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Voreinstellungen für Lieferungen
+Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
+```
+
+Eine individuelle Werteliste für das optionale Feld _Kennnummern für Zollzwecke (Sender's customs reference)_ kann hier hinterlegt werden. Der zutreffende Wert wird je nach Zielland der Bestellung in das DHL Packaging-Popup übernommen.
+
+```
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
 ```
 
