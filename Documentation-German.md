@@ -266,7 +266,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 * Versandkosten werden aus der Bestellung übernommen
 * Exportbeschreibung, HS-Code und Ursprungsland können im Katalog verwaltet werden
 * Paketbeschreibung basiert auf den einzelnen Artikeln
-* Die übrigen Parameter können in der Modulkonfiguration eingestellt werden.
+* Die übrigen Parameter können in der Modulkonfiguration eingestellt werden
 
 Die _Kennummer für Zollzwecke_ des Absenders kann je Zielland konfiguriert werden, bspw. VOEC-Nummer für den Versand nach Norwegen oder EORI-Nummer für EU-Länder.
 
