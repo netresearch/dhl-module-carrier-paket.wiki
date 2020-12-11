@@ -269,7 +269,7 @@ Stores → Configuration → Sales → DHL Shipping → General Configuration �
 Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults
 ```
 
-An individual value list for the optional _Customs Reference Numbers_ field can be set here. 
+An individual value list for the optional _Customs Reference Numbers_ field can be set here. The applicable value is taken according to the destination country of the order into the DHL packaging popup.
 
 ```
 Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults
