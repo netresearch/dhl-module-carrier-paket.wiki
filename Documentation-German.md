@@ -243,8 +243,8 @@ Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](
 * Einlieferungsstelle
 * Genehmigungs-Nummer
 * Bescheinigungs-Nummer
-* Kennnummern für Zollzwecke (Sender's customs reference)
-* Addressee's customs reference
+* Zollreferenz des Absenders
+* Zollreferenz des Empfängers
 * Elektronische Export-Benachrichtigung (ja / nein)
 
 ![de__packaging_popup_customs](uploads/35751feafcc0fdec78a22b3345bfd003/de__packaging_popup_customs.png)
@@ -267,11 +267,13 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konf
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
 ```
 
-Eine individuelle Werteliste für das optionale Feld _Kennnummern für Zollzwecke (Sender's customs reference)_ kann hier hinterlegt werden. Der zutreffende Wert wird je nach Zielland der Bestellung in das DHL Packaging-Popup übernommen.
+Eine individuelle Werteliste für das optionale Feld _Zollreferenz des Absenders_ im DHL Packaging-Popup kann hier hinterlegt werden. Der zutreffende Wert wird je nach Zielland der Bestellung in das DHL Packaging-Popup übernommen.
 
 ```
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
 ```
+
+![de__shipmentdefaults_customsrefno](uploads/2f181b9a35b0c4918641fac135765ddb/de__shipmentdefaults_customsrefno.png)
 
 ### Zugriff auf Versandlabel
 
