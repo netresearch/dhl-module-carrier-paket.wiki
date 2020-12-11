@@ -239,7 +239,7 @@ Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](
 * Handelsklauseln
 * Inhaltskategorie
 * Beschreibung des Inhalts
-* Zusatzentgelte
+* Versandkosten / Gebühren
 * Einlieferungsstelle
 * Genehmigungs-Nummer
 * Bescheinigungs-Nummer
@@ -249,12 +249,7 @@ Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](
 
 ![de__packaging_popup_customs](uploads/d66b2570b7353be4579fdb24bae42521/de__packaging_popup_customs.png)
 
-Die zusätzlichen Angaben sind mit den Standardwerten aus Katalog (Produkt-Attribute) und Modulkonfiguration vorbefüllt:
-
-* Zollwert wird berechnet aus Artikelpreisen und Steuerkonfiguration
-* Exportbeschreibung, HS-Code und Ursprungsland können im Katalog verwaltet werden
-* Paketbeschreibung basiert auf den einzelnen Artikeln
-* Die übrigen Parameter können in der Modulkonfiguration eingestellt werden:
+Die zusätzlichen Angaben sind mit Standardwerten aus Katalog (Produkt-Attribute) und Modulkonfiguration vorbefüllt.
 
 ```
 Katalog → Produkte → Bearbeiten → DHL Artikelbeschreibung
@@ -267,11 +262,13 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konf
 Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
 ```
 
-Eine individuelle Werteliste für das optionale Feld _Zollreferenz des Absenders_ im DHL Packaging-Popup kann hier hinterlegt werden. Der zutreffende Wert wird je nach Zielland der Bestellung in das DHL Packaging-Popup übernommen.
+* Zollwert wird berechnet aus Artikelpreisen und Steuerkonfiguration
+* Versandkosten werden aus der Bestellung übernommen
+* Exportbeschreibung, HS-Code und Ursprungsland können im Katalog verwaltet werden
+* Paketbeschreibung basiert auf den einzelnen Artikeln
+* Die übrigen Parameter können in der Modulkonfiguration eingestellt werden.
 
-```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
-```
+Die _Kennummer für Zollzwecke_ des Absenders kann je Zielland konfiguriert werden, bspw. VOEC-Nummer für den Versand nach Norwegen oder EORI-Nummer für EU-Länder.
 
 ![de__shipmentdefaults_customsrefno](uploads/2f181b9a35b0c4918641fac135765ddb/de__shipmentdefaults_customsrefno.png)
 
