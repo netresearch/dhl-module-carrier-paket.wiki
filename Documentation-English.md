@@ -251,12 +251,7 @@ Creating a cross-border (international) shipment is similar to [domestic shipmen
 
 ![en__packaging_popup_customs](uploads/d878b33aedce6405a19a91fe2fa9247e/en__packaging_popup_customs.png)
 
-The additional parameters are prefilled with default values from the catalog (product attributes) and store configuration:
-
-* Customs values are derived from the catalog prices and tax configuration
-* Export description, HS code, and country of origin can be managed in the product catalog
-* The package description and customs value are derived from the individual items
-* The remaining parameters can be configured in the module configuration:
+The additional parameters are prefilled with default values from the catalog (product attributes) and store configuration.
 
 ```
 Catalog → Products → Edit → DHL Item Description
@@ -269,11 +264,13 @@ Stores → Configuration → Sales → DHL Shipping → General Configuration �
 Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults
 ```
 
-An individual value list for the optional _Customs Reference Numbers_ field can be set here. The applicable value is taken according to the destination country of the order into the DHL packaging popup.
+* Customs values are derived from the catalog prices and tax configuration
+* Postal charges are taken from the order's shipping amount
+* Export description, HS code, and country of origin can be managed in the product catalog
+* The package description and customs value are derived from the contained items
+* The remaining parameters can be configured in the module configuration
 
-```
-Stores → Configuration → Sales → DHL Shipping → DHL Parcel Germany → Shipment Defaults
-```
+The sender's _Customs Reference Numbers_ can be configured per destination country, e.g. VOEC registration number for export to Norway, EORI number for EU countries.
 
 ![en__shipmentdefaults_customsrefno](uploads/d923abf3e7c49e30d74617457fbb35ee/en__shipmentdefaults_customsrefno.png)
 
