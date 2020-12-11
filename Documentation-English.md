@@ -241,7 +241,7 @@ Creating a cross-border (international) shipment is similar to [domestic shipmen
 * Terms of trade
 * Content type
 * Content description
-* Additional fee
+* Postal charges / fees
 * Place of committal
 * Permit number
 * Attestation number
