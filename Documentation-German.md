@@ -1,6 +1,6 @@
-# DHL Paket für Magento 2
+# Post & DHL Shipping-Extension für Magento 2
 
-Mit der Extension DHL Shipping für Magento 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden.
+Mit der Extension DHL Shipping für Magento 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden. Alternativ ist ab Extension v1.5.0 der Versand kleinerer Sendung per Deutsche Post Internetmarke und der entsprechenden Briefprodukte möglich.
 
 ## Inhalt
 
@@ -8,13 +8,13 @@ Mit der Extension DHL Shipping für Magento 2 können Händler, die aus Deutschl
 
 ## Installation
 
-Die DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` vom [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
+Die Post & DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` vom [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
 
 ### Migration von früherer "DHL Versenden" Extension
 
-> Bitte beachten Sie, dass die Migration nur mit DHL Shipping Version 1.1.0 möglich ist. Nach erfolgreicher Migration können Sie auf die aktuelle Version aktualisieren.
+> Bitte beachten Sie, dass die Migration nur mit Post & DHL Shipping Version 1.1.0 möglich ist! Nach erfolgreicher Migration können Sie auf die aktuelle Version aktualisieren.
 
-Wenn Sie eine Umstellung von [DHL Versenden für Magento 2 (Vorgängermodul bis Version 0.11.1)](https://github.com/netresearch/dhl-module-shipping-m2) durchführen, sollten Sie die neue DHL Shipping Extension installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
+Wenn Sie eine Umstellung von [DHL Versenden für Magento 2 (Vorgängermodul bis Version 0.11.1)](https://github.com/netresearch/dhl-module-shipping-m2) durchführen, sollten Sie die neue Post & DHL Shipping Extension (v1.1.0) installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
 * Produkt-Attribute werden automatisch migriert
 * Umstellung auf die neue Extension erfolgt im Checkout nahtlos
 * Bestellungen, die mit der alten [DHL Versenden-Extension (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) erstellt wurden, können abgeschlossen werden
@@ -52,7 +52,7 @@ Um den Versand  mit DHL für den Checkout einzurichten, lesen Sie den Abschnitt 
 
 #### Bestellabwicklung
 
-Beide Extensions ([DHL Versenden (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) und die neuere DHL Shipping Extension) rufen nur Versandlabel für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der DHL Shipping-Extension zu bearbeiten oder umgekehrt.
+Beide Extensions ([DHL Versenden (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) und die neuere Post & DHL Shipping-Extension) rufen nur Versandlabel für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der Post & DHL Shipping-Extension zu bearbeiten oder umgekehrt.
 
 Solange [DHL Versenden (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) installiert ist, können die zugehörigen Versandlabel weiterhin abgerufen werden.
 
@@ -117,7 +117,7 @@ Tragen Sie einen Namen ein, der dem Käufer im Checkout angezeigt werden soll. S
 Navigieren Sie in die Konfiguration der Versandart _DHL Paket_:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket
 ```
 
 Aktivieren Sie im Abschnitt _Allgemeine Einstellungen_ die Versandart. Beachten Sie, dass dies nur die Verfügbarkeit der Versandart im Checkout steuert. Funktionen, die nach der Auftragserteilung erfolgen (z.B. Versandabwicklung, Sendungsverfolgung/Tracking), sind unabhängig von dieser Einstellung verfügbar.
@@ -143,7 +143,7 @@ Versenden → Administration → Nachnahmeeinstellungen
 Um eingehende Zahlungen den Bestellungen zuordnen zu können, kann in der Modulkonfiguration der *Verwendungszweck* (mit Platzhaltern) eingegeben werden. Diese Informationen erscheinen auf dem Kontoauszug.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Verwendungszweck Nachnahmezahlung
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Verwendungszweck Nachnahmezahlung
 ```
 
 ![de__cod_reason_for_payment](uploads/766e52969ca9e5df525c39a0e96e70b4/de__cod_reason_for_payment.png)
@@ -155,7 +155,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → V
 In der Modulkonfiguration müssen die gewünschten Zahlungsarten mit Nachnahmezahlungen verknüpft sein. Wenn der Kunde eine Bestellung mit einer dieser Zahlarten aufgibt, ist auf dem Versandetikett ein Nachnahme-Indikator (schwarzes Dreieck) zu sehen, und der Paketbote holt die Zahlung beim Empfänger ab.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Nachnahmezahlungsmethoden
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Nachnahmezahlungsmethoden
 ```
 
 Wählen Sie die Zahlart(en) für Nachnahmezahlungen aus.
@@ -207,7 +207,7 @@ Katalog → Produkte → Bearbeiten → Gewicht
 Der Standardwert für das Versandprodukt kann in der Modulkonfiguration eingestellt werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Voreinstellungen für Lieferungen → Versandprodukte
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Voreinstellungen für Lieferungen → Versandprodukte
 ```
 
 Für nationale Sendungen stehen folgende Versandprodukte zur Verfügung:
@@ -217,7 +217,7 @@ Für nationale Sendungen stehen folgende Versandprodukte zur Verfügung:
 Verpackungsgewicht und -abmessungen können in der Modulkonfiguration eingestellt werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Meine Pakete
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Meine Pakete
 ```
 
 > Wenn bereits eine Sendung (Lieferung) ohne Buchung eines DHL-Versandetiketts erstellt wurde, können Sie das DHL Packaging-Popup auch nachträglich über die Seite mit den Sendungsdetails aufrufen:
@@ -258,8 +258,8 @@ Katalog → Produkte → Bearbeiten → Herstellungsland
 ```
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Voreinstellungen für Lieferungen
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Voreinstellungen für Lieferungen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen
 ```
 
 * Zollwert wird berechnet aus Artikelpreisen und Steuerkonfiguration
@@ -309,7 +309,7 @@ Beachten Sie bitte, dass hiermit nur die Versandlabel geöffnet werden können, 
 DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der Extension können Händler dem Käufer diese Dienste über die Modulkonfiguration anbieten:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen
 ```
 
 Der Service _Paketankündigung_ überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Services _Ablageort_ und _Nachbarschaftszustellung_ können Käufer einen alternativen Zustellort für ihre Lieferung angeben.
@@ -329,8 +329,8 @@ Mit der Extension können Käufer einen Abholort für die Zustellung auswählen.
 Konfigurieren Sie dazu ein [MapBox-API-Token](https://account.mapbox.com/access-tokens) für OpenStreetMap und aktivieren Sie den Dienst in der Modulkonfiguration:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Einstellungen für Abholort-Suche → MapBox-API-Token
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen → Lieferung an Paketstation anbieten
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Einstellungen für Abholort-Suche → MapBox-API-Token
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen → Lieferung an Paketstation anbieten
 ```
 
 DHL Paket unterstützt zwei Arten von Abholorten für die Erstellung von Versandlabeln: *DHL Packstation* und *DHL Postfiliale*. Der Typ *Paketshop* wird nicht unterstützt und ist daher auf der Karte nicht verfügbar.
@@ -355,8 +355,8 @@ Beim Erstellen eines Versandlabels über das Packaging-Popup können Händler di
 Um die wiederholte Service-Auswahl zu vereinfachen können Standardeinstellungen in der Modulkonfiguration gesetzt werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Nur leitkodierbare Versandaufträge erstellen
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Nur leitkodierbare Versandaufträge erstellen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen
 ```
 
 ### DHL-Zusatzservices in Bestellbestätigungs- und Versandbestätigungsemail
@@ -408,7 +408,7 @@ Um alle wartenden Bestellungen automatisch zu verarbeiten
 * [richten Sie Cronjobs ein](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) und
 * konfigurieren Sie die automatische Label-Erstellung unter
   ```
-  Stores → Konfiguration → Verkäufe → Versenden mit DHL → Allgemeine Konfiguration → Einstellungen für automatische Sendungserstellung
+  Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Einstellungen für automatische Sendungserstellung
   ```
 
 Wenn Sie Cronjobs für die vollautomatische Verarbeitung verwenden, wird dringend empfohlen, den Versandstatus im Auge zu behalten, um eine Anhäufung fehlgeschlagener Sendungen zu vermeiden.
@@ -506,7 +506,7 @@ Um ein Retourenlabel für eine einzelne Sendung zu buchen, wählen Sie im Packag
 Um standardmäßig ein Retourenlabel bei der Massenverarbeitung von Sendungen zu erstellen, aktivieren Sie _Beilegeretoure_ in der Modulkonfiguration.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure
 ```
 
 ![de__enclosed_return_label_default_setting](uploads/3dfb67b7d351319fca3deefedbab3489/de__enclosed_return_label_default_setting.png)
@@ -520,7 +520,7 @@ Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden
 Für beide Plattform-Editionen muss die Funktion *DHL Paket Retoure* aktiviert werden und die Logindaten müssen konfiguriert sein:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Retoure
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Retoure
 ```
 
 In Magento Open Source können Retourenlabel in der Bestellansicht im Kundenkonto erstellt werden.
@@ -547,7 +547,7 @@ Wenn der native RMA-Prozess hingegen aktiviert ist, muss der Käufer die Retoure
 
 ## Datenschutz
 
-Die DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an die DHL-Webservices:
+Die Post & DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an die DHL-Webservices:
 
 * Um verfügbare Zusatzservices im Checkout zu ermitteln, wird die **Postleitzahl** des Käufers an die DHL Parcel Management API gesendet.
 * Um ein Versandlabel zu erstellen, wird die **Empfängeradresse** des Käufers an die DHL Business Customer Shipping API gesendet.
@@ -589,13 +589,13 @@ Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur 
 
 ### Log-Dateien prüfen
 
-Die DHL Shipping-Erweiterung kann so konfiguriert werden, dass die Webservice-Kommunikation protokolliert wird. Navigieren Sie zur Modulkonfiguration und aktivieren Sie die Protokollierung (Logging).
+Die Post & DHL Shipping-Erweiterung kann so konfiguriert werden, dass die Webservice-Kommunikation protokolliert wird. Navigieren Sie zur Modulkonfiguration und aktivieren Sie die Protokollierung (Logging).
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Allgemeine Einstellungen → Protokollierung
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket → Allgemeine Einstellungen → Protokollierungsstufe
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierung
-Stores → Konfiguration → Verkäufe → Versenden mit DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierungsstufe
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Allgemeine Einstellungen → Protokollierung
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Allgemeine Einstellungen → Protokollierungsstufe
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierung
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierungsstufe
 ```
 
 Die *Protokollierungsstufe* filtert die Meldungen je nach Schweregrad:
