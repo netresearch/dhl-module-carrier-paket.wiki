@@ -1,6 +1,6 @@
 # Post & DHL Shipping for Magento 2
 
-The Post & DHL Shipping extension for Magento 2 enables merchants shipping from Germany to fulfill shipments with DHL Paket. Shipping labels can be booked and cancelled for orders placed with a DHL shipping method. Delivery progress can be followed using the built-in tracking feature. Alternatively, as of Extension v1.5.0, it is possible to send smaller items via Deutsche Post Internetmarke stamps and the corresponding mail products.
+The Post & DHL Shipping extension for Magento 2 enables merchants with shipping origin in Germany to fulfill shipments with DHL Parcel and Deutsche Post. Shipping labels can be booked and cancelled. Delivery progress can be followed using the built-in tracking feature. Return shipment labels can be created by the merchant or the customer.
 
 ## Table of Contents
 
@@ -21,7 +21,7 @@ If you are switching from [DHL Versenden for Magento 2 (legacy version up to 0.1
 
 Once the attributes are migrated and all shipments are processed, it is highly recommended to uninstall the [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) including its data. Please refer to the extension's [uninstallation instructions](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
 
-#### Attribute migration
+#### Attribute Migration
 
 The [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) already introduced the following additional product attributes:
 
@@ -35,7 +35,7 @@ These attributes' values are automatically copied during installation to new DHL
 php ./bin/magento dhlgw:migrate-attribute
 ```
 
-#### Enable for checkout
+#### Enable for Checkout
 
 The [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) used an offline shipping method for rates calculation. This assignment (mapping) was configured here:
 
@@ -51,17 +51,24 @@ Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled
 
 To prepare shipping with DHL for checkout, follow the section [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket).
 
-#### Order fulfillment
+#### Order Fulfillment
 
 Both extensions ([DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) and the newer Post & DHL Shipping) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Versenden orders with the new Post & DHL Shipping extension or vice versa.
 
-As long as [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) is installed, shipping labels for it's orders can still be retrieved.
+As long as [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) is installed, shipping labels for its orders can still be retrieved.
 
-## Production requirements
+## Production Requirements
 
-The extension communicates with DHL Business Customer Shipping web services. The integration can be tested using the extension's sandbox mode.
+The extension communicates with several web services. The DHL Parcel Germany integration can be tested using the extension's sandbox mode.
 
-In order to use the extension in production mode, a DHL Business Customer contract is required. An account with DHL Parcel Germany can be set up using the [DHL registration form](https://www.dhl.de/en/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html).
+The Deutsche Post Internetmarke web services do not offer sandbox access.
+
+In order to use the DHL Parcel Germany features in production mode, a DHL Business Customer contract is required. An account with DHL Parcel Germany can be set up using the [DHL registration form](https://www.dhl.de/en/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html).
+
+```
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Account Settings
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns → Account Settings
+```
 
 The following data is needed to properly configure the extension:
 * User name
@@ -70,6 +77,16 @@ The following data is needed to properly configure the extension:
 * Participation numbers
 
 ![en__account_settings](uploads/72053bb7211f5402dfef4e1a96b642f7/en__account_settings.png)
+
+In order to use the Deutsche Post Internetmarke features, a "Portokasse" (prepaid wallet) postage account is required. An account can be set up using the [Deutsche Post Portokasse registration form](https://portokasse.deutschepost.de/portokasse/#!/register/).
+
+```
+Stores → Configuration → Sales → Post & DHL Shipping → Deutsche Post Internetmarke → Account Settings
+```
+
+Once the Portokasse credentials are configured, import shipping products and available page formats in the _Basic Setup_ group.
+
+![en__dpim_basic_settings](uploads/d8470ce2ded0a5d72f8d53a305586e55/en__dpim_basic_settings.png)
 
 ## Scenarios
 
@@ -213,7 +230,10 @@ Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel German
 
 For domestic orders, the following products are available:
 * National Shipment (Paket National) for parcels up to 31.5 kg
-* Merchandise Shipment (Warenpost) for smaller/low weight goods 
+* Merchandise Shipment (Warenpost) for smaller/low weight goods
+* Deutsche Post Internetmarke products for smaller/low weight goods
+
+> The availability of Deutsche Post shipping products depends on the [value-added services](#how-to-offer-value-added-services-for-recipients) chosen for the order and vice versa.
 
 Package weight and dimensions can be configured in the module configuration:
 

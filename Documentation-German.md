@@ -1,6 +1,6 @@
 # Post & DHL Shipping-Extension für Magento 2
 
-Mit der Extension DHL Shipping für Magento 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket abwickeln. Versandlabel können für Bestellungen mit DHL-Versandart gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden. Alternativ ist ab Extension v1.5.0 der Versand kleinerer Sendung per Deutsche Post Internetmarke und der entsprechenden Briefprodukte möglich.
+Mit der Extension Post & DHL Shipping für Magento 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket und Deutsche Post abwickeln. Versandlabel können gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden. Retourenaufkleber können durch Händler oder Kunden erzeugt werden.
 
 ## Inhalt
 
@@ -58,9 +58,16 @@ Solange [DHL Versenden (Vorgängermodul)](https://github.com/netresearch/dhl-mod
 
 ## Anforderungen für Produktivbetrieb
 
-Die Extension kommuniziert mit den Webservices des DHL Geschäftskundenversands. Die Integration kann im Sandbox-Modus getestet werden.
+Die Extension kommuniziert mit verschiedenen Webservices. Die Integration von DHL Paket kann im Sandbox-Modus getestet werden.
 
-Um die Extension im Produktivbetrieb nutzen zu können, ist ein DHL-Geschäftskundenvertrag erforderlich. Ein Konto bei DHL Paket Deutschland kann über das [DHL Registrierungsformular](https://www.dhl.de/de/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html) eingerichtet werden.
+Deutsche Post Internetmarke bietet keinen Sandbox-Zugriff.
+
+Um DHL Paket im Produktivbetrieb nutzen zu können, ist ein DHL-Geschäftskundenvertrag erforderlich. Ein Konto bei DHL Paket Deutschland kann über das [DHL Registrierungsformular](https://www.dhl.de/de/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html) eingerichtet werden.
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Kontoeinstellungen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Retouren → Kontoeinstellungen
+```
 
 Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
 * Benutzername
@@ -69,6 +76,16 @@ Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
 * Teilnahmenummern
 
 ![de__account_settings](uploads/828834a62423715425a8ca765f37e311/de__account_settings.png)
+
+Um Deutsche Post Internetmarke nutzen zu können, ist ein Portokasse-Guthabenkonto erforderlich. Dieses können Sie über das [Portokasse-Registrierungsformular](https://portokasse.deutschepost.de/portokasse/#!/register/) erstellen.
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Deutsche Post Internetmarke → Kontoeinstellungen
+```
+
+Sobald die Zugangsdaten zur Portokasse konfiguriert sind, müssen die verfügbaren Versandprodukte und Druckformate in der _Grundkonfiguration_ abgerufen werden.
+
+![de__dpim_basic_settings](uploads/3ae2cd1f75bd60bc1a52efefa1e6a206/de__dpim_basic_settings.png)
 
 ## Szenarien
 
@@ -213,6 +230,9 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemei
 Für nationale Sendungen stehen folgende Versandprodukte zur Verfügung:
 * Paket National für Sendungen bis 31,5 kg
 * Warenpost National (Merchandise Shipment) für kleinere/leichtere Sendungen
+* Deutsche Post Internetmarke für kleinere/leichtere Sendungen
+
+> Die Verfügbarkeit der Internetmarke-Versandprodukte hängt von den gewählten [Zusatzservices](#dhl-zusatzservices-anbieten-für-käufer) ab, die buchbaren [Zusatzservices](#buchen-weiterer-services-für-händler) von der Produktauswahl.
 
 Verpackungsgewicht und -abmessungen können in der Modulkonfiguration eingestellt werden:
 
