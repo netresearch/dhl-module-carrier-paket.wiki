@@ -606,6 +606,14 @@ Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur 
 
   ![de__error_message_orders_grid](uploads/35abbca43771acd173478790af4c2a8e/de__error_message_orders_grid.png)
 
+In seltenen Fällen bricht die Kommunikation zum DHL Webservice ab, _nachdem_ das Versandetikett im Geschäftskundenportal bereits erzeugt wurde.
+Dies sollte beim Auftreten der folgenden Fehlermeldung geprüft werden:
+
+> No response received from web service. If a label was created in the DHL Business Customer Portal, please cancel it and try again.
+
+Melden Sie sich im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/) an und stornieren Sie dort das Versandetikett,
+falls es für die betroffene Bestellung vorliegt. Buchen Sie das Label anschließend wie gewohnt erneut,
+um das PDF-Dokument und die Tracking-Historie in Ihrer Magento-Installation zur Verfügung zu haben.
 
 ### Log-Dateien prüfen
 

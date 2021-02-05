@@ -49,7 +49,7 @@ To disable [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-sh
 Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
 ```
 
-To prepare shipping with DHL for checkout, follow the section [How to check out with DHL Paket](#how-to-check-out-with-dhl-paket).
+To prepare shipping with DHL for checkout, follow the section [How to check out with DHL Parcel Germany](#how-to-check-out-with-dhl-parcel-germany).
 
 #### Order Fulfillment
 
@@ -92,7 +92,7 @@ Once the Portokasse credentials are configured, import shipping products and ava
 
 The following section describes common use-cases of shipping fulfillment. The individual chapters describe common requirements and how to achieve them.
 
-### How to check out with DHL Paket
+### How to check out with DHL Parcel Germany
 
 #### Store configuration
 
@@ -132,10 +132,10 @@ Set the display name to be shown in the checkout. Make sure the method itself (i
 
 #### Module configuration
 
-Navigate to the _DHL Paket_ shipping method configuration.
+Navigate to the _DHL Parcel Germany_ shipping method configuration.
 
 ```
-Stores → Configuration → Sales → Post & DHL Shipping → DHL Paket
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany
 ```
 
 In the _General Settings_ section, enable the shipping method. Note that this only controls the shipping method availability in the checkout. Features succeeding order placement (e.g. shipment processing, tracking history) are available regardless of this setting.
@@ -146,7 +146,7 @@ In the _Checkout Presentation_ group, select the offline shipping method to be u
 
 ### How to use Cash on Delivery
 
-DHL Paket offers to collect payment on parcel delivery (Cash on Delivery / CoD). The collected amount will be transferred to the default bank account configured in the DHL Business Customer Portal.
+DHL Parcel Germany offers to collect payment on parcel delivery (Cash on Delivery / CoD). The collected amount will be transferred to the default bank account configured in the DHL Business Customer Portal.
 
 #### Set up bank account
 
@@ -166,7 +166,7 @@ Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel German
 
 ![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
 
-> Note that the DHL Paket web service accepts a maximum of 70 characters here. Configure the placeholders so that the total length will not exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
+> Note that the DHL Parcel Germany web service accepts a maximum of 70 characters here. Configure the placeholders so that the total length will not exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
 
 #### Assign payment methods
 
@@ -206,7 +206,7 @@ When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. Th
 
 ![en__packaging_popup_domestic](uploads/374c6c257578db28d8c5be122ae6be42/en__packaging_popup_domestic.png)
 
-> Note that item allocation to different parcels will result in multiple shipping labels with no reference to each other. So-called *multi-colli* shipments are currently not supported by DHL Paket.
+> Note that item allocation to different parcels will result in multiple shipping labels with no reference to each other. So-called *multi-colli* shipments are currently not supported by DHL Parcel Germany.
 
 The DHL packaging popup is prefilled with default values from the catalog (product attributes) and store configuration. If everything is set up properly, the shipping label is just one click away: Review the package parameters and submit using the _Create Shipping Label_ button.
 
@@ -328,7 +328,7 @@ Please note that only shipping labels which are already stored in the shop syste
 
 ### How to offer value-added services for recipients
 
-DHL Paket offers value-added services to parcel recipients ("Wunschpaket"). The extension enables merchants to offer these services to the consumer via the module configuration:
+DHL Parcel Germany offers value-added services to parcel recipients ("Wunschpaket"). The extension enables merchants to offer these services to the consumer via the module configuration:
 
 ```
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Additional Services
@@ -355,7 +355,7 @@ Stores → Configuration → Sales → Post & DHL Shipping → General Configura
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Additional Services → Offer Parcel Station Delivery
 ```
 
-DHL Paket supports two types of pickup locations for shipping label creation: *DHL Packstation* and *DHL Postfiliale* (post office). The *Paketshop* type is not supported and therefore not available on the map.
+DHL Parcel Germany supports two types of pickup locations for shipping label creation: *DHL Packstation* and *DHL Postfiliale* (post office). The *Paketshop* type is not supported and therefore not available on the map.
 
 Consumers must provide a *Post number* (DHL user account number) when *Packstation* delivery is selected. For *Postfiliale* (post office) deliveries, an email address is sufficient.
 
@@ -412,7 +412,7 @@ The extension enables consumers and merchants to track delivery progress directl
   Orders and Returns → Order Shipments → [Tracking Number]
   ```
 
-If a tracking history is available, tracking events will be displayed in the popup. Otherwise (e.g. if the shipping label has been created but not yet been scanned/processed by DHL Paket), an external link to the DHL Track & Trace portal will be shown.
+If a tracking history is available, tracking events will be displayed in the popup. Otherwise (e.g. if the shipping label has been created but not yet been scanned/processed by DHL), an external link to the DHL Track & Trace portal will be shown.
 
 ### How to batch process shipments (mass-action)
 
@@ -435,7 +435,7 @@ When using cron for fully automated processing, it is highly recommended to keep
 
 ### How to cancel a shipment
 
-Labels created via the DHL Paket web service are liable for costs as soon as they are manifested – no matter if they end up being used or not. The shipment manifestation happens automatically every day in the DHL Business Customer Portal.
+Labels created via the DHL Parcel Germany web service are liable for costs as soon as they are manifested – no matter if they end up being used or not. The shipment manifestation happens automatically every day in the DHL Business Customer Portal.
 
 As long as shipment orders are not manifested, they can be cancelled at no charge. To cancel a shipment's labels, go to the shipment details page and click the *Cancel Labels* button in the main actions toolbar:
 
@@ -444,7 +444,7 @@ Sales → Shipments → View
 Sales → Orders → View → Shipments → View
 ```
 
-If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL Paket labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento does not allow to recreate them individually.
+If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento does not allow to recreate them individually.
 
 Note that in the rare case of partial success (i.e. some of the shipment's tracking numbers could be cancelled but others could not) the labels and tracks will still be deleted from the system.
 
@@ -536,12 +536,12 @@ The return shipment label will be available as additional page in the label PDF 
 
 #### On-demand returns
 
-A return shipment label can be created on-demand by merchants or consumers after a shipment was created. This option integrates with the native RMA feature on Magento Commerce (formerly Enterprise Edition) but is also available on Magento Open Source (formerly Community Edition). The difference between both platforms is that Magento Commerce allows to authorize a return first, while on Magento Open Source the consumer can create a return shipment label anytime with no prior authorization. An on-demand return shipment label can be created with DHL Paket no matter which carrier delivered the original parcel.
+A return shipment label can be created on-demand by merchants or consumers after a shipment was created. This option integrates with the native RMA feature on Magento Commerce (formerly Enterprise Edition) but is also available on Magento Open Source (formerly Community Edition). The difference between both platforms is that Magento Commerce allows to authorize a return first, while on Magento Open Source the consumer can create a return shipment label anytime with no prior authorization. An on-demand return shipment label can be created with DHL Parcel Germany no matter which carrier delivered the original parcel.
 
-Both platform editions require the *DHL Paket Returns* feature to be enabled and account credentials to be configured:
+Both platform editions require the *DHL Parcel Germany Returns* feature to be enabled and account credentials to be configured:
 
 ```
-Stores → Configuration → Sales → Post & DHL Shipping → DHL Paket Returns
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns
 ```
 
 In Magento Open Source, return shipment labels can be created from the order view page in the customer account.
@@ -593,7 +593,7 @@ The *Label Status* column in the orders grid indicates when a label creation fai
 
 ### Review response messages
 
-Error responses from the DHL Paket web service are added to the order comments history.
+Error responses from the DHL web service are added to the order comments history.
 
 ![en__error_message_comments_history](uploads/ed1fab84cbbfdd82cb23a392e2c1003e/en__error_message_comments_history.png)
 
@@ -607,6 +607,12 @@ The accuracy of the message depends on the type of error. In cases where only a 
 
   ![en__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
 
+In rare cases, the communication to the DHL Parcel Germany web service times out _after_ the shipping label has been created in the DHL Business Customer Portal. This is indicated by the following error message:
+
+> No response received from web service. If a label was created in the DHL Business Customer Portal, please cancel it and try again.
+
+In this case, it is advised to log in to your [DHL business customer account](https://www.dhl-geschaeftskundenportal.de/) and, if a label was created for the respective order, cancel it there. Afterwards, book the label again in the admin panel to access the PDF file and tracking history from within the Magento instance.
+
 ### Review log files
 
 The extension can be configured to log web service communication. Navigate to the module configuration and enable logging.
@@ -614,8 +620,8 @@ The extension can be configured to log web service communication. Navigate to th
 ```
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → General Settings → Logging: Yes
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → General Settings → Log Level
-Stores → Configuration → Sales → Post & DHL Shipping → DHL Paket Returns → General Settings → Logging: Yes
-Stores → Configuration → Sales → Post & DHL Shipping → DHL Paket Returns → General Settings → Log Level
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns → General Settings → Logging: Yes
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns → General Settings → Log Level
 ```
 
 The *Log Level* setting allows to filter the messages by severity:
@@ -654,7 +660,7 @@ The _Print Only If Codeable_ option controls whether a shipping label should be 
 
 ## Deutsche Post Direkt
 
-DHL Paket can support German online retailers with maintaining the quality of address data in their system.
+DHL Parcel Germany can support German online retailers with maintaining the quality of address data in their system.
 Deutsche Post Direkt GmbH, a subsidiary of the Deutsche Post DHL Group, offers interesting additional services related to shipping fulfillment:
 
 - **Datafactory AUTOCOMPLETE** offers automatic completion of German billing and delivery addresses in the store front.
