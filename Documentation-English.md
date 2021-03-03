@@ -8,54 +8,22 @@ The Post & DHL Shipping extension for Magento 2 enables merchants with shipping 
 
 ## Installation
 
-The Post & DHL Shipping extension for Magento 2 consists of multiple packages. As an integrator, you acquire the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` from the [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html) which defines the composition of required packages. Proceed with the [installation via Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
+The Post & DHL Shipping extension for Magento 2 consists of multiple packages. As an integrator, you acquire the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-m2` from the [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html) which defines the composition of required packages. Proceed with the [installation via Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
 
-### Migration from previous "DHL Versenden" extension
+### Migration from DHL Shipping Version 1
 
-> Please note that the migration can only be performed with version 1.1.0 of the Post & DHL Shipping extension. After a successful migration you can upgrade to the current version.
+When upgrading DHL Shipping to version 2, then most of the data is migrated automatically:
 
-If you are switching from [DHL Versenden for Magento 2 (legacy version up to 0.11.1)](https://github.com/netresearch/dhl-module-shipping-m2), make sure to install the new Post & DHL Shipping extension **before** uninstalling the old DHL Versenden extension. Having both extensions installed in parallel has the following advantages:
-* Product attributes are migrated automatically
-* The switch to the new module is a seamless experience in checkout
-* Orders placed using the old [DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) can still be completed
+* configuration settings
+* product attributes
+* order data
 
-Once the attributes are migrated and all shipments are processed, it is highly recommended to uninstall the [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) including its data. Please refer to the extension's [uninstallation instructions](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
-
-#### Attribute Migration
-
-The [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) already introduced the following additional product attributes:
-
-* Tariff Number (HS Code)
-* DHL Item Description
-* Dangerous Goods Category
-
-These attributes' values are automatically copied during installation to new DHL extension's product attributes. This can be repeated manually after installation using the Magento CLI:
-
-```bash
-php ./bin/magento dhlgw:migrate-attribute
-```
-
-#### Enable for Checkout
-
-The [previous DHL Versenden extension (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) used an offline shipping method for rates calculation. This assignment (mapping) was configured here:
+Nevertheless it is recommended to check the module configuration if everything is in place:
 
 ```
-Stores → Configuration → Sales → Shipping Methods → Post & DHL Shipping → General Shipping Settings → Shipping Methods for DHL Shipping
+Stores → Configuration → Sales → Shipping Settings
+Stores → Configuration → Sales → Post & DHL Shipping
 ```
-
-To disable [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2), go through all of the selected shipping methods and disable them. For example, if you used Flatrate in conjunction with [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2), do this:
-
-```
-Stores → Configuration → Sales → Shipping Methods → Flatrate → Enabled: No
-```
-
-To prepare shipping with DHL for checkout, follow the section [How to check out with DHL Parcel Germany](#how-to-check-out-with-dhl-parcel-germany).
-
-#### Order Fulfillment
-
-Both extensions ([DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) and the newer Post & DHL Shipping) will only retrieve shipping labels for orders placed with their corresponding carrier module - in other words: the shipping method they are linked to. It is not possible to process DHL Versenden orders with the new Post & DHL Shipping extension or vice versa.
-
-As long as [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) is installed, shipping labels for its orders can still be retrieved.
 
 ## Production Requirements
 
@@ -65,12 +33,13 @@ The Deutsche Post Internetmarke web services do not offer sandbox access.
 
 In order to use the DHL Parcel Germany features in production mode, a DHL Business Customer contract is required. An account with DHL Parcel Germany can be set up using the [DHL registration form](https://www.dhl.de/en/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html).
 
+The following account data needs to be entered in the module configuration:
+
 ```
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Account Settings
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns → Account Settings
 ```
 
-The following data is needed to properly configure the extension:
 * User name
 * Password (signature)
 * EKP (account number)
@@ -101,11 +70,14 @@ The extension supports shipping from Germany only. It is essential to have the s
 ```
 Stores → Configuration → General → General → Store-Information
 ```
+
 * Store Name
 * Store Contact Telephone
+
 ```
 Stores → Configuration → Sales → Shipping Settings → Origin
 ```
+
 * Country (must be Germany)
 * Region / State
 * ZIP / Postal Code
@@ -124,7 +96,7 @@ Navigate to the _Flat Rate_ shipping method configuration:
 Stores → Configuration → Sales → Shipping Methods → Flat Rate
 ```
 
-The shipping cost is subject to your individual contract. Configure the rates according to the method's capabilities. This sets the shipping price which will be collected from the customer.
+The shipping **cost** is subject to your individual contract. Configure the rates according to the method's capabilities. This sets the shipping **price** which will be collected from the customer.
 
 Set the display name to be shown in the checkout. Make sure the method itself (in this example _Flat Rate_) is **not enabled**.
 
@@ -161,7 +133,7 @@ Ship → Administration → Cash on delivery settings
 To assign incoming payments to orders, a *Reason for Payment* with placeholders can be set in the module configuration. This information will be visible on the bank account statement.
 
 ```
-Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Cash on Delivery Reason for Payment
+Stores → Configuration → Sales → Shipping Settings → Parcel Processing → Cash on Delivery Reason for Payment
 ```
 
 ![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
@@ -173,7 +145,7 @@ Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel German
 In the module configuration, the desired payment method(s) must be linked to Cash on Delivery payments. If the customer places an order with one of these methods, a CoD indicator (black triangle) will be visible on the shipping label, and the courier will collect the payment from the recipient.
 
 ```
-Stores → Configuration → Sales → Post & DHL Shipping → General Configuration
+Stores → Configuration → Sales → Shipping Settings → Parcel Processing → Cash on Delivery Payment Methods
 ```
 
 In the _General Settings_ group, select your desired _Cash on Delivery_ payment methods.
@@ -235,10 +207,10 @@ For domestic orders, the following products are available:
 
 > The availability of Deutsche Post shipping products depends on the [value-added services](#how-to-offer-value-added-services-for-recipients) chosen for the order and vice versa.
 
-Package weight and dimensions can be configured in the module configuration:
+Packaging weight and dimensions can be configured in the module configuration:
 
 ```
-Stores → Configuration → Sales → Post & DHL Shipping → General Configuration → General Settings → My Own Packages
+Stores → Configuration → Sales → Shipping Settings → Parcel Processing → Packages
 ```
 
 > If a shipment has already been created without booking a DHL shipping label, the packaging popup can be accessed again from the shipment details page:
@@ -274,8 +246,8 @@ Creating a cross-border (international) shipment is similar to [domestic shipmen
 The additional parameters are prefilled with default values from the catalog (product attributes) and store configuration.
 
 ```
-Catalog → Products → Edit → DHL Item Description
-Catalog → Products → Edit → DHL Tariff Number (HS Code)
+Catalog → Products → Edit → Item Description
+Catalog → Products → Edit → HS Code
 Catalog → Products → Edit → Country of Manufacture
 ```
 
@@ -331,7 +303,7 @@ Please note that only shipping labels which are already stored in the shop syste
 DHL Parcel Germany offers value-added services to parcel recipients ("Wunschpaket"). The extension enables merchants to offer these services to the consumer via the module configuration:
 
 ```
-Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Additional Services
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout
 ```
 
 The _Parcel Announcement_ service transmits the customer's email address to DHL for delivery progress notifications. The _Drop-off Location_ and _Neighbor Delivery_ services allow customers to declare an alternate storage place for their delivery.
@@ -344,7 +316,7 @@ Value-added services are only available for consumers in checkout. They cannot b
 
 ### How to offer pickup location deliveries for recipients
 
-The extension enables consumers to choose a parcel pickup location for delivery. In checkout, an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
+The extension enables consumers to choose a parcel pickup location for delivery. In checkout,an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
 
 ![en__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
 
@@ -352,7 +324,7 @@ To offer pickup location delivery to consumers, configure a [MapBox API token](h
 
 ```
 Stores → Configuration → Sales → Post & DHL Shipping → General Configuration → Location Finder Settings → MapBox API Token
-Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Additional Services → Offer Parcel Station Delivery
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Offer Parcel Station Delivery
 ```
 
 DHL Parcel Germany supports two types of pickup locations for shipping label creation: *DHL Packstation* and *DHL Postfiliale* (post office). The *Paketshop* type is not supported and therefore not available on the map.
@@ -428,7 +400,7 @@ To process all pending orders automatically
 * [set up cron](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) and
 * configure automated shipping label processing via
   ```
-  Stores → Configuration → Sales → Post & DHL Shipping → General Configuration → Bulk / Cron Settings
+  Stores → Configuration → Sales → Shipping Settings → Batch Processing → Shipping Label Automation
   ```
 
 When using cron for fully automated processing, it is highly recommended to keep an eye on shipment statuses to avoid accumulation of failed label requests.
@@ -450,7 +422,7 @@ Note that in the rare case of partial success (i.e. some of the shipment's track
 
 ### How to review order fulfillment status
 
-The Magento order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the extension introduces a separate *DHL Label Status* column to the order list. The possible statuses are:
+The Magento order status does not reflect whether or not a shipping *label* was created for an order. To overcome this, the extension introduces a separate *Label Status* column to the order list. The possible statuses are:
 
 * *Pending*: Shipping labels for the order were either cancelled or not yet created.
 * *Partial*: Shipping labels were successfully created for some order items.
@@ -464,8 +436,6 @@ To display the label status column, enable it in the *Columns* grid action:
 To search for particular statuses, select them in the *Filters* grid action:
 
 ![en__orders_grid_label_status_filter](uploads/b4ffd8f994493b7840dfede539364491/en__orders_grid_label_status_filter.png)
-
-> Note that you might see two columns with DHL label statuses if you still have [DHL Versenden (legacy)](https://github.com/netresearch/dhl-module-shipping-m2) installed.
 
 ### How to export shipment data
 
@@ -488,24 +458,23 @@ Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevan
 
 * `extension_attributes.shipping_assignments.shipping.`
     * `address.extension_attributes.`
-        * `dhlgw_street_name`: The name part of the shipping street
-        * `dhlgw_street_number`: The number part of the shipping street
-        * `dhlgw_street_supplement`: Additional street address information
+        * `nrshipping_street_name`: The name part of the shipping street
+        * `nrshipping_street_number`: The number part of the shipping street
+        * `nrshipping_street_supplement`: Additional street address information
     * `total.extension_attributes.`
-        * `dhlgw_additional_fee`: The net service charge amount in the store currency
-        * `dhlgw_additional_fee_incl_tax`: The gross service charge amount in the store currency
-        * `base_dhlgw_additional_fee`: The net service charge amount in the base currency
-        * `base_dhlgw_additional_fee_incl_tax`: The gross service charge amount in the base currency
+        * `nrshipping_additional_fee`: The net service charge amount in the store currency
+        * `nrshipping_additional_fee_incl_tax`: The gross service charge amount in the store currency
+        * `base_nrshipping_additional_fee`: The net service charge amount in the base currency
+        * `base_nrshipping_additional_fee_incl_tax`: The gross service charge amount in the base currency
     * `extension_attributes.`
-        * `dhlgw_shipping_options.package`: Properties describing the parcel, e.g. weight, dimensions, shipping product to use
-        * `dhlgw_shipping_options.services`: Features and services to be booked with the shipment order, e.g. Cash on Delivery, Additional Insurance
+        * `nrshipping_shipping_options.package`: Properties describing the parcel, e.g. weight, dimensions, shipping product to use
+        * `nrshipping_shipping_options.services`: Features and services to be booked with the shipment order, e.g. Cash on Delivery, Additional Insurance
 * `extension_attributes.shipping_assignments.items[].`
     * `extension_attributes.`
-        * `dhlgw_country_of_manufacture`: The product's country of manufacture
-        * `dhlgw_dg_category`: The product's dangerous goods category
-        * `dhlgw_tariff_number`: The product's HS code
-        * `dhlgw_export_description`: The product's customs description
-* `extension_attributes.item_applied_taxes[type=dhlgw_fee].applied_taxes[].`
+        * `nrshipping_country_of_manufacture`: The product's country of manufacture
+        * `nrshipping_hs_code`: The product's HS code
+        * `nrshipping_export_description`: The product's customs description
+* `extension_attributes.item_applied_taxes[type=nrshipping_fee].applied_taxes[].`
     * `percent`: tax percentage applied on service charges
     * `amount`: tax amount applied on service charges in the store currency
     * `base_amount`: tax amount applied on service charges in the base currency
@@ -565,7 +534,6 @@ Stores → Configuration → Sales → Sales → RMA Settings → Enable RMA on 
 
 Otherwise, if enabled, the native RMA process requires consumers to request a return which can then be authorized or declined by the merchant. Refer to the [Magento Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html) for more information about the native RMA process.
 
-
 ## Data privacy
 
 The extension sends customer data to the DHL web services for shipping fulfillment:
@@ -580,8 +548,8 @@ The extension sends customer data to the DHL web services for shipping fulfillme
 
 In addition to the Magento database schema, the extension stores consumer data in the following database tables:
 
-* `dhlgw_recipient_street`: The `sales_order_address.street` field, split into parts (street name, street number, address addition)
-* `dhlgw_quote_address_shipping_option_selection` and `dhlgw_order_address_shipping_option_selection`: value-added service details specified in checkout, e.g.
+* `nrshipping_recipient_street`: The `sales_order_address.street` field, split into parts (street name, street number, address addition)
+* `nrshipping_quote_address_shipping_option_selection` and `nrshipping_order_address_shipping_option_selection`: value-added service details specified in checkout, e.g.
     * the consumer's "Postnumber" in case of pickup location delivery or
     * the neighbor's address in case of neighbor delivery.
 
@@ -609,7 +577,8 @@ The accuracy of the message depends on the type of error. In cases where only a 
 
 In rare cases, the communication to the DHL Parcel Germany web service times out _after_ the shipping label has been created in the DHL Business Customer Portal. This is indicated by the following error message:
 
-> No response received from web service. If a label was created in the DHL Business Customer Portal, please cancel it and try again.
+> No response received from web service. If a label was created in the
+  DHL Business Customer Portal, please cancel it and try again.
 
 In this case, it is advised to log in to your [DHL business customer account](https://www.dhl-geschaeftskundenportal.de/) and, if a label was created for the respective order, cancel it there. Afterwards, book the label again in the admin panel to access the PDF file and tracking history from within the Magento instance.
 
@@ -622,6 +591,8 @@ Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel German
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → General Settings → Log Level
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns → General Settings → Logging: Yes
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns → General Settings → Log Level
+Stores → Configuration → Sales → Post & DHL Shipping → Deutsche Post Internetmarke → General Settings → Logging: Yes
+Stores → Configuration → Sales → Post & DHL Shipping → Deutsche Post Internetmarke → General Settings → Log Level
 ```
 
 The *Log Level* setting allows to filter the messages by severity:
@@ -631,8 +602,10 @@ The *Log Level* setting allows to filter the messages by severity:
 * Info: *Errors* + *Warnings* + Requests that succeeded to create a label with no issues
 
 Log files can be found in the Magento log directory:
+
 * `var/log/dhl_paket.log`
 * `var/log/dhl_paket_returns.log`
+* `var/log/deutschepost_internetmarke.log`
 
 ### Resolving errors
 
@@ -660,14 +633,12 @@ The _Print Only If Codeable_ option controls whether a shipping label should be 
 
 ## Deutsche Post Direkt
 
-DHL Parcel Germany can support German online retailers with maintaining the quality of address data in their system.
-Deutsche Post Direkt GmbH, a subsidiary of the Deutsche Post DHL Group, offers interesting additional services related to shipping fulfillment:
+DHL Parcel Germany can support German online retailers with maintaining the quality of address data in their system. Deutsche Post Direkt GmbH, a subsidiary of the Deutsche Post DHL Group, offers interesting additional services related to shipping fulfillment:
 
 - **Datafactory AUTOCOMPLETE** offers automatic completion of German billing and delivery addresses in the store front.
 - **ADDRESSFACTORY** analyzes and revises shipping addresses in the system.
 
-Both services can be used optionally, individually or in combination.
-You can selectively install and use the corresponding modules individually or, if necessary, exclude them from the metapackage installation.
+Both services can be used optionally, individually or in combination. You can selectively install and use the corresponding modules individually or, if necessary, exclude them from the metapackage installation.
 
 The metapackage `dhl/shipping-m2` includes the modules `PostDirekt_Autocomplete` and `PostDirekt_Addressfactory` as supplementary modules for using the services of Deutsche Post Direkt.
 
@@ -686,8 +657,6 @@ Please see the file `README.md` for detailed uninstallation instructions.
 
 ## Technical Support
 
-In case of questions or problems, please have a look at the Support Portal
-(FAQ) first: https://dhl.support.netresearch.de
+In case of questions or problems, please have a look at the Support Portal (FAQ) first: https://dhl.support.netresearch.de
 
-If the problem cannot be resolved, you can contact the support team via the
-Support Portal or by sending an email to <dhl.support@netresearch.de>
+If the problem cannot be resolved, you can contact the support team via the Support Portal or by sending an email to <dhl.support@netresearch.de>
