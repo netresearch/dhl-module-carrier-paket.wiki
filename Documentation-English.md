@@ -2,8 +2,6 @@
 
 The Post & DHL Shipping extension for Magento 2 enables merchants with shipping origin in Germany to fulfill shipments with DHL Parcel and Deutsche Post. Shipping labels can be booked and cancelled. Delivery progress can be followed using the built-in tracking feature. Return shipment labels can be created by the merchant or the customer.
 
-## Table of Contents
-
 [[_TOC_]]
 
 ## Installation
@@ -160,7 +158,7 @@ The payment methods marked as _Cash on Delivery_ will automatically be disabled 
 
 ### How to create a domestic shipping label
 
-When the [module configuration](#how-to-check-out-with-dhl-paket) is completed, orders can be placed using the DHL shipping method.
+When the [module configuration](#how-to-check-out-with-dhl-parcel-germany) is completed, orders can be placed using the DHL shipping method.
 
 ![en__orders_grid](uploads/a49a8b017962eaf9ddf2a2c8a16c0c73/en__orders_grid.png)
 
@@ -517,7 +515,7 @@ In Magento Open Source, return shipment labels can be created from the order vie
 
 ```
 My Account → My Orders → View Order → Create Return Label
-Orders and Returns → Submit Order Data →  Create Return Label (Guest)
+Orders and Returns → Submit Order Data →  Create Return Label
 ```
 
 ![en__ondemand_return_button_guest](uploads/c070ea130b12d8cc41abdaa73913e646/en__ondemand_return_button_guest.png)
@@ -577,8 +575,9 @@ The accuracy of the message depends on the type of error. In cases where only a 
 
 In rare cases, the communication to the DHL Parcel Germany web service times out _after_ the shipping label has been created in the DHL Business Customer Portal. This is indicated by the following error message:
 
-> No response received from web service. If a label was created in the
-  DHL Business Customer Portal, please cancel it and try again.
+```
+No response received from web service. If a label was created in the DHL Business Customer Portal, please cancel it and try again.
+```
 
 In this case, it is advised to log in to your [DHL business customer account](https://www.dhl-geschaeftskundenportal.de/) and, if a label was created for the respective order, cancel it there. Afterwards, book the label again in the admin panel to access the PDF file and tracking history from within the Magento instance.
 

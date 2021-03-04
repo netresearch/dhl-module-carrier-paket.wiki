@@ -1,60 +1,27 @@
-# Post & DHL Shipping-Extension für Magento 2
+# Post & DHL Shipping für Magento 2
 
-Mit der Extension Post & DHL Shipping für Magento 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket und Deutsche Post abwickeln. Versandlabel können gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden. Retourenaufkleber können durch Händler oder Kunden erzeugt werden.
-
-## Inhalt
+Mit der Extension Post & DHL Shipping für Magento 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket und Deutsche Post abwickeln. Versandlabels können gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden. Retourenaufkleber können durch Händler oder Kunden erzeugt werden.
 
 [[_TOC_]]
 
 ## Installation
 
-Die Post & DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-solutions` vom [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
+Die Post & DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-m2` vom [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
 
-### Migration von früherer "DHL Versenden" Extension
+### Migration von DHL Shipping Version 1
 
-> Bitte beachten Sie, dass die Migration nur mit Post & DHL Shipping Version 1.1.0 möglich ist! Nach erfolgreicher Migration können Sie auf die aktuelle Version aktualisieren.
+Wenn Sie DHL Shipping auf Version 2 aktualisieren, dann werden die wesentlichen Daten automatisch übernommen:
 
-Wenn Sie eine Umstellung von [DHL Versenden für Magento 2 (Vorgängermodul bis Version 0.11.1)](https://github.com/netresearch/dhl-module-shipping-m2) durchführen, sollten Sie die neue Post & DHL Shipping Extension (v1.1.0) installieren, **bevor** Sie die alte DHL Versenden-Extension entfernen. Der parallele Betrieb beider Extensions bietet die folgenden Vorteile:
-* Produkt-Attribute werden automatisch migriert
-* Umstellung auf die neue Extension erfolgt im Checkout nahtlos
-* Bestellungen, die mit der alten [DHL Versenden-Extension (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) erstellt wurden, können abgeschlossen werden
+* Konfigurationseinstellungen
+* Produktattribute
+* Sendungsdaten bestehender Bestellungen
 
-Sobald die Attribute migriert und alle alten Sendungen verarbeitet wurden, wird dringend empfohlen, die [alte DHL Versenden-Extension (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) einschließlich ihrer Daten zu deinstallieren. Bitte lesen Sie dazu die [Deinstallationsanweisungen](https://github.com/netresearch/dhl-module-shipping-m2#uninstallation).
-
-#### Attribut-Migration
-
-Die [frühere DHL Versenden-Extension (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) hat bereits folgende Produkt-Attribute hinzugefügt:
-* Tariff Number (Zolltarif, HS Code)
-* DHL Item Description (Artikelbeschreibung)
-* Dangerous Goods Category (Gefahrgut-Kategorie)
-
-Die Werte dieser bestehenden Attribute werden während der Installation automatisch in die neuen Produkt-Attribute der DHL-Extension kopiert. Dieser Vorgang kann nach der Installation über die Kommandozeile erneut ausgeführt werden:
-
-```bash
-php ./bin/magento dhlgw:migrate-attribute
-```
-
-#### Aktivierung für Checkout
-
-Die [frühere DHL Versenden-Extension (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) verwendete eine Offline-Versandmethode für die Versandkostenberechnung. Die Zuordnung (Mapping) wurde hier konfiguriert:
+Es wird dennoch dringend empfohlen, insbesondere die Modulkonfiguration nach der Aktualisierung zu überprüfen:
 
 ```
-Stores → Konfiguration → Verkäufe → Versandarten → DHL Versenden → Allgemeine Versandeinstellungen → Versandarten für DHL Versenden
+Stores → Konfiguration → Verkäufe → Versandeinstellungen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL
 ```
-
-Um [DHL Versenden (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) zu deaktivieren, gehen Sie alle ausgewählten Versandmethoden durch und deaktivieren Sie sie. Wenn Sie beispielsweise Flatrate in Verbindung mit [DHL Versenden (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) verwendet haben, gehen Sie folgendermaßen vor:
-
-```
-Stores → Konfiguration → Verkäufe → Versandarten → Flatrate → Aktiviert: Nein
-```
-
-Um den Versand  mit DHL für den Checkout einzurichten, lesen Sie den Abschnitt [Checkout mit DHL Paket](#checkout-mit-dhl-paket).
-
-#### Bestellabwicklung
-
-Beide Extensions ([DHL Versenden (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) und die neuere Post & DHL Shipping-Extension) rufen nur Versandlabel für Bestellungen ab, die mit dem entsprechenden Carrier erstellt wurden - mit anderen Worten: mit der Versandart, mit der sie verknüpft sind. Es ist nicht möglich, Bestellungen von DHL Versenden mit der Post & DHL Shipping-Extension zu bearbeiten oder umgekehrt.
-
-Solange [DHL Versenden (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) installiert ist, können die zugehörigen Versandlabel weiterhin abgerufen werden.
 
 ## Anforderungen für Produktivbetrieb
 
@@ -64,12 +31,13 @@ Deutsche Post Internetmarke bietet keinen Sandbox-Zugriff.
 
 Um DHL Paket im Produktivbetrieb nutzen zu können, ist ein DHL-Geschäftskundenvertrag erforderlich. Ein Konto bei DHL Paket Deutschland kann über das [DHL Registrierungsformular](https://www.dhl.de/de/geschaeftskunden/paket/kunde-werden/angebot-dhl-geschaeftskunden-online.html) eingerichtet werden.
 
+Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
+
 ```
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Kontoeinstellungen
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Retouren → Kontoeinstellungen
 ```
 
-Die folgenden Angaben sind zur Konfiguration der Extension erforderlich:
 * Benutzername
 * Passwort (Signatur)
 * EKP (DHL Kundennummer)
@@ -123,9 +91,9 @@ Gehen Sie in die Konfiguration der Versandart _Flat Rate_:
 Stores → Konfiguration → Verkäufe → Versandarten → Flat Rate (Festpreis)
 ```
 
-Die Versandkosten richten sich nach Ihrem individuellen Vertrag. Konfigurieren Sie die Kosten je nach Möglichkeit der Versandart. Hier wird der Versandpreis festgelegt, der dem Kunden berechnet wird.
+Die anfallenden *Versandkosten* richten sich nach Ihrem individuellen Vertrag. Den *Versandpreis*, der dem Kunden berechnet wird, konfigurieren Sie je nach Möglichkeit der verwendeten Versandart.
 
-Tragen Sie einen Namen ein, der dem Käufer im Checkout angezeigt werden soll. Stellen Sie sicher, dass die Versandart (in diesem Beispiel _Flat Rate_) **nicht aktiviert** ist.
+Tragen Sie einen Namen ein, der dem Käufer im Checkout angezeigt werden soll. Stellen Sie sicher, dass die Versandart selbst (in diesem Beispiel _Flat Rate_) **nicht aktiviert** ist.
 
 ![de__flatrate_settings](uploads/1fb03d3039d62a3fa47deae1dbcf51cf/de__flatrate_settings.png)
 
@@ -139,7 +107,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Pake
 
 Aktivieren Sie im Abschnitt _Allgemeine Einstellungen_ die Versandart. Beachten Sie, dass dies nur die Verfügbarkeit der Versandart im Checkout steuert. Funktionen, die nach der Auftragserteilung erfolgen (z.B. Versandabwicklung, Sendungsverfolgung/Tracking), sind unabhängig von dieser Einstellung verfügbar.
 
-Wählen Sie im Abschnitt _Checkout Darstellung_ die Offline-Versandart aus, die für die Kostenberechnung verwendet werden soll (in diesem Beispiel _Flat Rate_).
+Wählen Sie im Abschnitt _Checkout-Darstellung_ die Offline-Versandart aus, die für die Kostenberechnung verwendet werden soll (in diesem Beispiel _Flat Rate_).
 
 ![de__paket_checkout_presentation](uploads/76e77c593daae64fde12fe21e288da6f/de__paket_checkout_presentation.png)
 
@@ -169,10 +137,10 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Pake
 
 #### Zahlarten zuweisen
 
-In der Modulkonfiguration müssen die gewünschten Zahlungsarten mit Nachnahmezahlungen verknüpft sein. Wenn der Kunde eine Bestellung mit einer dieser Zahlarten aufgibt, ist auf dem Versandetikett ein Nachnahme-Indikator (schwarzes Dreieck) zu sehen, und der Paketbote holt die Zahlung beim Empfänger ab.
+In der Modulkonfiguration müssen Nachnahmezahlarten explizit als solche markiert werden. Wenn der Kunde eine Bestellung mit einer dieser Zahlarten aufgibt, ist auf dem Versandetikett ein Nachnahme-Indikator (schwarzes Dreieck) zu sehen, und der Paketbote holt die Zahlung beim Empfänger ab.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Nachnahmezahlungsmethoden
+Stores → Konfiguration → Verkäufe → Versandeinstellungen → Sendungsverarbeitung → Nachnahmezahlungsmethoden
 ```
 
 Wählen Sie die Zahlart(en) für Nachnahmezahlungen aus.
@@ -201,7 +169,7 @@ Verkäufe → Bestellungen → Ansehen → Versenden
 
 ![de__new_shipment](uploads/4c04665c1e2dccd1f3beaa6a5a30508f/de__new_shipment.png)
 
-Wenn Sie auf die Schaltfläche _Lieferschein erstellen…_ (Submit shipment) klicken, wird das Packaging-Popup geöffnet. Hier können die Sendungen einzelnen Paketen zugeordnet und die Parameter angegeben werden.
+Wenn Sie auf die Schaltfläche _Lieferschein erstellen…_ (Submit shipment) klicken, wird das Packaging-Popup geöffnet. Hier können die gewählten Artikel einzelnen Paketen zugeordnet und Sendungsparameter angegeben werden.
 
 ![de__packaging_popup_domestic](uploads/ad8d97b2774e028c9bfe18a4fb12cf4b/de__packaging_popup_domestic.png)
 
@@ -224,7 +192,7 @@ Katalog → Produkte → Bearbeiten → Gewicht
 Der Standardwert für das Versandprodukt kann in der Modulkonfiguration eingestellt werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Voreinstellungen für Lieferungen → Versandprodukte
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Versandprodukte
 ```
 
 Für nationale Sendungen stehen folgende Versandprodukte zur Verfügung:
@@ -232,12 +200,12 @@ Für nationale Sendungen stehen folgende Versandprodukte zur Verfügung:
 * Warenpost National (Merchandise Shipment) für kleinere/leichtere Sendungen
 * Deutsche Post Internetmarke für kleinere/leichtere Sendungen
 
-> Die Verfügbarkeit der Internetmarke-Versandprodukte hängt von den gewählten [Zusatzservices](#dhl-zusatzservices-anbieten-für-käufer) ab, die buchbaren [Zusatzservices](#buchen-weiterer-services-für-händler) von der Produktauswahl.
+> Die Verfügbarkeit der Internetmarke-Versandprodukte hängt von den gewählten [Zusatzservices](#dhl-zusatzservices-anbieten-für-käufer) ab, die buchbaren [Zusatzservices](#buchen-weiterer-services-für-händler) vom ausgewählten Versandprodukt.
 
 Verpackungsgewicht und -abmessungen können in der Modulkonfiguration eingestellt werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Allgemeine Einstellungen → Meine Pakete
+Stores → Konfiguration → Verkäufe → Versandeinstellungen → Sendungsverarbeitung → Paketgrößen
 ```
 
 > Wenn bereits eine Sendung (Lieferung) ohne Buchung eines DHL-Versandetiketts erstellt wurde, können Sie das DHL Packaging-Popup auch nachträglich über die Seite mit den Sendungsdetails aufrufen:
@@ -272,8 +240,8 @@ Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](
 Die zusätzlichen Angaben sind mit Standardwerten aus Katalog (Produkt-Attribute) und Modulkonfiguration vorbefüllt.
 
 ```
-Katalog → Produkte → Bearbeiten → DHL Artikelbeschreibung
-Katalog → Produkte → Bearbeiten → DHL Zolltarifnummer (HS Code)
+Katalog → Produkte → Bearbeiten → Item Export Description
+Katalog → Produkte → Bearbeiten → HS Code
 Katalog → Produkte → Bearbeiten → Herstellungsland
 ```
 
@@ -322,14 +290,14 @@ Verkäufe → Bestellungen
 
 ![de__orders_grid_mass_print](uploads/89772127d85d22f2384ddcfa62e4c1ed/de__orders_grid_mass_print.png)
 
-Beachten Sie bitte, dass hiermit nur die Versandlabel geöffnet werden können, die bereits im Shopsystem angelegt sind.
+Beachten Sie bitte, dass hiermit nur Versandlabels geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
 ### DHL-Zusatzservices anbieten (für Käufer)
 
 DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der Extension können Händler dem Käufer diese Dienste über die Modulkonfiguration anbieten:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL-Paket → Zusätzliche Versandservices im Checkout
 ```
 
 Der Service _Paketankündigung_ überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Services _Ablageort_ und _Nachbarschaftszustellung_ können Käufer einen alternativen Zustellort für ihre Lieferung angeben.
@@ -350,7 +318,7 @@ Konfigurieren Sie dazu ein [MapBox-API-Token](https://account.mapbox.com/access-
 
 ```
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Einstellungen für Abholort-Suche → MapBox-API-Token
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Zusätzliche Dienstleistungen → Lieferung an Paketstation anbieten
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Lieferung an Paketstation anbieten
 ```
 
 DHL Paket unterstützt zwei Arten von Abholorten für die Erstellung von Versandlabeln: *DHL Packstation* und *DHL Postfiliale*. Der Typ *Paketshop* wird nicht unterstützt und ist daher auf der Karte nicht verfügbar.
@@ -375,13 +343,13 @@ Beim Erstellen eines Versandlabels über das Packaging-Popup können Händler di
 Um die wiederholte Service-Auswahl zu vereinfachen können Standardeinstellungen in der Modulkonfiguration gesetzt werden:
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Nur leitkodierbare Versandaufträge erstellen
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Nur leitkodierbare Versandaufträge erteilen
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen
 ```
 
 ### DHL-Zusatzservices in Bestellbestätigungs- und Versandbestätigungsemail
 
-Möchten Sie die vom Kunden in Checkout gewählten Zusatzservices in Bestätigungsemails aufführen, geben Sie Folgendes in Ihren E-Mail Templates an der gewünschten Stelle an:
+Möchten Sie die vom Kunden in Checkout gewählten Zusatzservices in Transaktions-E-Mails aufführen, geben Sie Folgendes in Ihren E-Mail Templates an der gewünschten Stelle an:
 
 ```
 {{layout handle="sales_email_dhl_shipping_services" order_id=$order.entity_id area="frontend"}}
@@ -412,7 +380,7 @@ Bestellungen und Retouren → Lieferungen → Diese Sendung verfolgen
 Bestellungen und Retouren → Lieferungen → [Tracking-Nummer]
 ```
 
-Wenn Trackinginformationen verfügbar sind, wird der Ablauf im Popup angezeigt. Andernfalls (z. B. wenn das Versandetikett erstellt, aber noch nicht von DHL Paket gescannt / verarbeitet wurde) wird ein externer Link zum DHL Track & Trace-Portal angezeigt.
+Wenn Trackinginformationen verfügbar sind, wird die Tracking-Historie im Popup angezeigt. Andernfalls (z. B. wenn das Versandetikett erstellt, aber noch nicht von DHL Paket gescannt / verarbeitet wurde) wird ein externer Link zum DHL Track & Trace-Portal angezeigt.
 
 ### Massenverarbeitung von Sendungen (Mass-Action)
 
@@ -420,7 +388,7 @@ Das manuelle Erstellen von Sendungen kann für Händler mit einem hohen Sendungs
 
 Für beide Varianten müssen Produktattribute und Standardeinstellungen in der Modulkonfiguration (zusätzliche Services, Zolleinstellungen usw.) korrekt festgelegt worden sein. Sendungen, die eine Händlerinteraktion erfordern (z.B. weil das Artikelgewicht nicht im Katalog konfiguriert ist), können nicht über die Massenverarbeitung verarbeitet werden.
 
-Um mehrere bestimmte Bestellungen manuell zu verarbeiten, navigieren Sie zur Bestellliste, wählen Sie die zu verarbeitenden Bestellungen aus und verwenden Sie die Massenaktion _Sendungen erstellen_:
+Um mehrere bestimmte Bestellungen manuell zu verarbeiten, navigieren Sie zur Bestellliste, wählen Sie die zu verarbeitenden Bestellungen aus und verwenden Sie die Massenaktion _Versandetiketten erzeugen_:
 
 ![de__orders_grid_mass_create](uploads/931633dba6f0e69fa47405257a0fcb72/de__orders_grid_mass_create.png)
 
@@ -428,7 +396,7 @@ Um alle wartenden Bestellungen automatisch zu verarbeiten
 * [richten Sie Cronjobs ein](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) und
 * konfigurieren Sie die automatische Label-Erstellung unter
   ```
-  Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemeine Konfiguration → Einstellungen für automatische Sendungserstellung
+  Stores → Konfiguration → Verkäufe → Versandeinstellungen → Massenverarbeitung → Automatische Erzeugung von Versandetiketten
   ```
 
 Wenn Sie Cronjobs für die vollautomatische Verarbeitung verwenden, wird dringend empfohlen, den Versandstatus im Auge zu behalten, um eine Anhäufung fehlgeschlagener Sendungen zu vermeiden.
@@ -444,12 +412,13 @@ Verkäufe → Lieferungen → Ansehen
 Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 ```
 
-Wenn die Stornierung der Trackingnummern über Webservice nicht fehlgeschlagen ist, werden alle für diese Sendung erstellten DHL-Label storniert und entfernt. Es ist nicht möglich, einzelne Label einer Lieferung mit mehreren Paketen zu stornieren, da Magento es nicht erlaubt, sie einzeln neu zu erstellen.
+Wenn die Stornierung der Trackingnummern am Webservice nicht fehlgeschlagen ist, werden alle für diese Sendung erstellten DHL-Label storniert und entfernt. Es ist nicht möglich, einzelne Label einer Lieferung mit mehreren Paketen zu stornieren, da Magento es nicht erlaubt, sie einzeln neu zu erstellen.
 
 Beachten Sie, dass in seltenen Fällen einer teilweisen Stornierung (d.h. einige der Trackingnummern konnten storniert werden, andere jedoch nicht) die Label dennoch aus dem System gelöscht werden.
 
 ### Überblick über den Label-Status von Bestellungen
-Der Magento-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlabel* erstellt wurde oder nicht. Dafür fügt die Extension der Bestellliste eine separate Spalte *DHL Label Status* hinzu. Die möglichen Einträge sind:
+
+Der Magento-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlabel* erstellt wurde oder nicht. Dafür fügt die Extension der Bestellliste eine separate Spalte *Label Status* hinzu. Die möglichen Einträge sind:
 
 * *Ausstehend*: Versandlabel wurden storniert oder noch nicht erstellt.
 * *Teilweise*: Versandlabel wurden für einige der bestellten Artikel erstellt.
@@ -458,21 +427,19 @@ Der Magento-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlab
 
 Damit der Label-Status in der Tabelle angezeigt wird, muss die Spalte in den Einstellungen aktiviert werden:
 
-![de_orders_grid_label_status_column](uploads/84508397ae264cdfeefd2e8f9f4a0f75/de_orders_grid_label_status_column.png)
+![de__orders_grid_label_status_column](uploads/84508397ae264cdfeefd2e8f9f4a0f75/de__orders_grid_label_status_column.png)
 
-Um nach bestimmten Zuständen zu suchen kann die Filterfunktion genutzt werden:
+Um nach bestimmten Zuständen zu suchen, kann die Filterfunktion genutzt werden:
 
 ![de__orders_grid_label_status_filter](uploads/7707112e2f4980fdbf01522e683422fb/de__orders_grid_label_status_filter.png)
 
-> Beachten Sie, dass evtl. zwei Spalten mit DHL Label Status zu sehen sind, wenn zusätzlich noch [DHL Versenden für Magento 2 (Vorgängermodul)](https://github.com/netresearch/dhl-module-shipping-m2) installiert ist.
-
 ### Export von Versandinformationen
 
-Die Extension sammelt verschiedene Daten für die Versanderfüllung, die nicht Teil des Standard-Magento-Datenschemas sind:
+Die Extension sammelt verschiedene Daten für die Label-Erzeugung, die nicht Teil des Standard-Magento-Datenschemas sind:
 
 * Paket-Parameter: Paket-Voreinstellungen, Zollinformationen
 * Artikel-Parameter: zusätzliche Produktattribute, Zollinformationen
-* Service-Parameter: DHL Zusatzservices incl. Mehrkosten
+* Service-Parameter: DHL Zusatzservices inkl. Mehrkosten
 
 Diese Daten werden von verschiedenen Quellen während des Bestell- und Verarbeitungsprozesses gesammelt:
 
@@ -487,24 +454,23 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
 
 * `extension_attributes.shipping_assignments.shipping.`
     * `address.extension_attributes.`
-        * `dhlgw_street_name`: Straßenname (ohne Hausnummer)
-        * `dhlgw_street_number`: Hausnummer
-        * `dhlgw_street_supplement`: Zusatzangaben zur Straßenadresse
+        * `nrshipping_street_name`: Straßenname (ohne Hausnummer)
+        * `nrshipping_street_number`: Hausnummer
+        * `nrshipping_street_supplement`: Zusatzangaben zur Straßenadresse
     * `total.extension_attributes.`
-        * `dhlgw_additional_fee`: Netto-Serviceaufschlag in Währung des Shops
-        * `dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Währung des Shops
-        * `base_dhlgw_additional_fee`: Netto-Serviceaufschlag in Basiswährung
-        * `base_dhlgw_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Basiswährung
+        * `nrshipping_additional_fee`: Netto-Serviceaufschlag in Währung des Shops
+        * `nrshipping_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Währung des Shops
+        * `base_nrshipping_additional_fee`: Netto-Serviceaufschlag in Basiswährung
+        * `base_nrshipping_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Basiswährung
     * `extension_attributes.`
-        * `dhlgw_shipping_options.package`: Paket-Parameter, z.B. Gewicht, Maße, DHL-Versandprodukt
-        * `dhlgw_shipping_options.services`: Weitere Services, z.B. Nachnahme, Zusatzversicherung
+        * `nrshipping_shipping_options.package`: Paket-Parameter, z.B. Gewicht, Maße, DHL-Versandprodukt
+        * `nrshipping_shipping_options.services`: Weitere Services, z.B. Nachnahme, Zusatzversicherung
 * `extension_attributes.shipping_assignments.items[].`
     * `extension_attributes.`
-        * `dhlgw_country_of_manufacture`: Herstellungsland des Artikels
-        * `dhlgw_dg_category`: Gefahrgut-Kategorie des Artikels
-        * `dhlgw_tariff_number`: Zolltarifnummer (HS-Code) des Artikels
-        * `dhlgw_export_description`: Zollbeschreibung des Artikels
-* `extension_attributes.item_applied_taxes[type=dhlgw_fee].applied_taxes[].`
+        * `nrshipping_country_of_manufacture`: Herstellungsland des Artikels
+        * `nrshipping_hs_code`: Zolltarifnummer (HS-Code) des Artikels
+        * `nrshipping_export_description`: Zollbeschreibung des Artikels
+* `extension_attributes.item_applied_taxes[type=nrshipping_fee].applied_taxes[].`
     * `percent`: Steuer-Prozentsatz auf Serviceaufschlag
     * `amount`: Steuerbetrag für Serviceaufschlag in Währung des Shops
     * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung
@@ -526,7 +492,7 @@ Um ein Retourenlabel für eine einzelne Sendung zu buchen, wählen Sie im Packag
 Um standardmäßig ein Retourenlabel bei der Massenverarbeitung von Sendungen zu erstellen, aktivieren Sie _Beilegeretoure_ in der Modulkonfiguration.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure aktivieren
 ```
 
 ![de__enclosed_return_label_default_setting](uploads/3dfb67b7d351319fca3deefedbab3489/de__enclosed_return_label_default_setting.png)
@@ -535,7 +501,7 @@ Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruc
 
 #### Online-Retoure (für Händler und Käufer)
 
-Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden, nachdem eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento Commerce (ehemals Enterprise Edition) integrieren, ist aber auch in Magento Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento Commerce die vorige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit der Extension kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur das Paket geliefert hat.
+Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden, wenn eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento Commerce (ehemals Enterprise Edition) integrieren, ist aber auch in Magento Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento Commerce die vorige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit der Extension kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur die Hinsendung geliefert hat.
 
 Für beide Plattform-Editionen muss die Funktion *DHL Paket Retoure* aktiviert werden und die Logindaten müssen konfiguriert sein:
 
@@ -547,12 +513,12 @@ In Magento Open Source können Retourenlabel in der Bestellansicht im Kundenkont
 
 ```
 Mein Konto → Meine Bestellungen → Bestellung ansehen → Retourenlabel erstellen
-Bestellungen und Retouren → Bestelldaten absenden → Retourenlabel erstellen (Gast)
+Bestellungen und Retouren → Bestelldaten absenden → Retourenlabel erstellen
 ```
 
 ![de__ondemand_return_button_guest](uploads/8b1bf38833fba5c3c9ea874105b57763/de__ondemand_return_button_guest.png)
 
-Es erscheint ein Formular, in dem Sie die Absenderadresse überprüfen und die Artikel auswählen können, die retourniert werden sollen. Beim Absenden des Formulars wird eine neue Seite mit dem Retourenlabel-PDF und (bei Versand im Inland) einem QR-Code-Bild geöffnet. Das QR-Code-Bild kann verwendet werden, um das Retourenlabel bei der Übergabe der Retoure von einem Paketboten oder einer Abgabestelle (z. B. einer Postfiliale) drucken zu lassen.
+Es erscheint ein Formular, in dem die Absenderadresse überprüft und diejenigen Artikel auswählt werden können, die retourniert werden sollen. Beim Absenden des Formulars wird eine neue Seite mit dem Retourenlabel-PDF und (bei Versand im Inland) einem QR-Code-Bild geöffnet. Das QR-Code-Bild kann verwendet werden, um das Retourenlabel bei der Übergabe der Retoure von einem Paketboten oder einer Abgabestelle (z. B. einer Postfiliale) drucken zu lassen.
 
 ![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
@@ -562,8 +528,7 @@ Der gleiche Ablauf steht Kunden in Magento Commerce zur Verfügung, wenn die nat
 Stores → Konfiguration → Verkäufe → Verkäufe → RMA Einstellungen → RMA in Storefront aktivieren: Nein
 ```
 
-Wenn der native RMA-Prozess hingegen aktiviert ist, muss der Käufer die Retoure zunächst anfragen, welche dann vom Händler genehmigt oder abgelehnt werden kann. Lesen Sie die dazu die [Magento Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html).
-
+Wenn hingegen der native RMA-Prozess aktiviert ist, muss der Käufer die Retoure zunächst anfragen, welche dann vom Händler genehmigt oder abgelehnt werden kann. Lesen Sie die dazu die [Magento Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html).
 
 ## Datenschutz
 
@@ -579,8 +544,8 @@ Die Post & DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versa
 
 Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgende Kundendaten in den genannten Datenbank-Tabellen:
 
-* `dhlgw_recipient_street`: Das `sales_order_address.street` Feld, aufgeteilt in Straßenname, Hausnummer, Adresszusatz
-* `dhlgw_quote_address_shipping_option_selection` und `dhlgw_order_address_shipping_option_selection`: Details zu Zusatzservices, die im Checkout gewählt wurden, z.B.
+* `nrshipping_recipient_street`: Das `sales_order_address.street` Feld, aufgeteilt in Straßenname, Hausnummer, Adresszusatz
+* `nrshipping_quote_address_shipping_option_selection` und `nrshipping_order_address_shipping_option_selection`: Details zu Zusatzservices, die im Checkout gewählt wurden, z.B.
     * die Postnummer des Käufers bei Lieferung an einen Abholort
     * die Adresse des Nachbarn bei Nutzung der Nachbarschaftszustellung
 
@@ -588,7 +553,7 @@ Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien i
 
 ## Fehlerbehebung
 
-Die Spalte *DHL Label Status* in der Bestellliste zeigt an, wenn eine Labelerstellung fehlgeschlagen ist. In diesem Abschnitt werden verschiedene Möglichkeiten zum Aufspüren und Beheben von Fehlerursachen beschrieben. Falls Sie Fragen haben, die in diesem Abschnitt nicht beantwortet wurden, schauen Sie bitte in das [Support Portal (FAQ)](http://dhl.support.netresearch.de/).
+Die Spalte *Label Status* in der Bestelliste zeigt an, ob eine Labelerstellung fehlgeschlagen ist. In diesem Abschnitt werden verschiedene Möglichkeiten zum Aufspüren und Beheben von Fehlerursachen beschrieben. Falls Sie Fragen haben, die in diesem Abschnitt nicht beantwortet wurden, schauen Sie bitte in das [Support Portal (FAQ)](http://dhl.support.netresearch.de/).
 
 ### Webservice-Antworten prüfen
 
@@ -596,7 +561,7 @@ Fehlermeldungen vom DHL Paket Webservice werden zu den Bestellkommentaren hinzug
 
 ![de__error_message_comments_history](uploads/66c31b5d7aada044c9c4cfbce53b3837/de__error_message_comments_history.png)
 
-Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur eine allgemeine Fehlermeldung erscheint, kann die genaue Fehlerursache ermittelt werden, indem die Bestellung einzeln (von Hand) verarbeitet wird:
+Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur eine allgemeine Fehlermeldung erscheint, kann die genaue Fehlerursache ggf. ermittelt werden, indem die Bestellung einzeln (von Hand) verarbeitet wird:
 
 * Wenn Sie eine Bestellung manuell über das Packaging-Popup versenden, wird die Fehlermeldung des Webservices sofort angezeigt.
 
@@ -606,14 +571,13 @@ Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur 
 
   ![de__error_message_orders_grid](uploads/35abbca43771acd173478790af4c2a8e/de__error_message_orders_grid.png)
 
-In seltenen Fällen bricht die Kommunikation zum DHL Webservice ab, _nachdem_ das Versandetikett im Geschäftskundenportal bereits erzeugt wurde.
-Dies sollte beim Auftreten der folgenden Fehlermeldung geprüft werden:
+In seltenen Fällen bricht die Kommunikation zum DHL Webservice ab, _nachdem_ das Versandetikett im Geschäftskundenportal bereits erzeugt wurde. Dies sollte geprüft werden, wenn folgende Fehlermeldung auftritt:
 
-> No response received from web service. If a label was created in the DHL Business Customer Portal, please cancel it and try again.
+```
+No response received from web service. If a label was created in the DHL Business Customer Portal, please cancel it and try again.
+```
 
-Melden Sie sich im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/) an und stornieren Sie dort das Versandetikett,
-falls es für die betroffene Bestellung vorliegt. Buchen Sie das Label anschließend wie gewohnt erneut,
-um das PDF-Dokument und die Tracking-Historie in Ihrer Magento-Installation zur Verfügung zu haben.
+Melden Sie sich im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/) an und stornieren Sie dort das Versandetikett, falls es für die betroffene Bestellung vorliegt. Buchen Sie das Label anschließend wie gewohnt erneut, um das PDF-Dokument und die Tracking-Historie in Ihrer Magento-Installation zur Verfügung zu haben.
 
 ### Log-Dateien prüfen
 
@@ -622,8 +586,10 @@ Die Post & DHL Shipping-Erweiterung kann so konfiguriert werden, dass die Webser
 ```
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Allgemeine Einstellungen → Protokollierung
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Allgemeine Einstellungen → Protokollierungsstufe
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierung
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Returns → Allgemeine Einstellungen → Protokollierungsstufe
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Retouren → Allgemeine Einstellungen → Protokollierung
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Retouren → Allgemeine Einstellungen → Protokollierungsstufe
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Deutsche Post Internetmarke → Allgemeine Einstellungen → Protokollierung
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Deutsche Post Internetmarke → Allgemeine Einstellungen → Protokollierungsstufe
 ```
 
 Die *Protokollierungsstufe* filtert die Meldungen je nach Schweregrad:
@@ -635,6 +601,7 @@ Die *Protokollierungsstufe* filtert die Meldungen je nach Schweregrad:
 Die Log-Dateien liegen im Magento Log-Verzeichnis:
 * `var/log/dhl_paket.log`
 * `var/log/dhl_paket_returns.log`
+* `var/log/deutschepost_internetmarke.log`
 
 ### Fehler beheben
 
@@ -652,7 +619,7 @@ Stellen Sie in der **Modulkonfiguration** sicher, dass die DHL Geschäftskundend
 | 22222222225302    | 2222222222 | 53 (V53WPAK) | 02              |
 | 22222222220703    | 2222222222 | 07 (V07PAK)  | 03              |
 
-Die **Empfängeradresse** des Käufers kann im Abschnitt *Adressinformationen* der Bestellung bearbeitet werden. Durch Bearbeiten der Adresse wird ein Mechanismus ausgelöst, mit dem die Straßenadresse in separate Felder für Straßenname, Hausnummer und Adresszusatz aufgeteilt wird. Wenn dieser Mechanismus fehlschlägt oder nicht zum gewünschten Ergebnis führt, kann die geteilte Adresse manuell nachbearbeitet werden.
+Die **Empfängeradresse** des Käufers kann im Abschnitt *Adressinformationen* der Bestellung bearbeitet werden. Durch Bearbeiten der Adresse wird ein Mechanismus ausgelöst, mit dem die Straße in separate Felder für Straßenname, Hausnummer und Adresszusatz aufgeteilt wird. Wenn dieser Mechanismus fehlschlägt oder nicht zum gewünschten Ergebnis führt, kann die geteilte Adresse manuell nachbearbeitet werden.
 
 ![de__address_edit](uploads/0f114519790decccf88065410ba0a9b9/de__address_edit.png)
 
@@ -662,14 +629,12 @@ Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeabl
 
 ## Deutsche Post Direkt
 
-DHL Paket kann Sie als Versandhändler in Deutschland bei Ihrer Aufgabe der Erhaltung der Adressdatenqualität in Ihrem System unterstützen.
-Die Deutsche Post Direkt GmbH, eine 100%ige Konzerntochter, bietet hierzu interessante versandnahe Zusatzservices an:
+DHL Paket kann Sie als Versandhändler in Deutschland bei Ihrer Aufgabe der Erhaltung der Adressdatenqualität in Ihrem System unterstützen. Die Deutsche Post Direkt GmbH, eine 100%ige Konzerntochter, bietet hierzu interessante versandnahe Zusatzservices an:
 
 - **Datafactory AUTOCOMPLETE** bietet Kunden im Shop-Frontend eine automatische Vervollständigung für Rechnungs- und Lieferadressen in Deutschland.
 - **ADDRESSFACTORY** ermöglicht Ihnen die automatische Analyse und Korrektur von Versandadressen in Ihrem Shopsystem.
 
-Beide Services können optional, einzeln oder in Kombination genutzt werden.
-Sie können die entsprechenden Module selektiv einzeln installieren und nutzen oder diese ggf. auch von der Installation durch das Metapackage ausschließen.
+Beide Services können optional, einzeln oder in Kombination genutzt werden. Sie können die entsprechenden Module selektiv einzeln installieren und nutzen oder diese ggf. auch von der Installation durch das Metapackage ausschließen.
 
 Das Metapackage `dhl/shipping-m2` bringt die Module `PostDirekt_Autocomplete` und `PostDirekt_Addressfactory` als ergänzenden Module für die Nutzung der Services der Deutschen Post Direkt mit.
 
