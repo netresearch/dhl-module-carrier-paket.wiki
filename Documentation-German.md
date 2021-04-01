@@ -8,6 +8,8 @@ Mit der Extension Post & DHL Shipping für Magento 2 können Händler, die aus D
 
 Die Post & DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-m2` vom [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
 
+Es wird empfohlen, das ergänzende Modul [`netresearch/module-shipping-inventory`](https://packagist.org/packages/netresearch/module-shipping-inventory) zu installieren, falls die Anpassung des Multi-Source-Lagerbestands (Magento Inventory, MSI) während der Erstellung von Sendungen und Versandetiketten nicht korrekt funktioniert.
+
 ### Migration von DHL Shipping Version 1
 
 Wenn Sie DHL Shipping auf Version 2 aktualisieren, dann werden die wesentlichen Daten automatisch übernommen:
