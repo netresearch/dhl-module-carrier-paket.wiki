@@ -122,10 +122,10 @@ DHL Parcel Germany offers to collect payment on parcel delivery (Cash on Deliver
 
 #### Set up bank account
 
-In the DHL Business Customer Portal, go to:
+In the DHL Business Customer Portal, navigate to:
 
 ```
-Ship → Administration → Cash on delivery settings
+Parcel & goods → Ship → Settings → Cash on delivery
 ```
 
 ![en__cod_bank_account](uploads/ca113d05bc5bc8634725254471ea0db2/en__cod_bank_account.png)

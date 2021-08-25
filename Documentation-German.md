@@ -122,7 +122,7 @@ DHL Paket bietet die Zustellung von Paketsendungen per Nachnahme (Cash on Delive
 Gehen Sie im DHL Geschäftskundenportal in den Abschnitt:
 
 ```
-Versenden → Administration → Nachnahmeeinstellungen
+Paket & Waren → Versenden → Einstellungen → Nachnahme
 ```
 
 ![de__cod_bank_account](uploads/a1b91b7458fc3be478ef501f91534d36/de__cod_bank_account.png)
