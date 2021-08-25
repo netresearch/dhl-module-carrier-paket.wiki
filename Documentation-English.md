@@ -266,6 +266,20 @@ The sender's _Customs Reference Numbers_ can be configured per destination count
 
 ![en__shipmentdefaults_customsrefno](uploads/d923abf3e7c49e30d74617457fbb35ee/en__shipmentdefaults_customsrefno.png)
 
+### How to print a logo on shipping labels
+
+The DHL Business Customer Portal allows to manage address book entries for reuse.
+
+![en__dhl_sender_address_book_menu_item](uploads/eccf5fa5f55b63395dd8e95aaace4d19/en__dhl_sender_address_book_menu_item.png)
+
+A logo image can be uploaded to address book entries to be printed on the shipping label. In order to use one of the address book entries instead of the Magento shipping origin, set the entry's sender reference in the module configuration:
+
+```
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Sender Address Book Reference
+```
+
+> Note that this feature can only be used in production because the merchant address book cannot be accessed in sandbox mode.
+
 ### How to access shipping labels
 
 Shipping label PDFs can be accessed either individually per shipment or combined for multiple shipments (mass-action).
