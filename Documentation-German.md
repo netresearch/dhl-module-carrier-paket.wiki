@@ -262,6 +262,20 @@ Die _Kennummer für Zollzwecke_ des Absenders kann je Zielland konfiguriert werd
 
 ![de__shipmentdefaults_customsrefno](uploads/2f181b9a35b0c4918641fac135765ddb/de__shipmentdefaults_customsrefno.png)
 
+### Aufdruck eines Logos auf das Versandlabel
+
+Im DHL Geschäftskundenportal ist es möglich, wiederverwendbare Adressbucheinträge zu verwalten.
+
+![de__dhl_sender_address_book_menu_item](uploads/96aae9aa6dfb9b72502eefb25341b085/de__dhl_sender_address_book_menu_item.png)
+
+An einem Adressbucheintrag kann ein Logo hinterlegt werden, das auf den Paketaufkleber aufgedruckt wird. Um anstelle des in Magento hinterlegten Versandursprungs eine Absenderadresse aus dem DHL-Adressbuch zu verwenden, hinterlegen Sie die "Absenderreferenz" des gewünschten Eintrags in der Magento Modulkonfiguration: 
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Absenderreferenz im DHL-Adressbuch
+```
+
+> Beachten Sie, dass diese Funktionalität nur produktiv genutzt werden kann, da das persönliche Adressbuch im Sandbox-Modus nicht zur Verfügung steht.
+
 ### Zugriff auf Versandlabel
 
 Auf die Versandlabel-PDFs kann einzeln oder gesammelt für mehrere Lieferungen zugegriffen werden (Massenaktion).
