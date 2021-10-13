@@ -517,17 +517,39 @@ Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel German
 
 The return shipment label will be available as additional page in the label PDF and can be [printed](#how-to-access-shipping-labels) and enclosed in the parcel.
 
-#### On-demand returns
+#### On-demand returns in the admin panel
 
-A return shipment label can be created on-demand by merchants or consumers after a shipment was created. This option integrates with the native RMA feature on Magento Commerce (formerly Enterprise Edition) but is also available on Magento Open Source (formerly Community Edition). The difference between both platforms is that Magento Commerce allows to authorize a return first, while on Magento Open Source the consumer can create a return shipment label anytime with no prior authorization. An on-demand return shipment label can be created with DHL Parcel Germany no matter which carrier delivered the original parcel.
+A return shipment label can be created on demand by merchants after a shipment was created. This option integrates with the native RMA feature on Magento Commerce (formerly Enterprise Edition) but is also available on Magento Open Source (formerly Community Edition). The difference between both platforms is that Magento Commerce requires to authorize a return first, while on Magento Open Source, a return shipment label can be created anytime with no prior authorization. An on-demand return shipment label can be created with DHL Parcel Germany no matter which carrier delivered the original parcel.
 
-Both platform editions require the *DHL Parcel Germany Returns* feature to be enabled and account credentials to be configured:
+To enable on-demand returns, configure the *DHL Parcel Germany Returns* account credentials:
 
 ```
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns
 ```
 
-In Magento Open Source, return shipment labels can be created from the order view page in the customer account.
+On Magento Commerce, refer to the [Magento Commerce RMA user documentation](https://docs.magento.com/user-guide/sales/returns.html) for more information about the native RMA process.
+
+On Magento Open Source, navigate to an order in the admin panel and click the _Create Returns_ button in the main actions toolbar. Confirm the sender address and select the items to return, then submit the form.
+
+The new shipment with its labels can be accessed in the _Return Shipments_ tab on the order details page.
+
+![en__return_shipments_grid](uploads/e8492679a8dcfa862774604725fe4198/en__return_shipments_grid.png)
+
+#### On-demand returns in the storefront
+
+On Magento Commerce, a return shipment label can be created on demand by consumers with the native RMA feature. 
+
+```
+Stores → Configuration → Sales → Sales → RMA Settings → Enable RMA on Storefront: Yes
+```
+
+If the native RMA feature is not enabled on storefront – or not available on Magento Open Source – then the leaner custom workflow can be enabled in the module configuration:
+
+```
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns → General Settings → Enabled
+```
+
+This allows the consumer to create return shipment labels from the order details page in the customer account.
 
 ```
 My Account → My Orders → View Order → Create Return Label
@@ -540,13 +562,7 @@ A form opens to review the sender address and select items to return. On form su
 
 ![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
-The same process is available to consumers on Magento Commerce if the native RMA feature is disabled for store frontend.
-
-```
-Stores → Configuration → Sales → Sales → RMA Settings → Enable RMA on Storefront: No
-```
-
-Otherwise, if enabled, the native RMA process requires consumers to request a return which can then be authorized or declined by the merchant. Refer to the [Magento Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html) for more information about the native RMA process.
+The new return shipment can also be accessed in the _Return Shipments_ tab on the order details page in admin panel.
 
 ## Data privacy
 

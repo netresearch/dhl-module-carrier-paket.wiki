@@ -491,13 +491,13 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
     * `amount`: Steuerbetrag für Serviceaufschlag in Währung des Shops
     * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung
 
-### Nutzung von Retouren
+### Erstellung von Retouren
 
 Mit der Extension können Retourenlabel entweder zusammen mit dem regulären Versandetikett oder nachträglich auf Anfrage erstellt werden.
 
 > Um die Retourenfunktion nutzen zu können, muss der DHL Geschäftskundenvertrag die Funktion *Retouren* sowie eine Abrechnungsnummer für das Produkt *Retoure* enthalten.
 
-#### Beilegeretoure (für Händler)
+#### Beilegeretoure
 
 Ein Retourenlabel kann durch den Händler zusammen mit dem regulären Versandlabel angefordert werden. Dies kann pro Sendung im Packaging-Popup oder standardmäßig über die Modulkonfiguration erreicht werden.
 
@@ -515,36 +515,52 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Pake
 
 Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruckt](#zugriff-auf-versandlabel) und beim Versand ins Paket gelegt werden.
 
-#### Online-Retoure (für Händler und Käufer)
+#### Online-Retoure im Händlerbereich
 
-Ein Retourenlabel kann nachträglich von Händlern oder Käufern erstellt werden, wenn eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento Commerce (ehemals Enterprise Edition) integrieren, ist aber auch in Magento Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento Commerce die vorige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit der Extension kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur die Hinsendung geliefert hat.
+Ein Retourenlabel kann nachträglich von Händlern abgerufen werden, wenn eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento Commerce (ehemals Enterprise Edition) integrieren, ist aber auch in Magento Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento Commerce die vorherige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit der Extension kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur die Hinsendung geliefert hat.
 
-Für beide Plattform-Editionen muss die Funktion *DHL Paket Retoure* aktiviert werden und die Logindaten müssen konfiguriert sein:
+Um Online-Retoure zu aktivieren, müssen die Login-Daten für *DHL Paket Retoure* konfiguriert sein:
 
 ```
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Retoure
 ```
 
-In Magento Open Source können Retourenlabel in der Bestellansicht im Kundenkonto erstellt werden.
+Um Retourenlabels auf Magento Commerce zu erzeugen, folgen Sie der [Magento Commerce RMA user documentation](https://docs.magento.com/user-guide/sales/returns.html).
+
+Um Retourenlabels auf Magento Open Source zu erzeugen, öffnen Sie eine Bestellung im Händlerbereich und betätigen Sie die Schaltfläche _Rücksendung erzeugen_ in der Aktionsleiste. Bestätigen Sie die Absenderadresse und wählen Sie die zu retournierenden Artikel. Übermitteln Sie abschließend das Formular.
+
+Die neue Rücksendung mit erzeugten Retourenlabels finden Sie im Reiter _Rücksendungen_.
+
+![de__return_shipments_grid](uploads/2b7c552bd7c67de828bbcb8bd9dbc6a8/de__return_shipments_grid.png)
+
+#### Online-Retoure im Kundenbereich
+
+In Magento Commerce können Retourenlabels durch den Kunden mittels des nativen RMA-Prozesses erstellt werden.
 
 ```
-Mein Konto → Meine Bestellungen → Bestellung ansehen → Retourenlabel erstellen
-Bestellungen und Retouren → Bestelldaten absenden → Retourenlabel erstellen
+Stores → Konfiguration → Verkäufe → Verkäufe → RMA Einstellungen → RMA in Storefront aktivieren: Ja
+```
+
+Wenn die native Funktionalität nicht aktiviert ist – oder auf Magento Open Source nicht verfügbar ist – dann kann der vereinfachte Ablauf in der Modulkonfiguration aktiviert werden:
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Retouren → Allgemeine Einstellungen → Aktiviert
+```
+
+Somit können Kunden Retourenlabels in der Bestellansicht im Kundenkonto erstellen.
+
+```
+Mein Konto → Meine Bestellungen → Bestellung ansehen → Rücksendeetikett erstellen
+Bestellungen und Retouren → Bestelldaten absenden → Rücksendeetikett erstellen
 ```
 
 ![de__ondemand_return_button_guest](uploads/8b1bf38833fba5c3c9ea874105b57763/de__ondemand_return_button_guest.png)
 
-Es erscheint ein Formular, in dem die Absenderadresse überprüft und diejenigen Artikel auswählt werden können, die retourniert werden sollen. Beim Absenden des Formulars wird eine neue Seite mit dem Retourenlabel-PDF und (bei Versand im Inland) einem QR-Code-Bild geöffnet. Das QR-Code-Bild kann verwendet werden, um das Retourenlabel bei der Übergabe der Retoure von einem Paketboten oder einer Abgabestelle (z. B. einer Postfiliale) drucken zu lassen.
+Es erscheint ein Formular, in dem die Absenderadresse überprüft und diejenigen Artikel ausgewählt werden können, die retourniert werden sollen. Beim Absenden des Formulars wird eine neue Seite mit dem Retourenlabel-PDF und (bei Versand im Inland) einem QR-Code-Bild geöffnet. Das QR-Code-Bild kann verwendet werden, um das Retourenlabel durch den Paketboten oder die Abgabestelle (z. B. eine Postfiliale) bei Einlieferung drucken zu lassen.
 
 ![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
-Der gleiche Ablauf steht Kunden in Magento Commerce zur Verfügung, wenn die native RMA-Funktion für das Store-Frontend deaktiviert ist.
-
-```
-Stores → Konfiguration → Verkäufe → Verkäufe → RMA Einstellungen → RMA in Storefront aktivieren: Nein
-```
-
-Wenn hingegen der native RMA-Prozess aktiviert ist, muss der Käufer die Retoure zunächst anfragen, welche dann vom Händler genehmigt oder abgelehnt werden kann. Lesen Sie die dazu die [Magento Commerce RMA user documentation](https://docs.magento.com/m2/ee/user_guide/sales/returns.html).
+Die auf diesem Weg erzeugte Rücksendung kann auch im Händlerbereich im Reiter _Rücksendungen_ einer Bestellung eingesehen werden.
 
 ## Datenschutz
 
