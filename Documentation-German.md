@@ -398,17 +398,46 @@ Bestellungen und Retouren → Lieferungen → [Tracking-Nummer]
 
 Wenn Trackinginformationen verfügbar sind, wird die Tracking-Historie im Popup angezeigt. Andernfalls (z. B. wenn das Versandetikett erstellt, aber noch nicht von DHL Paket gescannt / verarbeitet wurde) wird ein externer Link zum DHL Track & Trace-Portal angezeigt.
 
-### Massenverarbeitung von Sendungen (Mass-Action)
+### Massenverarbeitung von Sendungen
 
-Das manuelle Erstellen von Sendungen kann für Händler mit einem hohen Sendungsvolumen zeitaufwändig sein. Um dieses Problem zu lösen, ermöglicht die Extension die Massenverarbeitung von Sendungen, entweder manuell oder vollautomatisch.
+Jede Sendung einzeln zu erstellen kann für Händler mit einem hohen Sendungsvolumen zeitaufwändig sein. Um dieses Problem zu lösen, ermöglicht die Extension die Massenverarbeitung von Sendungen, entweder manuell oder vollautomatisch.
 
 Für beide Varianten müssen Produktattribute und Standardeinstellungen in der Modulkonfiguration (zusätzliche Services, Zolleinstellungen usw.) korrekt festgelegt worden sein. Sendungen, die eine Händlerinteraktion erfordern (z.B. weil das Artikelgewicht nicht im Katalog konfiguriert ist), können nicht über die Massenverarbeitung verarbeitet werden.
 
-Um mehrere bestimmte Bestellungen manuell zu verarbeiten, navigieren Sie zur Bestellliste, wählen Sie die zu verarbeitenden Bestellungen aus und verwenden Sie die Massenaktion _Versandetiketten erzeugen_:
+#### Massenaktion
+
+Um mehrere bestimmte Bestellungen manuell zu verarbeiten,
+
+* navigieren Sie zur Bestellliste,
+* wählen Sie die zu verarbeitenden Bestellungen aus und
+* verwenden Sie die Massenaktion _Versandetiketten erzeugen_.
 
 ![de__orders_grid_mass_create](uploads/931633dba6f0e69fa47405257a0fcb72/de__orders_grid_mass_create.png)
 
+#### Interaktive Massenaktion
+
+Wenn es nicht sinnvoll ist, Versandkarton oder Versandprodukt für alle Bestellungen gleichermaßen zentral in der Modulkonfiguration zu setzen, dann bietet die interaktive Massenaktion einen zusätzlichen Schritt, um diese Einstellungen für jede selektierte Bestellung individuell festzulegen.
+
+Um mehrere bestimmte Bestellungen interaktiv zu verarbeiten,
+
+* aktivieren Sie das Feature in der Modulkonfiguration,
+  ```
+  Stores → Konfiguration → Verkäufe → Versandeinstellungen → Massenverarbeitung → Automatische Erzeugung von Versandetiketten → Interaktive Massenaktion aktivieren
+  ```
+* navigieren Sie zur Bestellliste,
+* wählen Sie die zu verarbeitenden Bestellungen aus und
+* verwenden Sie die Massenaktion _Versandetiketten erzeugen_.
+
+Im Gegensatz zur regulären Massenaktion öffnet sich daraufhin ein Formular, das es ermöglicht, Versandkarton oder Versandprodukt individuell anzupassen.
+
+![de__interactive_mass_action_form](uploads/46132ff890638a73d4d9a789a2e7f53c/de__interactive_mass_action_form.png)
+
+Nach dem Absenden des Formulars wird die Massenverarbeitung mit den gewählten Einstellungen anstelle der zentral konfigurierten Standardwerte ausgeführt.
+
+#### Cron
+
 Um alle wartenden Bestellungen automatisch zu verarbeiten
+
 * [richten Sie Cronjobs ein](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) und
 * konfigurieren Sie die automatische Label-Erstellung unter
   ```

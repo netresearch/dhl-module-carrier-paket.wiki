@@ -400,17 +400,46 @@ The extension enables consumers and merchants to track delivery progress directl
 
 If a tracking history is available, tracking events will be displayed in the popup. Otherwise (e.g. if the shipping label has been created but not yet been scanned/processed by DHL), an external link to the DHL Track & Trace portal will be shown.
 
-### How to batch process shipments (mass-action)
+### How to batch process shipments
 
-Creating shipments manually can be time-consuming for merchants with a high shipment volume. To solve this problem, the extension allows batch processing shipments either manually or fully automated.
+Creating each shipment individually can be time-consuming for merchants with a high shipment volume. To solve this problem, the extension allows to process shipments in a batch, either manually or fully automated.
 
 Both variants require product attributes and module configuration defaults (additional services, customs settings, etc.) to be properly set. Shipments that require merchant interaction (e.g. because item weight is not configured in the catalog) cannot be mass-processed.
 
-To process a list of orders manually, navigate to the order list, select the orders to process, and use the _Create Shipments_ mass action:
+#### Mass action
+
+To process a list of orders in a batch,
+
+* navigate to the order list,
+* select the orders to process,
+* and use the _Create Shipments_ mass action.
 
 ![en__orders_grid_mass_create](uploads/52129a3656f3ad2170e843f3c3a1a02b/en__orders_grid_mass_create.png)
 
-To process all pending orders automatically
+#### Interactive mass action
+
+If configuring packaging or shipping product defaults for all orders alike is not applicable, then the interactive mass action offers an additional confirmation step to select these shipping settings per order.
+
+To interactively process a list of orders in a batch
+
+* enable the feature in the module configuration,
+  ```
+  Stores → Configuration → Sales → Shipping Settings → Batch Processing → Shipping Label Automation → Enable Interactive Mass Action
+  ```
+* navigate to the order list,
+* select the orders to process,
+* and use the _Create Shipments_ mass action.
+
+As opposed to the regular mass action, a form page loads that allows to adjust packaging and shipping product where necessary.
+
+![en__interactive_mass_action_form](uploads/76b23f27deb74d537d78da263194b412/en__interactive_mass_action_form.png)
+
+On form submission, the batch process gets executed with the selected settings instead of the configured defaults.
+
+#### Cron
+
+To process all pending orders automatically with no interaction,
+
 * [set up cron](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) and
 * configure automated shipping label processing via
   ```
