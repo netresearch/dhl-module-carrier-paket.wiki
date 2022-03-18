@@ -96,9 +96,7 @@ Navigate to the _Flat Rate_ shipping method configuration:
 Stores → Configuration → Sales → Shipping Methods → Flat Rate
 ```
 
-The shipping **cost** is subject to your individual contract. Configure the rates according to the method's capabilities. This sets the shipping **price** which will be collected from the customer.
-
-Set the display name to be shown in the checkout. Make sure the method itself (in this example _Flat Rate_) is **not enabled**.
+The shipping **cost** is subject to your individual contract. Configure the rates according to the method's capabilities. This sets the shipping **price** which will be collected from the customer. Make sure the method itself (in this example _Flat Rate_) is **not enabled**.
 
 ![en__flatrate_settings](uploads/1f0e98044039376a72af4a38644fe4bc/en__flatrate_settings.png)
 

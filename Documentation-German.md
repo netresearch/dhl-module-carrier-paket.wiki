@@ -93,9 +93,7 @@ Gehen Sie in die Konfiguration der Versandart _Flat Rate_:
 Stores → Konfiguration → Verkäufe → Versandarten → Flat Rate (Festpreis)
 ```
 
-Die anfallenden *Versandkosten* richten sich nach Ihrem individuellen Vertrag. Den *Versandpreis*, der dem Kunden berechnet wird, konfigurieren Sie je nach Möglichkeit der verwendeten Versandart.
-
-Tragen Sie einen Namen ein, der dem Käufer im Checkout angezeigt werden soll. Stellen Sie sicher, dass die Versandart selbst (in diesem Beispiel _Flat Rate_) **nicht aktiviert** ist.
+Die anfallenden *Versandkosten* richten sich nach Ihrem individuellen Vertrag. Den *Versandpreis*, der dem Kunden berechnet wird, konfigurieren Sie je nach Möglichkeit der verwendeten Versandart. Stellen Sie sicher, dass die Versandart selbst (in diesem Beispiel _Flat Rate_) **nicht aktiviert** ist.
 
 ![de__flatrate_settings](uploads/1fb03d3039d62a3fa47deae1dbcf51cf/de__flatrate_settings.png)
 
