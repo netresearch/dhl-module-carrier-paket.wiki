@@ -589,7 +589,9 @@ Es erscheint ein Formular, in dem die Absenderadresse überprüft und diejenigen
 
 ![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
-Die auf diesem Weg erzeugte Rücksendung kann auch im Händlerbereich im Reiter _Rücksendungen_ einer Bestellung eingesehen werden.
+Falls der Kunde ein Kundenkonto besitzt, dann kann später im Bereich _Meine Rücksendeetiketten_ erneut auf die Dokumente zugegriffen werden.
+
+Im Händlerbereich können die durch den Kunden erzeugten Dokumente im Reiter _Rücksendungen_ einer Bestellung eingesehen werden.
 
 ## Datenschutz
 

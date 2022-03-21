@@ -591,7 +591,9 @@ A form opens to review the sender address and select items to return. On form su
 
 ![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
-The new return shipment can also be accessed in the _Return Shipments_ tab on the order details page in admin panel.
+If the customer registered an account, then they can access the documents again in the _My Return Labels_ section.
+
+In the admin panel, the return shipment documents can be accessed in the _Return Shipments_ tab on the order details page.
 
 ## Data privacy
 
