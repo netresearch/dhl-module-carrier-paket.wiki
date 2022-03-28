@@ -558,8 +558,7 @@ Um Retourenlabels auf Magento Open Source zu erzeugen, öffnen Sie eine Bestellu
 
 Die neue Rücksendung mit erzeugten Retourenlabels finden Sie im Reiter _Rücksendungen_.
 
-![grid]
-(uploads/1ecc6741e70e3da39cd72f0171101487/grid.png)
+![de__return_shipments_grid](uploads/2b7c552bd7c67de828bbcb8bd9dbc6a8/de__return_shipments_grid.png)
 
 
 #### Online-Retoure im Kundenbereich
