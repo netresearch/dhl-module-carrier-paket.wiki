@@ -586,11 +586,29 @@ Bestellungen und Retouren → Bestelldaten absenden → Rücksendeetikett erstel
 
 Es erscheint ein Formular, in dem die Absenderadresse überprüft und diejenigen Artikel ausgewählt werden können, die retourniert werden sollen. Beim Absenden des Formulars wird eine neue Seite mit dem Retourenlabel-PDF und (bei Versand im Inland) einem QR-Code-Bild geöffnet. Das QR-Code-Bild kann verwendet werden, um das Retourenlabel durch den Paketboten oder die Abgabestelle (z. B. eine Postfiliale) bei Einlieferung drucken zu lassen.
 
-![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
+![de__ondemand_return_labels.png](uploads/2b3b42b3e59a1ce6e5e9f21d6fd9dc7c/de__ondemand_return_labels.png)
 
 Falls der Kunde ein Kundenkonto besitzt, dann kann später im Bereich _Meine Rücksendeetiketten_ erneut auf die Dokumente zugegriffen werden.
 
 Im Händlerbereich können die durch den Kunden erzeugten Dokumente im Reiter _Rücksendungen_ einer Bestellung eingesehen werden.
+
+#### Versenden von Retourenlabels via E-Mail
+
+Retourenlabels, egal ob sie im Händlerbereich oder Kundenkonto erstellt worden sind, können dem Kunden via E-Mail zugesendet werden.
+
+Labels für Retouren werden im Reiter _Rücksendungen_ einer Bestellung im Händlerbereich angezeigt. Die Auflisting enthält eine Aktion _Rücksendeetikett senden_, welche die Labels an die E-Mail-Adresse des Kunden verschickt.
+
+Das Standard-Template kann angepasst werden, indem Sie ein eigenes Template unter _Marketing → E-Mail-Vorlagen_ erstellen. Geben Sie dem angepassten Template einen eindeutigen Namen und wählen Sie es in der Modulkonfiguration:
+
+```
+Stores → Konfiguration → Verkäufe → Versandeinstellungen → Sendungsverarbeitung → E-Mail-Template für Retouren
+```
+
+Der Absender der E-Mail wird durch die Einstellung in den Verkaufs-E-Mails bestimmt:
+
+```
+Stores → Konfiguration → Verkäufe → Verkaufs-E-Mails → Versand → Absender Versand-E-Mail
+```
 
 ## Datenschutz
 

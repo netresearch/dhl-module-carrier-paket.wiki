@@ -593,6 +593,24 @@ If the customer registered an account, then they can access the documents again 
 
 In the admin panel, the return shipment documents can be accessed in the _Return Shipments_ tab on the order details page.
 
+#### Send Return Label Emails
+
+Any return shipment documents, whether created in the admin panel or storefront, can be sent to the customer via email.
+
+Labels for return deliveries are listed in the _Return Shipments_ tab on the order details page in the admin panel. The grid features a _Send Return Label_ action that sends the return shipment documents to the customer email address.
+
+The default email template can be replaced by creating a custom template in _Marketing → Email Templates_. Give the template a unique name and configure it in the module configuration:
+
+```
+Stores → Configuration → Sales → Shipping Settings → Parcel Processing → Return Label Email Template
+```
+
+The email sender equals the identity configured in the _Sales Emails_ configuration:
+
+```
+Stores → Configuration → Sales → Sales Emails → Shipment → Shipment Email Sender
+```
+
 ## Data privacy
 
 The extension sends customer data to the DHL web services for shipping fulfillment:
