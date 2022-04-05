@@ -112,7 +112,7 @@ In the _General Settings_ section, enable the shipping method. Note that this on
 
 In the _Checkout Presentation_ group, select the offline shipping method to be used for rates calculation (in this example: _Flat Rate_).
 
-![en__paket_checkout_presentation](uploads/cb4f0a720a53d585d6f79442878b0a66/en__paket_checkout_presentation.png)
+![en__paket_checkout_presentation](uploads/928741e3cd48ad1c019e15b320205578/en__paket_checkout_presentation.png)
 
 ### How to use Cash on Delivery
 
@@ -322,7 +322,7 @@ The _Parcel Announcement_ service transmits the customer's email address to DHL 
 
 The _Delivery Day_ service allows consumers to specify a day for their delivery. This service has extra costs which can be added to the consumer's order amount. If the additional charge is specified, it will be shown up as separate position in the order totals.
 
-![en__service_surcharge](uploads/66e367dfa235f70999430920502ca9d6/en__service_surcharge.png)
+![en__service_surcharge](uploads/59e157e0e9592d73b260dd5583f64017/en__service_surcharge.png)
 
 Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, the consumer's selection can only be disabled completely. It is not possible to alter the selected value (i.e. select another _Delivery Day_).
 
@@ -330,7 +330,7 @@ Value-added services are only available for consumers in checkout. They cannot b
 
 The extension enables consumers to choose a parcel pickup location for delivery. In checkout,an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
 
-![en__parcel_station_search](uploads/08fb496cfc5376417194b45ad69891b2/en__parcel_station_search.png)
+![en__parcel_station_search](uploads/180a6554fe27915f5dd9409e0b63f5e2/en__parcel_station_search.png)
 
 To offer pickup location delivery to consumers, configure a [MapBox API token](https://account.mapbox.com/access-tokens) for OpenStreetMap and enable the service in module configuration:
 
@@ -339,9 +339,9 @@ Stores → Configuration → Sales → Post & DHL Shipping → General Configura
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipping Services in Checkout → Offer Parcel Station Delivery
 ```
 
-DHL Parcel Germany supports two types of pickup locations for shipping label creation: *DHL Packstation* and *DHL Postfiliale* (post office). The *Paketshop* type is not supported and therefore not available on the map.
+DHL Parcel Germany supports the following types of pickup locations for shipping label creation: *DHL Packstation*, *DHL postal outlet* (post office) and *DHL Parcelshop*.
 
-Consumers must provide a *Post number* (DHL user account number) when *Packstation* delivery is selected. For *Postfiliale* (post office) deliveries, an email address is sufficient.
+Consumers must provide a *Post number* (DHL user account number) when *Packstation* delivery is selected. For *DHL postal outlet* (post office) and *DHL Parcelshop* deliveries, an email address is sufficient.
 
 ### How to book additional services for merchants
 
@@ -356,7 +356,7 @@ Besides the value-added services for consumers (available during checkout), the 
 
 When creating a shipping label via the packaging popup, merchants can select which services to book with a shipment:
 
-![en__additional_services](uploads/28c853d436a8aa073273fdfbf3f4d683/en__additional_services.png)
+![en__additional_services](uploads/f68769b344a8420f0d62a9a3b91f6184/en__additional_services.png)
 
 To simplify recurring selection of services, default settings can be configured in module configuration:
 
@@ -369,7 +369,7 @@ Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel German
 
 To display additional services chosen by the customer, add the following to your confirmation email template at the desired position:
 
-`{{layout handle="sales_email_dhl_shipping_services" order_id=$order.entity_id area="frontend"}}` 
+`{{layout handle="sales_email_shipping_services" order_id=$order.entity_id area="frontend"}}` 
 
 ### How to track a shipment
 
@@ -590,6 +590,8 @@ A form opens to review the sender address and select items to return. On form su
 ![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
 
 If the customer registered an account, then they can access the documents again in the _My Return Labels_ section.
+
+![en__ondemand_my_return_labels_section](uploads/9d805f8e208373516857e4d5a0d79ba4/en__ondemand_my_return_labels_section.png)
 
 In the admin panel, the return shipment documents can be accessed in the _Return Shipments_ tab on the order details page.
 

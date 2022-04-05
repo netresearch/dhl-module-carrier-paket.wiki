@@ -109,7 +109,7 @@ Aktivieren Sie im Abschnitt _Allgemeine Einstellungen_ die Versandart. Beachten 
 
 Wählen Sie im Abschnitt _Checkout-Darstellung_ die Offline-Versandart aus, die für die Kostenberechnung verwendet werden soll (in diesem Beispiel _Flat Rate_).
 
-![de__paket_checkout_presentation](uploads/76e77c593daae64fde12fe21e288da6f/de__paket_checkout_presentation.png)
+![de__paket_checkout_presentation](uploads/1f381d1ddf8b6f8d4e92643a993d540a/de__paket_checkout_presentation.png)
 
 ### Nutzung von Nachnahme (Cash on Delivery, CoD)
 
@@ -318,7 +318,7 @@ Der Service _Paketankündigung_ überträgt die E-Mail-Adresse des Käufers an D
 
 Mit dem Dienst _Liefertag_ können Käufer einen Tag für die Zustellung angeben. Dieser Service ist mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
 
-![de__service_surcharge](uploads/9a5b3710f6ff610696e39f0d10472f68/de__service_surcharge.png)
+![de__service_surcharge](uploads/a25d0a3f05fb12a988a57128d6825030/de__service_surcharge.png)
 
 Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Liefertag auszuwählen).
 
@@ -326,7 +326,7 @@ Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht b
 
 Mit der Extension können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
 
-![de__parcel_station_search](uploads/acc2492bc3891075256ff46af67c4dff/de__parcel_station_search.png)
+![de__parcel_station_search](uploads/664e7c842462b4acf434d29e41914b9d/de__parcel_station_search.png)
 
 Konfigurieren Sie dazu ein [MapBox-API-Token](https://account.mapbox.com/access-tokens) für OpenStreetMap und aktivieren Sie den Dienst in der Modulkonfiguration:
 
@@ -335,9 +335,9 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemei
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL-Paket → Zusätzliche Versandservices im Checkout → Lieferung an Paketstation anbieten
 ```
 
-DHL Paket unterstützt zwei Arten von Abholorten für die Erstellung von Versandlabeln: *DHL Packstation* und *DHL Postfiliale*. Der Typ *Paketshop* wird nicht unterstützt und ist daher auf der Karte nicht verfügbar.
+DHL Paket unterstützt folgende Arten von Abholorten für die Erstellung von Versandlabeln: *DHL Packstation*, *DHL Postfiliale* und *DHL Paketshop*.
 
-Verbraucher müssen eine *Post-Nummer* angeben, wenn *Packstation*-Lieferung ausgewählt ist. Für *Postfiliale*-Lieferungen ist eine E-Mail-Adresse ausreichend.
+Verbraucher müssen eine *Post-Nummer* angeben, wenn *Packstation*-Lieferung ausgewählt ist. Für Lieferungen an *Postfiliale* und *DHL Paketshop* ist eine E-Mail-Adresse ausreichend.
 
 ### Buchen weiterer Services (für Händler)
 
@@ -352,7 +352,7 @@ Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DH
 
 Beim Erstellen eines Versandlabels über das Packaging-Popup können Händler die gewünschten Services wählen:
 
-![de__additional_services](uploads/596cc5548124645dd319921c48d312c1/de__additional_services.png)
+![de__additional_services](uploads/cb320e352707d0086e597d1802712820/de__additional_services.png)
 
 Um die wiederholte Service-Auswahl zu vereinfachen können Standardeinstellungen in der Modulkonfiguration gesetzt werden:
 
@@ -366,7 +366,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Pake
 Möchten Sie die vom Kunden in Checkout gewählten Zusatzservices in Transaktions-E-Mails aufführen, geben Sie Folgendes in Ihren E-Mail Templates an der gewünschten Stelle an:
 
 ```
-{{layout handle="sales_email_dhl_shipping_services" order_id=$order.entity_id area="frontend"}}
+{{layout handle="sales_email_shipping_services" order_id=$order.entity_id area="frontend"}}
 ```
 
 ### Sendungsverfolgung (Tracking)
@@ -589,6 +589,8 @@ Es erscheint ein Formular, in dem die Absenderadresse überprüft und diejenigen
 ![de__ondemand_return_labels.png](uploads/2b3b42b3e59a1ce6e5e9f21d6fd9dc7c/de__ondemand_return_labels.png)
 
 Falls der Kunde ein Kundenkonto besitzt, dann kann später im Bereich _Meine Rücksendeetiketten_ erneut auf die Dokumente zugegriffen werden.
+
+![de__ondemand_my_return_labels_section](uploads/1334cd6f29365eedbf54eb8234a34319/de__ondemand_my_return_labels_section.png)
 
 Im Händlerbereich können die durch den Kunden erzeugten Dokumente im Reiter _Rücksendungen_ einer Bestellung eingesehen werden.
 
