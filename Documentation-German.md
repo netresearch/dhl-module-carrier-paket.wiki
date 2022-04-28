@@ -306,6 +306,18 @@ Verkäufe → Bestellungen
 
 Beachten Sie bitte, dass hiermit nur Versandlabels geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
+### Versandlabel per E-Mail versenden
+
+Um Versandlabel extern weiterzuverarbeiten, können sie an eine in der Modulkonfiguration hinterlegte E-Mail-Adresse gesendet werden.
+
+```
+Stores → Konfiguration → Verkäufe → Versandeinstellungen → Sendungsverarbeitung → Label-E-Mail
+```
+
+![de__shipping_label_email](uploads/4d216c2b8937bb36052dc80aa3f8f787/de__shipping_label_email.png)
+
+Wenn die Funktionalität aktiviert ist und ein Versandlabel aktualisiert oder hinzugefügt wird, dann wird eine E-Mail mit Label im Anhang versendet. Dies kann z.B. für E-Mail Printing nützlich sein.
+
 ### DHL-Zusatzservices anbieten (für Käufer)
 
 DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der Extension können Händler dem Käufer diese Dienste über die Modulkonfiguration anbieten:
