@@ -320,7 +320,7 @@ Stores → Configuration → Sales → Shipping Settings → Parcel Processing �
 
 ![en__shipping_label_email](uploads/23b51e7ed4d71ffc2087765d0fc3d8c6/en__shipping_label_email.png)
 
-If the feature is enabled and a shipping label gets updated or added, then an email with the label attached gets sent. This can be useful for e.g. email printing.
+If the feature is enabled and a shipping label gets updated or added, then an email with the label attached is sent. This can be useful for e.g. email printing.
 
 ### How to offer value-added services for recipients
 
