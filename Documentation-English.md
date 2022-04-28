@@ -310,6 +310,18 @@ Sales → Orders
 
 Please note that only shipping labels which are already stored in the shop system can be accessed.
 
+### How to e-mail shipping labels
+
+In order to process shipping labels externally, they can be sent to an email address specified in the module configuration.
+
+```
+Stores → Configuration → Sales → Shipping Settings → Parcel Processing → Shipping Label Email
+```
+
+![en__shipping_label_email](uploads/23b51e7ed4d71ffc2087765d0fc3d8c6/en__shipping_label_email.png)
+
+If the feature is enabled and a shipping label gets updated or added, then an email with the label attached gets sent. This can be useful for e.g. email printing.
+
 ### How to offer value-added services for recipients
 
 DHL Parcel Germany offers value-added services to parcel recipients ("Wunschpaket"). The extension enables merchants to offer these services to the consumer via the module configuration:
