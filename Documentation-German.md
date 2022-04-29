@@ -105,7 +105,7 @@ Navigieren Sie in die Konfiguration der Versandart _DHL Paket_:
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket
 ```
 
-Aktivieren Sie im Abschnitt _Allgemeine Einstellungen_ die Versandart. Beachten Sie, dass dies nur die Verfügbarkeit der Versandart im Checkout steuert. Funktionen, die nach der Auftragserteilung erfolgen (z.B. Versandabwicklung, Sendungsverfolgung/Tracking), sind unabhängig von dieser Einstellung verfügbar.
+Aktivieren Sie die Extension im Abschnitt _Allgemeine Einstellungen → Aktiviert_.
 
 Wählen Sie im Abschnitt _Checkout-Darstellung_ die Offline-Versandart aus, die für die Kostenberechnung verwendet werden soll (in diesem Beispiel _Flat Rate_).
 
