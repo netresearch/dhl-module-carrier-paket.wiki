@@ -108,7 +108,7 @@ Navigate to the _DHL Parcel Germany_ shipping method configuration.
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany
 ```
 
-In the _General Settings_ section, enable the shipping method. Note that this only controls the shipping method availability in the checkout. Features succeeding order placement (e.g. shipment processing, tracking history) are available regardless of this setting.
+Activate the extension in the section _General Settings → Enabled_.
 
 In the _Checkout Presentation_ group, select the offline shipping method to be used for rates calculation (in this example: _Flat Rate_).
 
