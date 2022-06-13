@@ -414,6 +414,12 @@ Jede Sendung einzeln zu erstellen kann für Händler mit einem hohen Sendungsvol
 
 Für beide Varianten müssen Produktattribute und Standardeinstellungen in der Modulkonfiguration (zusätzliche Services, Zolleinstellungen usw.) korrekt festgelegt worden sein. Sendungen, die eine Händlerinteraktion erfordern (z.B. weil das Artikelgewicht nicht im Katalog konfiguriert ist), können nicht über die Massenverarbeitung verarbeitet werden.
 
+Beachten Sie dazu bitte auch die folgenden Einstellungen:
+
+```
+Stores → Konfiguration → Verkäufe → Versandeinstellungen → Massenverarbeitung → Automatische Erzeugung von Versandetiketten
+```
+
 #### Massenaktion
 
 Um mehrere bestimmte Bestellungen manuell zu verarbeiten,
