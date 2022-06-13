@@ -632,6 +632,8 @@ Stores → Konfiguration → Verkäufe → Verkaufs-E-Mails → Versand → Abse
 
 ## Datenschutz
 
+### Datenübertragung an DHL
+
 Die Post & DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an die DHL-Webservices:
 
 * Um verfügbare Zusatzservices im Checkout zu ermitteln, wird die **Postleitzahl** des Käufers an die DHL Parcel Management API gesendet.
@@ -642,6 +644,8 @@ Die Post & DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versa
 * Wenn der Service *Nachbarschaftszustellung* ausgewählt wurde, wird die **Adresse des Nachbarn** an die DHL Business Customer Shipping API gesendet, damit der Paketbote das Paket dorthin liefert.
 * Um ein Retourenlabel zu buchen, wird die **Empfängeradresse** des Käufers an die DHL Retouren API gesendet.
 
+### Speicherung in Datenbank
+
 Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgende Kundendaten in den genannten Datenbank-Tabellen:
 
 * `nrshipping_recipient_street`: Das `sales_order_address.street` Feld, aufgeteilt in Straßenname, Hausnummer, Adresszusatz
@@ -649,7 +653,13 @@ Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgen
     * die Postnummer des Käufers bei Lieferung an einen Abholort
     * die Adresse des Nachbarn bei Nutzung der Nachbarschaftszustellung
 
+### Speicherung in Logdateien
+
 Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien im Magento-Logverzeichnis ebenfalls die oben genannten Daten enthalten. Die Protokollierung sollte nur zur Fehlerbehebung aktiviert sein, und die Log sollten regelmäßig gelöscht werden.
+
+### Cookies und Local Storage
+
+Die Extension speichert einen Eintrag mit dem Namen `nrshipping_data_storage` im Local Storage des Browsers. Dieser dient dazu, die gewählten DHL-Zusatzservices (z.B. Wunschzeit) während des Checkout-Vorgangs zwischenzuspeichern. Die Extension setzt explizit keine Cookies im Browser.
 
 ## Fehlerbehebung
 
