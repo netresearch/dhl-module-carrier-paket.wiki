@@ -633,6 +633,8 @@ Stores → Configuration → Sales → Sales Emails → Shipment → Shipment Em
 
 ## Data privacy
 
+### Data transmission to DHL
+
 The extension sends customer data to the DHL web services for shipping fulfillment:
 
 * In order to determine possible value-added services in checkout, the consumer's **postal code** is sent to the DHL Parcel Management API.
@@ -643,6 +645,8 @@ The extension sends customer data to the DHL web services for shipping fulfillme
 * If the *Neighbor Delivery* service was chosen, the **neighbor's address** is sent to the DHL Business Customer Shipping API to have the courier deliver the parcel to an alternate location.
 * In order to book a return shipment label, the consumer's **shipping address** is sent to the DHL Returns API.
 
+### Storage in database
+
 In addition to the Magento database schema, the extension stores consumer data in the following database tables:
 
 * `nrshipping_recipient_street`: The `sales_order_address.street` field, split into parts (street name, street number, address addition)
@@ -650,7 +654,13 @@ In addition to the Magento database schema, the extension stores consumer data i
     * the consumer's "Postnumber" in case of pickup location delivery or
     * the neighbor's address in case of neighbor delivery.
 
+### Storage in log files
+
 If logging has been enabled, the DHL log files in the Magento log directory may also contain the aforementioned data. Logging should be enabled for troubleshooting only, and the log files should be cleared regularly.
+
+### Cookies and Local Storage
+
+The extension saves an entry named `nrshipping_data_storage` in the Local Storage of the browser. This is used to save the selected value-added DHL services (e.g. delivery day) during the checkout process. The extension explicitly does not set cookies in the browser.
 
 ## Troubleshooting
 
