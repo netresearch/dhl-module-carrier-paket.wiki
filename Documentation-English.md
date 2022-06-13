@@ -416,6 +416,12 @@ Creating each shipment individually can be time-consuming for merchants with a h
 
 Both variants require product attributes and module configuration defaults (additional services, customs settings, etc.) to be properly set. Shipments that require merchant interaction (e.g. because item weight is not configured in the catalog) cannot be mass-processed.
 
+Please note the following configuration:
+
+```
+Stores → Configuration → Sales → Shipping Settings → Batch Processing → Shipping Label Automation
+```
+
 #### Mass action
 
 To process a list of orders in a batch,
