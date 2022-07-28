@@ -260,6 +260,8 @@ Die _Kennummer für Zollzwecke_ des Absenders kann je Zielland konfiguriert werd
 
 ![de__shipmentdefaults_customsrefno](uploads/2f181b9a35b0c4918641fac135765ddb/de__shipmentdefaults_customsrefno.png)
 
+Sollten Sie anfallende Steuern und Abgaben bereits im Checkout vom Kunden erhoben haben, dann wählen Sie den Service _Postal Delivery Duty Paid_ (PDDP) um sicherzustellen, dass der Versender anstelle des Empfängers die Abgaben abführt.
+
 ### Aufdruck eines Logos auf das Versandlabel
 
 Im DHL Geschäftskundenportal ist es möglich, wiederverwendbare Adressbucheinträge zu verwalten.
@@ -358,6 +360,8 @@ Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DH
 * Adress-Validierung (Leitkodierung)
 * Alterssichtprüfung
 * Beilege-Retoure
+* Bevorzugter Transport
+* Übernahme der Einfuhrabgaben (PDDP)
 * Zusatzversicherung
 * Sperrgut
 * Filialrouting

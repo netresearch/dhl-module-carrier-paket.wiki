@@ -264,6 +264,8 @@ The sender's _Customs Reference Numbers_ can be configured per destination count
 
 ![en__shipmentdefaults_customsrefno](uploads/d923abf3e7c49e30d74617457fbb35ee/en__shipmentdefaults_customsrefno.png)
 
+If customs duties and taxes were collected from the consumer during checkout, then select the PDDP service to announce that the sender handles import duties instead of the consignee.
+
 ### How to print a logo on shipping labels
 
 The DHL Business Customer Portal allows to manage address book entries for reuse.
@@ -362,6 +364,8 @@ Besides the value-added services for consumers (available during checkout), the 
 * Routing validation (print only if codeable)
 * Visual check of age
 * Return shipment
+* Priority Shipping
+* Postal delivery duty paid (PDDP)
 * Additional insurance
 * Bulky goods
 * Retail outlet routing
