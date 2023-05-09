@@ -330,9 +330,13 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL-Pake
 
 Der Service _Paketankündigung_ überträgt die E-Mail-Adresse des Käufers an DHL, um Benachrichtigungen über den Lieferfortschritt zu ermöglichen. Mit den Services _Ablageort_ und _Nachbarschaftszustellung_ können Käufer einen alternativen Zustellort für ihre Lieferung angeben.
 
+Der Service _Keine Nachbarschaftszustellung_ hingegen ermöglicht Ihren Kunden eine diskrete Zustellung von sensiblen Sendungsinhalten, indem eine Ersatzzustellung beim Nachbarn ausgeschlossen wird.
+
 Mit dem Dienst _Liefertag_ können Käufer einen Tag für die Zustellung angeben. Dieser Service ist mit zusätzlichen Kosten verbunden, die zum Bestellbetrag des Käufers hinzugefügt werden können. Wenn zusätzliche Gebühren angegeben werden, werden diese als separate Position in der Bestellung angezeigt.
 
 ![de__service_surcharge](uploads/a25d0a3f05fb12a988a57128d6825030/de__service_surcharge.png)
+
+Einige internationale Ziele erlauben die Zustellung an den _Closest Drop-Point_: ein Schließfach oder einen Paketshop nahe der angegebenen Lieferadresse.
 
 Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Liefertag auszuwählen).
 

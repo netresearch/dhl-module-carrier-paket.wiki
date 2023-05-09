@@ -334,15 +334,19 @@ Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel German
 
 The _Parcel Announcement_ service transmits the customer's email address to DHL for delivery progress notifications. The _Drop-off Location_ and _Neighbor Delivery_ services allow customers to declare an alternate storage place for their delivery.
 
+On the contrary, the _No Neighbor Delivery_ option allows customers to instruct a discreet dispatch of sensitive contents by excluding an alternative delivery to the neighbor.
+
 The _Delivery Day_ service allows consumers to specify a day for their delivery. This service has extra costs which can be added to the consumer's order amount. If the additional charge is specified, it will be shown up as separate position in the order totals.
 
 ![en__service_surcharge](uploads/59e157e0e9592d73b260dd5583f64017/en__service_surcharge.png)
+
+Some international destinations allow delivery to the _Closest Drop-Point_: a locker or parcel shop close to the given shipping address.
 
 Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, the consumer's selection can only be disabled completely. It is not possible to alter the selected value (i.e. select another _Delivery Day_).
 
 ### How to offer pickup location deliveries for recipients
 
-The extension enables consumers to choose a parcel pickup location for delivery. In checkout,an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
+The extension enables consumers to choose a parcel pickup location for delivery. In checkout, an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
 
 ![en__parcel_station_search](uploads/180a6554fe27915f5dd9409e0b63f5e2/en__parcel_station_search.png)
 
