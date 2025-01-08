@@ -197,7 +197,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Pake
 
 Für nationale Sendungen stehen folgende Versandprodukte zur Verfügung:
 * Paket National für Sendungen bis 31,5 kg
-* Warenpost National (Merchandise Shipment) für kleinere/leichtere Sendungen
+* DHL Kleinpaket Maxgröße 25 x 35,3 x 8 cm. Maximalgewicht 1kg
 * Deutsche Post Internetmarke für kleinere/leichtere Sendungen
 
 > Die Verfügbarkeit der Internetmarke-Versandprodukte hängt von den gewählten [Zusatzservices](#dhl-zusatzservices-anbieten-für-käufer) ab, die buchbaren [Zusatzservices](#buchen-weiterer-services-für-händler) vom ausgewählten Versandprodukt.
