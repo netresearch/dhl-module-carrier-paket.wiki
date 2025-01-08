@@ -200,7 +200,7 @@ Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel German
 
 For domestic orders, the following products are available:
 * National Shipment (Paket National) for parcels up to 31.5 kg
-* Merchandise Shipment (Warenpost) for smaller/low weight goods
+* DHL Kleinpaket Maximum size 25 x 35.3 x 8 cm. Maximum weight 1 kg
 * Deutsche Post Internetmarke products for smaller/low weight goods
 
 > The availability of Deutsche Post shipping products depends on the [value-added services](#how-to-offer-value-added-services-for-recipients) chosen for the order and vice versa.
