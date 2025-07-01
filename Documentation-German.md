@@ -338,6 +338,8 @@ Mit dem Dienst _Liefertag_ können Käufer einen Tag für die Zustellung angeben
 
 Einige internationale Ziele erlauben die Zustellung an den _Closest Drop-Point_: ein Schließfach oder einen Paketshop nahe der angegebenen Lieferadresse.
 
+**GoGreen Plus:** Klimaneutraler Versand mit DHL GoGreen Plus. Verfügbar nur für Inlandssendungen innerhalb Deutschlands. Ein Aufpreis kann konfiguriert werden. Hinweis: Bei aktivierter Standardbeauftragung im DHL Geschäftskundenportal wird dieser Service automatisch angewendet, unabhängig von dieser Shop-Einstellung.
+
 Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Liefertag auszuwählen).
 
 ### Lieferungen an DHL-Abholorte (für Käufer)

@@ -342,6 +342,8 @@ The _Delivery Day_ service allows consumers to specify a day for their delivery.
 
 Some international destinations allow delivery to the _Closest Drop-Point_: a locker or parcel shop close to the given shipping address.
 
+**GoGreen Plus:** Climate-neutral shipping with DHL GoGreen Plus. Available for domestic German shipments only. An additional charge can be configured. Note: If default authorization is enabled in the DHL business customer portal, this service will be automatically applied regardless of this store setting.
+
 Value-added services are only available for consumers in checkout. They cannot be booked with admin orders. When creating the shipping label, the consumer's selection can only be disabled completely. It is not possible to alter the selected value (i.e. select another _Delivery Day_).
 
 ### How to offer pickup location deliveries for recipients
