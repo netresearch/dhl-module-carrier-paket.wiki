@@ -262,6 +262,15 @@ Die _Kennummer für Zollzwecke_ des Absenders kann je Zielland konfiguriert werd
 
 Sollten Sie anfallende Steuern und Abgaben bereits im Checkout vom Kunden erhoben haben, dann wählen Sie den Service _Postal Delivery Duty Paid_ (PDDP) um sicherzustellen, dass der Versender anstelle des Empfängers die Abgaben abführt.
 
+
+#### Sendungen in die USA und nach Puerto Rico
+
+Für Sendungen in das US-Zollgebiet (USA, Puerto Rico) gelten zusätzliche Zollvorgaben, die die Extension automatisch umsetzt:
+
+* Jeder Artikel benötigt eine 10-stellige US-Zolltarifnummer (HTSUS-Code). Das Packaging-Popup validiert die Eingabe. Für die Stapelverarbeitung müssen die Codes im Produktkatalog gepflegt sein.
+* Der Service _Postal Delivery Duty Paid_ (PDDP) ist für Sendungen mit einem Warenwert bis 2.500 USD verpflichtend und darüber nicht zulässig (bis 23.07.2026: 800 USD). Das Packaging-Popup wählt den Service entsprechend vor bzw. sperrt ihn.
+* Zollwerte und Versandkosten/Gebühren werden in USD an DHL übermittelt. EUR-Beträge rechnet die Extension zum festen DHL-Kurs von 0,85 EUR/USD um (2.125 EUR = 2.500 USD); Beträge von Shops mit Basiswährung USD werden unverändert übermittelt. Das Packaging-Popup zeigt Beträge weiterhin in der Basiswährung des Shops an.
+
 ### Aufdruck eines Logos auf das Versandlabel
 
 Im DHL Geschäftskundenportal ist es möglich, wiederverwendbare Adressbucheinträge zu verwalten.
