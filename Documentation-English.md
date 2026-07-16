@@ -266,6 +266,15 @@ The sender's _Customs Reference Numbers_ can be configured per destination count
 
 If customs duties and taxes were collected from the consumer during checkout, then select the PDDP service to announce that the sender handles import duties instead of the consignee.
 
+
+#### Shipments to the USA and Puerto Rico
+
+US customs regulations impose additional requirements on shipments into the US customs territory (USA, Puerto Rico). The extension handles them automatically:
+
+* Every item requires a 10-digit US customs tariff number (HTSUS code). The packaging popup validates the input. Maintain the codes in the product catalog to enable batch processing.
+* The _Postal Delivery Duty Paid_ (PDDP) service is mandatory for shipments with a value of up to 2,500 USD and not permitted above (until 2026-07-23: 800 USD). The packaging popup pre-selects or locks the service accordingly.
+* Customs values and postal charges are transmitted to DHL in USD. Amounts in EUR are converted at DHL's fixed exchange rate of 0.85 EUR/USD (2,125 EUR = 2,500 USD); amounts of stores with USD base currency are transmitted unchanged. The packaging popup itself continues to display amounts in the store's base currency.
+
 ### How to print a logo on shipping labels
 
 The DHL Business Customer Portal allows to manage address book entries for reuse.
