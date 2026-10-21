@@ -483,6 +483,18 @@ To process all pending orders automatically with no interaction,
 
 When using cron for fully automated processing, it is highly recommended to keep an eye on shipment statuses to avoid accumulation of failed label requests.
 
+#### Batch size and failed orders
+
+The DHL web service accepts at most 30 shipments per request. Mass action and cron send larger batches in several requests automatically, per store view. If DHL rejects a request, only the orders of that request fail; the other orders still receive their labels. An order that does not pass the extension's own checks (e.g. a missing HTSUS code) fails on its own as well.
+
+Orders with label status _Failed_ are processed again by mass action and cron only if _Retry Failed Shipments_ is enabled:
+
+```
+Stores → Configuration → Sales → Shipping Settings → Batch Processing → Shipping Label Automation → Retry Failed Shipments
+```
+
+Alternatively, create the label for a failed order individually via _Create Shipping Label…_ on the shipment details page.
+
 ### How to cancel a shipment
 
 Labels created via the DHL Parcel Germany web service are liable for costs as soon as they are manifested – no matter if they end up being used or not. The shipment manifestation happens automatically every day in the DHL Business Customer Portal.
@@ -497,6 +509,8 @@ Sales → Orders → View → Shipments → View
 If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento does not allow to recreate them individually.
 
 Note that in the rare case of partial success (i.e. some of the shipment's tracking numbers could be cancelled but others could not) the labels and tracks will still be deleted from the system.
+
+DHL accepts at most 30 shipment numbers per cancellation request, larger cancellations are sent in several requests. If DHL rejects one of them, the affected packages remain active at DHL although Magento removed their tracks; the error message _Shipment … could not be cancelled_ names their shipment numbers. Cancel shipments with more than 30 packages in the [DHL Business Customer Portal](https://www.dhl-geschaeftskundenportal.de/) instead.
 
 ### How to review order fulfillment status
 
@@ -708,6 +722,19 @@ No response received from web service. If a label was created in the DHL Busines
 ```
 
 In this case, it is advised to log in to your [DHL business customer account](https://www.dhl-geschaeftskundenportal.de/) and, if a label was created for the respective order, cancel it there. Afterwards, book the label again in the admin panel to access the PDF file and tracking history from within the Magento instance.
+
+### Shipments cancelled after a processing error
+
+If DHL created a shipment but the extension cannot process it, e.g. because the label document cannot be read, the extension cancels the shipment at DHL. The error message names the DHL shipment number and the outcome:
+
+```
+Label for DHL shipment … could not be processed. The shipment was cancelled at DHL.
+Label for DHL shipment … could not be processed. Please cancel it in the DHL business customer portal.
+```
+
+In the packaging popup, the message is displayed directly. Mass action and cron add it as shipment comment and mark the order as _Failed_; the other orders of the batch are processed as usual. Shipment numbers that could not be cancelled are logged to `var/log/system.log`, the cause of the error to `var/log/exception.log`. Please cancel those shipments in the [DHL Business Customer Portal](https://www.dhl-geschaeftskundenportal.de/).
+
+If an error occurs in a later processing step, after Magento received the label (e.g. while rendering the label in the admin panel or saving the shipment), the shipment is not cancelled automatically. In this case Magento stores neither label nor tracking number, but the shipment is active at DHL. Find it in the DHL Business Customer Portal by its shipment reference, the order number, and cancel it there.
 
 ### Review log files
 

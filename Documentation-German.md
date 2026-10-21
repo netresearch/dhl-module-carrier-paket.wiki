@@ -481,6 +481,18 @@ Um alle wartenden Bestellungen automatisch zu verarbeiten
 
 Wenn Sie Cronjobs für die vollautomatische Verarbeitung verwenden, wird dringend empfohlen, den Versandstatus im Auge zu behalten, um eine Anhäufung fehlgeschlagener Sendungen zu vermeiden.
 
+#### Anzahl je Anfrage und fehlgeschlagene Bestellungen
+
+Der DHL Paket-Webservice nimmt höchstens 30 Sendungen je Anfrage an. Massenaktion und Cron teilen größere Mengen automatisch auf mehrere Anfragen auf, getrennt nach Store-View. Lehnt DHL eine Anfrage ab, schlagen nur die Bestellungen dieser Anfrage fehl; die übrigen Bestellungen erhalten ihre Label. Eine Bestellung, die die Prüfungen der Extension nicht besteht (z.B. wegen eines fehlenden HTSUS-Codes), schlägt ebenfalls allein fehl.
+
+Bestellungen mit dem Label-Status _Fehlgeschlagen_ verarbeiten Massenaktion und Cron nur dann erneut, wenn die _Wiederholung fehlgeschlagener Sendungen_ aktiviert ist:
+
+```
+Stores → Konfiguration → Verkäufe → Versandeinstellungen → Massenverarbeitung → Automatische Erzeugung von Versandetiketten → Wiederholung fehlgeschlagener Sendungen
+```
+
+Alternativ erstellen Sie das Label einer fehlgeschlagenen Bestellung einzeln über _Versandetikett erstellen…_ auf der Seite mit den Versanddetails.
+
 ### Stornieren von Sendungen
 
 Alle über den DHL Paket-Webservice erstellten Label sind nach ihrer Manifestation kostenpflichtig - unabhängig davon, ob sie tatsächlich verwendet werden oder nicht. Die Sendungsmanifestation erfolgt automatisch jeden Tag im DHL Geschäftskundenportal.
@@ -495,6 +507,8 @@ Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 Wenn die Stornierung der Trackingnummern am Webservice nicht fehlgeschlagen ist, werden alle für diese Sendung erstellten DHL-Label storniert und entfernt. Es ist nicht möglich, einzelne Label einer Lieferung mit mehreren Paketen zu stornieren, da Magento es nicht erlaubt, sie einzeln neu zu erstellen.
 
 Beachten Sie, dass in seltenen Fällen einer teilweisen Stornierung (d.h. einige der Trackingnummern konnten storniert werden, andere jedoch nicht) die Label dennoch aus dem System gelöscht werden.
+
+DHL nimmt höchstens 30 Sendungsnummern je Stornierungsanfrage an, größere Stornierungen werden auf mehrere Anfragen aufgeteilt. Lehnt DHL eine davon ab, bleiben die betroffenen Pakete bei DHL aktiv, obwohl Magento ihre Trackingnummern entfernt hat; die Fehlermeldung _Der Versandauftrag … konnte nicht storniert werden_ nennt ihre Sendungsnummern. Stornieren Sie Lieferungen mit mehr als 30 Paketen deshalb direkt im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/).
 
 ### Überblick über den Label-Status von Bestellungen
 
@@ -707,6 +721,19 @@ No response received from web service. If a label was created in the DHL Busines
 ```
 
 Melden Sie sich im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/) an und stornieren Sie dort das Versandetikett, falls es für die betroffene Bestellung vorliegt. Buchen Sie das Label anschließend wie gewohnt erneut, um das PDF-Dokument und die Tracking-Historie in Ihrer Magento-Installation zur Verfügung zu haben.
+
+### Stornierung nach einem Verarbeitungsfehler
+
+Hat DHL eine Sendung angelegt, die die Extension nicht verarbeiten kann, z.B. weil das Label-Dokument nicht lesbar ist, storniert die Extension die Sendung bei DHL. Die Fehlermeldung nennt die DHL-Sendungsnummer und das Ergebnis:
+
+```
+Der Paketaufkleber für den DHL-Versandauftrag … konnte nicht verarbeitet werden. Der Versandauftrag wurde bei DHL storniert.
+Der Paketaufkleber für den DHL-Versandauftrag … konnte nicht verarbeitet werden. Bitte stornieren Sie den Versandauftrag im DHL-Geschäftskundenportal.
+```
+
+Im Packaging-Popup erscheint die Meldung direkt. Massenaktion und Cron fügen sie als Kommentar zur Lieferung hinzu und setzen die Bestellung auf _Fehlgeschlagen_; die übrigen Bestellungen werden wie gewohnt verarbeitet. Sendungsnummern, deren Stornierung fehlgeschlagen ist, stehen in `var/log/system.log`, die Fehlerursache in `var/log/exception.log`. Stornieren Sie diese Sendungen bitte im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/).
+
+Tritt ein Fehler erst in einem späteren Schritt auf, nachdem Magento das Label erhalten hat (z.B. beim Darstellen des Labels im Admin-Bereich oder beim Speichern der Lieferung), wird die Sendung nicht automatisch storniert. Magento speichert dann weder Label noch Trackingnummer, bei DHL ist die Sendung jedoch aktiv. Suchen Sie sie im DHL Geschäftskundenportal über die Sendungsreferenz, die Bestellnummer, und stornieren Sie sie dort.
 
 ### Log-Dateien prüfen
 
