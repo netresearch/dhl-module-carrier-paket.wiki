@@ -277,7 +277,7 @@ Mit dem Service _Paperless Customs_ übermittelt die Extension die Rechnung für
 
 > Haben Sie die Ausfuhr angemeldet, muss das Ausfuhrbegleitdokument weiterhin am Paket angebracht werden.
 
-Die Extension erstellt für jedes Paket eine eigene Rechnung in englischer Sprache. Waren, Werte und Gewichte stammen aus denselben Zolldaten wie das Versandlabel. Als Absender erscheint immer der in Magento hinterlegte Versandursprung, auch wenn für das Label eine [Absenderreferenz](#aufdruck-eines-logos-auf-das-versandlabel) konfiguriert ist. Die Rechnungsnummer entspricht der Nummer der Lieferung, ab dem zweiten Paket mit einem Zusatz (z.B. `000000042-2`).
+Die Extension erstellt für jedes Paket eine eigene Rechnung in englischer Sprache. Waren, Werte und Gewichte stammen aus denselben Zolldaten wie das Versandlabel. Als Absender erscheint immer der in Magento hinterlegte Versandursprung, auch wenn für das Label eine [Absenderreferenz](#aufdruck-eines-logos-auf-das-versandlabel) konfiguriert ist. Der Eintrag im DHL-Adressbuch sollte deshalb zum selben Unternehmen gehören, am besten mit derselben Anschrift. Die Rechnungsnummer entspricht der Nummer der Lieferung, ab dem zweiten Paket mit einem Zusatz (z.B. `000000042-2`).
 
 Die Rechnung ist nur für den Zoll bestimmt und ersetzt nicht die Rechnung an den Käufer.
 
@@ -351,7 +351,13 @@ Verkäufe → Lieferungen → Ansehen → Versand und Tracking Information → R
 Verkäufe → Bestellungen → Ansehen → Rechnungen für Zollzwecke
 ```
 
+Auf der Seite mit den Versanddetails:
+
 ![de__customs_invoices](uploads/812b6ba765a46536cde5ef91d99763f3/de__customs_invoices.png)
+
+In der Bestellung:
+
+![de__customs_invoices_order](uploads/ad28710665b1d3be7bc6824387b6997f/de__customs_invoices_order.png)
 
 Eine Rechnung wird gelöscht, wenn DHL die [Stornierung](#stornieren-von-sendungen) der Sendung bestätigt oder wenn die Bestellung gelöscht wird. Eine automatische Löschung nach Ablauf einer Frist gibt es nicht. Für die Aufbewahrung und Löschung der Rechnungen sind Sie als Shopbetreiber verantwortlich.
 

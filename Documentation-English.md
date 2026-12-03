@@ -281,7 +281,7 @@ With the _Paperless Customs_ service, the extension transmits the customs invoic
 
 > If you declared the export, the export accompanying document still has to be attached to the parcel.
 
-The extension creates a separate invoice in English for each package. Goods, values, and weights are taken from the same customs data as the shipping label. The shipper is always the shipping origin configured in Magento, even if a [sender reference](#how-to-print-a-logo-on-shipping-labels) is configured for the label. The invoice number is the shipment number, with a suffix from the second package on (e.g. `000000042-2`).
+The extension creates a separate invoice in English for each package. Goods, values, and weights are taken from the same customs data as the shipping label. The shipper is always the shipping origin configured in Magento, even if a [sender reference](#how-to-print-a-logo-on-shipping-labels) is configured for the label. The DHL address book entry should therefore belong to the same company, preferably with the same address. The invoice number is the shipment number, with a suffix from the second package on (e.g. `000000042-2`).
 
 The invoice is intended for customs only and does not replace the invoice for the consumer.
 
@@ -355,7 +355,13 @@ Sales → Shipments → View → Shipping and Tracking Information → Customs I
 Sales → Orders → View → Customs Invoices
 ```
 
+On the shipment details page:
+
 ![en__customs_invoices](uploads/834031ec7a2cc03836ada75edc20d253/en__customs_invoices.png)
+
+In the order:
+
+![en__customs_invoices_order](uploads/e8ba287209e7fe499b4f9a72bbc8c612/en__customs_invoices_order.png)
 
 An invoice is deleted when DHL confirms the [cancellation](#how-to-cancel-a-shipment) of the shipment or when the order is deleted. There is no automatic deletion after a certain time. As the merchant, you are responsible for the retention and deletion of the invoices.
 
