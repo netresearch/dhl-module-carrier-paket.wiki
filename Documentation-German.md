@@ -341,14 +341,17 @@ Schlägt die Buchung im Packaging-Popup fehl, kann eine Lieferungsnummer ungenut
 
 #### Rechnungen herunterladen und aufbewahren
 
-Die Extension speichert jede an DHL übermittelte Rechnung zur Bestellung. Im Abschnitt _Rechnungen für Zollzwecke_ können Sie die Rechnungen als PDF herunterladen. Die Lieferung zeigt die Rechnungen ihrer Pakete, die Bestellung alle Rechnungen:
+Die Extension speichert jede an DHL übermittelte Rechnung zur Bestellung. Sie können die Rechnungen als PDF herunterladen:
+
+* auf der Seite mit den Versanddetails unterhalb der Sendungsnummern (Rechnungen dieser Lieferung),
+* in der Bestellung auf der Registerkarte _Rechnungen für Zollzwecke_ (alle Rechnungen der Bestellung). Die Registerkarte erscheint nur, wenn Rechnungen vorhanden sind.
 
 ```
-Verkäufe → Lieferungen → Ansehen
-Verkäufe → Bestellungen → Ansehen
+Verkäufe → Lieferungen → Ansehen → Versand und Tracking Information → Rechnungen für Zollzwecke
+Verkäufe → Bestellungen → Ansehen → Rechnungen für Zollzwecke
 ```
 
-![de__customs_invoices](uploads/c8dfd7ca0d33be813a26eee1132df028/de__customs_invoices.png)
+![de__customs_invoices](uploads/812b6ba765a46536cde5ef91d99763f3/de__customs_invoices.png)
 
 Eine Rechnung wird gelöscht, wenn DHL die [Stornierung](#stornieren-von-sendungen) der Sendung bestätigt oder wenn die Bestellung gelöscht wird. Eine automatische Löschung nach Ablauf einer Frist gibt es nicht. Für die Aufbewahrung und Löschung der Rechnungen sind Sie als Shopbetreiber verantwortlich.
 

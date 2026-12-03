@@ -345,14 +345,17 @@ If booking a label in the packaging popup fails, a shipment number may remain un
 
 #### Download and retention of invoices
 
-The extension stores every invoice transmitted to DHL with the order. The invoices can be downloaded as PDF in the _Customs Invoices_ section. The shipment shows the invoices of its packages, the order shows all invoices:
+The extension stores every invoice transmitted to DHL with the order. The invoices can be downloaded as PDF:
+
+* on the shipment details page below the tracking numbers (invoices of this shipment),
+* in the order on the _Customs Invoices_ tab (all invoices of the order). The tab is only displayed if there are invoices.
 
 ```
-Sales → Shipments → View
-Sales → Orders → View
+Sales → Shipments → View → Shipping and Tracking Information → Customs Invoices
+Sales → Orders → View → Customs Invoices
 ```
 
-![en__customs_invoices](uploads/2445723ef2e181e3d8ec64138c2fae5b/en__customs_invoices.png)
+![en__customs_invoices](uploads/834031ec7a2cc03836ada75edc20d253/en__customs_invoices.png)
 
 An invoice is deleted when DHL confirms the [cancellation](#how-to-cancel-a-shipment) of the shipment or when the order is deleted. There is no automatic deletion after a certain time. As the merchant, you are responsible for the retention and deletion of the invoices.
 
