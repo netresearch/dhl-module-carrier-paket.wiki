@@ -271,6 +271,91 @@ Für Sendungen in das US-Zollgebiet (USA, Puerto Rico) gelten zusätzliche Zollv
 * Der Service _Postal Delivery Duty Paid_ (PDDP) ist für Sendungen mit einem Warenwert bis 2.500 USD verpflichtend und darüber nicht zulässig (bis 23.07.2026: 800 USD). Das Packaging-Popup wählt den Service entsprechend vor bzw. sperrt ihn.
 * Zollwerte und Versandkosten/Gebühren werden in USD an DHL übermittelt. EUR-Beträge rechnet die Extension zum festen DHL-Kurs von 0,85 EUR/USD um (2.125 EUR = 2.500 USD); Beträge von Shops mit Basiswährung USD werden unverändert übermittelt. Das Packaging-Popup zeigt Beträge weiterhin in der Basiswährung des Shops an.
 
+### Versand in die Schweiz mit Paperless Customs
+
+Mit dem Service _Paperless Customs_ übermittelt die Extension die Rechnung für Zollzwecke elektronisch an DHL, sie muss nicht am Paket angebracht werden. Der Service ist für Sendungen mit _DHL Paket International_ in die Schweiz verfügbar. Er kann nicht mit _Postal Delivery Duty Paid_ (PDDP) kombiniert werden.
+
+> Haben Sie die Ausfuhr angemeldet, muss das Ausfuhrbegleitdokument weiterhin am Paket angebracht werden.
+
+Die Extension erstellt für jedes Paket eine eigene Rechnung in englischer Sprache. Waren, Werte und Gewichte stammen aus denselben Zolldaten wie das Versandlabel. Als Absender erscheint immer der in Magento hinterlegte Versandursprung, auch wenn für das Label eine [Absenderreferenz](#aufdruck-eines-logos-auf-das-versandlabel) konfiguriert ist. Die Rechnungsnummer entspricht der Nummer der Lieferung, ab dem zweiten Paket mit einem Zusatz (z.B. `000000042-2`).
+
+Die Rechnung ist nur für den Zoll bestimmt und ersetzt nicht die Rechnung an den Käufer.
+
+#### Unterschrift und Zolldaten einrichten
+
+Der Service setzt eine Unterschrift voraus, die auf die Rechnung gedruckt wird. Sie kann je Website hinterlegt werden:
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zolleinstellungen → Unterschrift für Zolldokumente
+```
+
+* Bild der Unterschrift (PNG oder JPEG, dunkle Unterschrift auf weißem oder transparentem Hintergrund)
+* Name des Unterzeichners
+* Funktion des Unterzeichners
+
+![de__customs_signature](uploads/f9e1ac83634f9588698973991db30a8c/de__customs_signature.png)
+
+Die Rechnung nennt außerdem Ihre USt-ID und die Zollreferenz des Absenders. Hinterlegen Sie mindestens eine der beiden Angaben:
+
+```
+Stores → Konfiguration → Allgemein → Allgemein → Store-Information
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zolleinstellungen → Kennnummern für Zollzwecke
+```
+
+Falls Sie eine Ursprungserklärung für eine Zollpräferenz abgeben, tragen Sie deren Wortlaut unter _Zolleinstellungen → Präferenznachweis_ ein. Der Text wird auf jede Rechnung gedruckt, auch bei Produkten, für die er nicht zutrifft. Für den Inhalt sind Sie verantwortlich.
+
+Jeder Artikel benötigt eine Exportbeschreibung, einen HS-Code und ein Ursprungsland. Der HS-Code muss aus 6, 8 oder 10 Ziffern bestehen, bei Sendungen mit Ausfuhranmeldung aus 8 oder 10 Ziffern. Für die Massenverarbeitung müssen diese Angaben [im Produktkatalog gepflegt](#erstellen-eines-internationalen-versandauftrags-mit-zollpapieren) sein.
+
+#### Paperless Customs buchen
+
+Im Packaging-Popup buchen Sie den Service mit der Checkbox _Rechnung für den Zoll elektronisch an DHL senden_. Wählen Sie die Checkbox ab, wenn dem Paket Originaldokumente auf Papier beiliegen müssen.
+
+![de__paperless_customs_service](uploads/5d396f8fb50bad40fdec428e084448a2/de__paperless_customs_service.png)
+
+Damit der Service im Packaging-Popup vorausgewählt ist und auch bei Massenaktion und Cron gebucht wird, aktivieren Sie ihn in der Modulkonfiguration:
+
+```
+Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Service Paperless Customs aktivieren
+```
+
+Ist dort auch PDDP aktiviert, wird für Sendungen in die Schweiz Paperless Customs gebucht.
+
+Ob Angaben für die Rechnung fehlen, zeigt die Schaltfläche _Konfiguration prüfen_ am Anfang des Abschnitts _Versenden mit Post & DHL_ im Eintrag _Paperless Customs_.
+
+> Ohne hinterlegte Unterschrift ist der Service nicht verfügbar. Massenaktion und Cron erstellen die Versandlabel dann ohne Paperless Customs, und die Zolldokumente müssen auf Papier am Paket angebracht werden.
+
+#### Fehler bei der Übermittlung
+
+Kann die Rechnung nicht erstellt oder nicht an DHL übermittelt werden, wird für diese Sendung kein Versandlabel gebucht. Die Fehlermeldung nennt den Grund, z.B.:
+
+```
+Paperless Customs braucht für jeden Artikel das Ursprungsland. Es fehlt für SKU: …
+Die Rechnung für Zollzwecke konnte nicht an DHL übermittelt werden: …
+```
+
+Korrigieren Sie die genannten Angaben oder versuchen Sie es später erneut. Bei jedem Versuch wird die Rechnung neu übermittelt. Soll die Sendung ohne Paperless Customs verschickt werden, wählen Sie den Service im Packaging-Popup ab und bringen Sie die Zolldokumente auf Papier am Paket an.
+
+Die Rechnung unterstützt nur europäische Sprachen in lateinischer Schrift. Enthalten z.B. die Empfängeradresse oder eine Exportbeschreibung andere Schriftzeichen, nennt die Fehlermeldung die betroffenen Angaben.
+
+Schlägt die Buchung im Packaging-Popup fehl, kann eine Lieferungsnummer ungenutzt bleiben, weil sie bereits als Rechnungsnummer vergeben wurde.
+
+#### Rechnungen herunterladen und aufbewahren
+
+Die Extension speichert jede an DHL übermittelte Rechnung zur Bestellung. Im Abschnitt _Rechnungen für Zollzwecke_ können Sie die Rechnungen als PDF herunterladen. Die Lieferung zeigt die Rechnungen ihrer Pakete, die Bestellung alle Rechnungen:
+
+```
+Verkäufe → Lieferungen → Ansehen
+Verkäufe → Bestellungen → Ansehen
+```
+
+![de__customs_invoices](uploads/c8dfd7ca0d33be813a26eee1132df028/de__customs_invoices.png)
+
+Eine Rechnung wird gelöscht, wenn DHL die [Stornierung](#stornieren-von-sendungen) der Sendung bestätigt oder wenn die Bestellung gelöscht wird. Eine automatische Löschung nach Ablauf einer Frist gibt es nicht. Für die Aufbewahrung und Löschung der Rechnungen sind Sie als Shopbetreiber verantwortlich.
+
+Kann eine Rechnung nicht gespeichert werden, bleibt das Versandlabel gültig. Die Lieferung erhält in diesem Fall einen Kommentar mit der Rechnungs- und der Sendungsnummer.
+
+Benutzerrollen mit eingeschränkten Rechten benötigen eigene Berechtigungen, um die Unterschrift zu verwalten (_DHL Paket: Unterschrift für Zolldokumente_) und um Rechnungen herunterzuladen (_DHL Paket: Rechnungen für Zollzwecke herunterladen_).
+
 ### Aufdruck eines Logos auf das Versandlabel
 
 Im DHL Geschäftskundenportal ist es möglich, wiederverwendbare Adressbucheinträge zu verwalten.
@@ -377,6 +462,7 @@ Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DH
 * Beilege-Retoure
 * Bevorzugter Transport
 * Übernahme der Einfuhrabgaben (PDDP)
+* Elektronische Übermittlung der Rechnung für Zollzwecke ([Paperless Customs](#versand-in-die-schweiz-mit-paperless-customs))
 * Zusatzversicherung
 * Sperrgut
 * Filialrouting
@@ -506,7 +592,7 @@ Verkäufe → Bestellungen → Ansehen → Lieferungen → Ansehen
 
 Wenn die Stornierung der Trackingnummern am Webservice nicht fehlgeschlagen ist, werden alle für diese Sendung erstellten DHL-Label storniert und entfernt. Es ist nicht möglich, einzelne Label einer Lieferung mit mehreren Paketen zu stornieren, da Magento es nicht erlaubt, sie einzeln neu zu erstellen.
 
-Beachten Sie, dass in seltenen Fällen einer teilweisen Stornierung (d.h. einige der Trackingnummern konnten storniert werden, andere jedoch nicht) die Label dennoch aus dem System gelöscht werden.
+Beachten Sie, dass in seltenen Fällen einer teilweisen Stornierung (d.h. einige der Trackingnummern konnten storniert werden, andere jedoch nicht) die Label dennoch aus dem System gelöscht werden. [Rechnungen für Zollzwecke](#rechnungen-herunterladen-und-aufbewahren) bleiben für Pakete erhalten, deren Stornierung DHL nicht bestätigt hat.
 
 DHL nimmt höchstens 30 Sendungsnummern je Stornierungsanfrage an, größere Stornierungen werden auf mehrere Anfragen aufgeteilt. Lehnt DHL eine davon ab, bleiben die betroffenen Pakete bei DHL aktiv, obwohl Magento ihre Trackingnummern entfernt hat; die Fehlermeldung _Der Versandauftrag … konnte nicht storniert werden_ nennt ihre Sendungsnummern. Stornieren Sie Lieferungen mit mehr als 30 Paketen deshalb direkt im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/).
 
@@ -675,6 +761,7 @@ Die Post & DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versa
 * Wenn der Service *Zustellung an Abholort* (Packstation oder Postfiliale) ausgewählt wurde, wird die **Postnummer des Käufers** an die DHL Business Customer Shipping API gesendet, um den Käufer über die Paketzustellung zu informieren.
 * Wenn die Zustellung an eine *Postfiliale* ausgewählt wurde und keine Postnummer angegeben wurde, wird die **E-Mail-Adresse** des Käufers an die DHL Business Customer Shipping API gesendet, um den Käufer über die Paketzustellung zu informieren.
 * Wenn der Service *Nachbarschaftszustellung* ausgewählt wurde, wird die **Adresse des Nachbarn** an die DHL Business Customer Shipping API gesendet, damit der Paketbote das Paket dorthin liefert.
+* Wenn der Service *Paperless Customs* ausgewählt wurde, wird die Rechnung für Zollzwecke an die DHL Business Customer Shipping API gesendet. Sie enthält die **Empfängeradresse** und die **bestellten Artikel** des Käufers sowie **Telefonnummer** und **E-Mail-Adresse**, sofern diese auch für das Versandlabel an DHL gesendet werden.
 * Um ein Retourenlabel zu buchen, wird die **Empfängeradresse** des Käufers an die DHL Retouren API gesendet.
 
 ### Speicherung in Datenbank
@@ -685,6 +772,7 @@ Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgen
 * `nrshipping_quote_address_shipping_option_selection` und `nrshipping_order_address_shipping_option_selection`: Details zu Zusatzservices, die im Checkout gewählt wurden, z.B.
     * die Postnummer des Käufers bei Lieferung an einen Abholort
     * die Adresse des Nachbarn bei Nutzung der Nachbarschaftszustellung
+* `dhlpaket_customs_invoice`: Die an DHL übermittelten [Rechnungen für Zollzwecke](#rechnungen-herunterladen-und-aufbewahren) (PDF) mit den oben genannten Daten des Käufers
 
 ### Speicherung in Logdateien
 

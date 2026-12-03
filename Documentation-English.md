@@ -275,6 +275,91 @@ US customs regulations impose additional requirements on shipments into the US c
 * The _Postal Delivery Duty Paid_ (PDDP) service is mandatory for shipments with a value of up to 2,500 USD and not permitted above (until 2026-07-23: 800 USD). The packaging popup pre-selects or locks the service accordingly.
 * Customs values and postal charges are transmitted to DHL in USD. Amounts in EUR are converted at DHL's fixed exchange rate of 0.85 EUR/USD (2,125 EUR = 2,500 USD); amounts of stores with USD base currency are transmitted unchanged. The packaging popup itself continues to display amounts in the store's base currency.
 
+### How to ship to Switzerland with Paperless Customs
+
+With the _Paperless Customs_ service, the extension transmits the customs invoice to DHL electronically, it does not have to be attached to the parcel. The service is available for _DHL Paket International_ shipments to Switzerland. It cannot be combined with _Postal Delivery Duty Paid_ (PDDP).
+
+> If you declared the export, the export accompanying document still has to be attached to the parcel.
+
+The extension creates a separate invoice in English for each package. Goods, values, and weights are taken from the same customs data as the shipping label. The shipper is always the shipping origin configured in Magento, even if a [sender reference](#how-to-print-a-logo-on-shipping-labels) is configured for the label. The invoice number is the shipment number, with a suffix from the second package on (e.g. `000000042-2`).
+
+The invoice is intended for customs only and does not replace the invoice for the consumer.
+
+#### Set up signature and customs data
+
+The service requires a signature, which is printed on the invoice. It can be configured per website:
+
+```
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Customs Settings → Signature for Customs Documents
+```
+
+* Signature image (PNG or JPEG, dark signature on a white or transparent background)
+* Signatory name
+* Signatory job title
+
+![en__customs_signature](uploads/d507b997c70483784b599271937ad75f/en__customs_signature.png)
+
+The invoice also shows your VAT number and the sender's customs reference. Configure at least one of them:
+
+```
+Stores → Configuration → General → General → Store Information
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Customs Settings → Customs Reference Numbers
+```
+
+If you issue a declaration of origin for preferential customs treatment, enter its wording in _Customs Settings → Preference Statement_. The text is printed on every invoice, also for products it does not apply to. You are responsible for the content.
+
+Every item requires an export description, an HS code, and a country of origin. The HS code must have 6, 8, or 10 digits, for shipments with an export declaration 8 or 10 digits. To enable batch processing, [maintain these values in the product catalog](#how-to-create-international-shipping-labels-with-customs-declaration).
+
+#### Book Paperless Customs
+
+In the packaging popup, book the service with the checkbox _Send the customs invoice to DHL electronically_. Untick the checkbox if the parcel needs original documents on paper.
+
+![en__paperless_customs_service](uploads/652f4c923d93f3cdc46d04ab2ccfda60/en__paperless_customs_service.png)
+
+To preselect the service in the packaging popup and to book it with mass action and cron as well, enable it in the module configuration:
+
+```
+Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Additional Services → Use Paperless Customs Service
+```
+
+If PDDP is enabled there too, Paperless Customs is booked for shipments to Switzerland.
+
+To find out if any details for the invoice are missing, click the _Validate Configuration_ button at the top of the _Post & DHL Shipping_ section and check the entry _Paperless Customs_.
+
+> The service is not available without a signature. In this case, mass action and cron create the shipping labels without Paperless Customs, and the customs documents have to be attached to the parcel on paper.
+
+#### Transmission errors
+
+If the invoice cannot be created or transmitted to DHL, no shipping label is booked for this shipment. The error message names the reason, e.g.:
+
+```
+Paperless Customs requires the country of origin for every item. Missing for SKU: …
+The customs invoice could not be uploaded to DHL: …
+```
+
+Correct the given values or try again later. The invoice is transmitted again with every attempt. To send the shipment without Paperless Customs, untick the service in the packaging popup and attach the customs documents to the parcel on paper.
+
+The invoice supports European languages in Latin script only. If, for example, the recipient address or an export description contains other characters, the error message names the affected values.
+
+If booking a label in the packaging popup fails, a shipment number may remain unused because it was already assigned as invoice number.
+
+#### Download and retention of invoices
+
+The extension stores every invoice transmitted to DHL with the order. The invoices can be downloaded as PDF in the _Customs Invoices_ section. The shipment shows the invoices of its packages, the order shows all invoices:
+
+```
+Sales → Shipments → View
+Sales → Orders → View
+```
+
+![en__customs_invoices](uploads/2445723ef2e181e3d8ec64138c2fae5b/en__customs_invoices.png)
+
+An invoice is deleted when DHL confirms the [cancellation](#how-to-cancel-a-shipment) of the shipment or when the order is deleted. There is no automatic deletion after a certain time. As the merchant, you are responsible for the retention and deletion of the invoices.
+
+If an invoice cannot be stored, the shipping label remains valid. In this case, a comment with the invoice number and the DHL shipment number is added to the shipment.
+
+User roles with restricted access need separate permissions to manage the signature (_DHL Parcel Germany: Customs Signature_) and to download invoices (_DHL Parcel Germany: Download Customs Invoices_).
+
 ### How to print a logo on shipping labels
 
 The DHL Business Customer Portal allows to manage address book entries for reuse.
@@ -381,6 +466,7 @@ Besides the value-added services for consumers (available during checkout), the 
 * Return shipment
 * Priority Shipping
 * Postal delivery duty paid (PDDP)
+* Electronic transmission of the customs invoice ([Paperless Customs](#how-to-ship-to-switzerland-with-paperless-customs))
 * Additional insurance
 * Bulky goods
 * Retail outlet routing
@@ -508,7 +594,7 @@ Sales → Orders → View → Shipments → View
 
 If the cancellation of the shipment's tracking numbers did not entirely fail at the web service, then all DHL labels and tracks created for this shipment will be cancelled and removed. It is not possible to cancel individual labels of a multi-package shipment because Magento does not allow to recreate them individually.
 
-Note that in the rare case of partial success (i.e. some of the shipment's tracking numbers could be cancelled but others could not) the labels and tracks will still be deleted from the system.
+Note that in the rare case of partial success (i.e. some of the shipment's tracking numbers could be cancelled but others could not) the labels and tracks will still be deleted from the system. [Customs invoices](#download-and-retention-of-invoices) are kept for packages whose cancellation was not confirmed by DHL.
 
 DHL accepts at most 30 shipment numbers per cancellation request, larger cancellations are sent in several requests. If DHL rejects one of them, the affected packages remain active at DHL although Magento removed their tracks; the error message _Shipment … could not be cancelled_ names their shipment numbers. Cancel shipments with more than 30 packages in the [DHL Business Customer Portal](https://www.dhl-geschaeftskundenportal.de/) instead.
 
@@ -676,6 +762,7 @@ The extension sends customer data to the DHL web services for shipping fulfillme
 * If the *Pickup Location Delivery* (Packstation or Postfiliale) service was chosen, the consumer's **Postnumber** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
 * If *Postfiliale* delivery service was chosen and no "Postnumber" was specified, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
 * If the *Neighbor Delivery* service was chosen, the **neighbor's address** is sent to the DHL Business Customer Shipping API to have the courier deliver the parcel to an alternate location.
+* If the *Paperless Customs* service was chosen, the customs invoice is sent to the DHL Business Customer Shipping API. It contains the consumer's **shipping address** and **ordered items** as well as the **phone number** and **email address** if these are also sent to DHL for the shipping label.
 * In order to book a return shipment label, the consumer's **shipping address** is sent to the DHL Returns API.
 
 ### Storage in database
@@ -686,6 +773,7 @@ In addition to the Magento database schema, the extension stores consumer data i
 * `nrshipping_quote_address_shipping_option_selection` and `nrshipping_order_address_shipping_option_selection`: value-added service details specified in checkout, e.g.
     * the consumer's "Postnumber" in case of pickup location delivery or
     * the neighbor's address in case of neighbor delivery.
+* `dhlpaket_customs_invoice`: The [customs invoices](#download-and-retention-of-invoices) transmitted to DHL (PDF) with the aforementioned consumer data
 
 ### Storage in log files
 
