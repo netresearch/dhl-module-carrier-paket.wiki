@@ -318,11 +318,11 @@ Damit der Service im Packaging-Popup vorausgewählt ist und auch bei Massenaktio
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Service Paperless Customs aktivieren
 ```
 
-Ist dort auch PDDP aktiviert, wird für Sendungen in die Schweiz Paperless Customs gebucht.
+Ist dort auch PDDP aktiviert, wird für Sendungen in die Schweiz Paperless Customs gebucht, auch wenn keine Unterschrift hinterlegt ist.
 
 Ob Angaben für die Rechnung fehlen, zeigt die Schaltfläche _Konfiguration prüfen_ am Anfang des Abschnitts _Versenden mit Post & DHL_ im Eintrag _Paperless Customs_.
 
-> Ohne hinterlegte Unterschrift ist der Service nicht verfügbar. Massenaktion und Cron erstellen die Versandlabel dann ohne Paperless Customs, und die Zolldokumente müssen auf Papier am Paket angebracht werden.
+> Ohne hinterlegte Unterschrift bietet das Packaging-Popup den Service nicht an. Ist er in den Voreinstellungen aktiviert, lehnen Massenaktion und Cron Sendungen in die Schweiz ohne Unterschrift ab: Es wird kein Versandlabel gebucht, und die Meldung nennt die fehlende Unterschrift. Nach dem Hinterlegen lässt sich das Label im Packaging-Popup erstellen.
 
 #### Fehler bei der Übermittlung
 

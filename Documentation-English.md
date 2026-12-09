@@ -322,11 +322,11 @@ To preselect the service in the packaging popup and to book it with mass action 
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Additional Services → Use Paperless Customs Service
 ```
 
-If PDDP is enabled there too, Paperless Customs is booked for shipments to Switzerland.
+If PDDP is enabled there too, Paperless Customs is booked for shipments to Switzerland, even if no signature is stored.
 
 To find out if any details for the invoice are missing, click the _Validate Configuration_ button at the top of the _Post & DHL Shipping_ section and check the entry _Paperless Customs_.
 
-> The service is not available without a signature. In this case, mass action and cron create the shipping labels without Paperless Customs, and the customs documents have to be attached to the parcel on paper.
+> Without a signature, the packaging popup does not offer the service. If it is enabled in the shipment defaults, mass action and cron reject shipments to Switzerland without a signature: no shipping label is booked, and the message names the missing signature. Once the signature is stored, the label can be created in the packaging popup.
 
 #### Transmission errors
 
