@@ -318,7 +318,7 @@ Damit der Service im Packaging-Popup vorausgewählt ist und auch bei Massenaktio
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Service Paperless Customs aktivieren
 ```
 
-Ist dort auch PDDP aktiviert, wird für Sendungen in die Schweiz Paperless Customs gebucht, auch wenn keine Unterschrift hinterlegt ist.
+Ist dort auch PDDP aktiviert, hat Paperless Customs bei Sendungen in die Schweiz Vorrang. Fehlt die Unterschrift, wird die Sendung nicht mit PDDP gebucht, sondern wie im folgenden Hinweis beschrieben abgelehnt.
 
 Ob Angaben für die Rechnung fehlen, zeigt die Schaltfläche _Konfiguration prüfen_ am Anfang des Abschnitts _Versenden mit Post & DHL_ im Eintrag _Paperless Customs_.
 
@@ -828,7 +828,7 @@ Der Paketaufkleber für den DHL-Versandauftrag … konnte nicht verarbeitet werd
 Der Paketaufkleber für den DHL-Versandauftrag … konnte nicht verarbeitet werden. Bitte stornieren Sie den Versandauftrag im DHL-Geschäftskundenportal.
 ```
 
-Im Packaging-Popup erscheint die Meldung direkt. Massenaktion und Cron fügen sie als Kommentar zur Lieferung hinzu und setzen die Bestellung auf _Fehlgeschlagen_; die übrigen Bestellungen werden wie gewohnt verarbeitet. Sendungsnummern, deren Stornierung fehlgeschlagen ist, stehen in `var/log/system.log`, die Fehlerursache in `var/log/exception.log`. Stornieren Sie diese Sendungen bitte im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/).
+Im Packaging-Popup erscheint die Meldung direkt. Massenaktion und Cron fügen sie als Kommentar zur Lieferung hinzu und setzen die Bestellung auf _Fehlgeschlagen_; die übrigen Bestellungen werden wie gewohnt verarbeitet. Sendungsnummern, deren Stornierung fehlgeschlagen ist, stehen in `var/log/system.log`, die Fehlerursache in `var/log/exception.log`. Stornieren Sie diese Sendungen bitte im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/). Bei Sendungen mit Paperless Customs bleibt die [Rechnung](#rechnungen-herunterladen-und-aufbewahren) in der Registerkarte _Rechnungen für Zollzwecke_ der Bestellung erhalten, auch wenn keine Lieferung angelegt wurde.
 
 Tritt ein Fehler erst in einem späteren Schritt auf, nachdem Magento das Label erhalten hat (z.B. beim Darstellen des Labels im Admin-Bereich oder beim Speichern der Lieferung), wird die Sendung nicht automatisch storniert. Magento speichert dann weder Label noch Trackingnummer, bei DHL ist die Sendung jedoch aktiv. Suchen Sie sie im DHL Geschäftskundenportal über die Sendungsreferenz, die Bestellnummer, und stornieren Sie sie dort.
 

@@ -322,7 +322,7 @@ To preselect the service in the packaging popup and to book it with mass action 
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Additional Services → Use Paperless Customs Service
 ```
 
-If PDDP is enabled there too, Paperless Customs is booked for shipments to Switzerland, even if no signature is stored.
+If PDDP is enabled there too, Paperless Customs takes precedence for shipments to Switzerland. Without a signature, the shipment is not booked with PDDP but rejected, as described in the following note.
 
 To find out if any details for the invoice are missing, click the _Validate Configuration_ button at the top of the _Post & DHL Shipping_ section and check the entry _Paperless Customs_.
 
@@ -829,7 +829,7 @@ Label for DHL shipment … could not be processed. The shipment was cancelled at
 Label for DHL shipment … could not be processed. Please cancel it in the DHL business customer portal.
 ```
 
-In the packaging popup, the message is displayed directly. Mass action and cron add it as shipment comment and mark the order as _Failed_; the other orders of the batch are processed as usual. Shipment numbers that could not be cancelled are logged to `var/log/system.log`, the cause of the error to `var/log/exception.log`. Please cancel those shipments in the [DHL Business Customer Portal](https://www.dhl-geschaeftskundenportal.de/).
+In the packaging popup, the message is displayed directly. Mass action and cron add it as shipment comment and mark the order as _Failed_; the other orders of the batch are processed as usual. Shipment numbers that could not be cancelled are logged to `var/log/system.log`, the cause of the error to `var/log/exception.log`. Please cancel those shipments in the [DHL Business Customer Portal](https://www.dhl-geschaeftskundenportal.de/). For shipments with Paperless Customs, the [invoice](#download-and-retention-of-invoices) remains in the order's _Customs Invoices_ tab, even if no shipment was created.
 
 If an error occurs in a later processing step, after Magento received the label (e.g. while rendering the label in the admin panel or saving the shipment), the shipment is not cancelled automatically. In this case Magento stores neither label nor tracking number, but the shipment is active at DHL. Find it in the DHL Business Customer Portal by its shipment reference, the order number, and cancel it there.
 
