@@ -813,4 +813,4 @@ Please see the file `README.md` for detailed uninstallation instructions.
 
 In case of questions or problems, please have a look at the Support Portal (FAQ) first: https://dhl.support.netresearch.de
 
-If the problem cannot be resolved, you can contact the support team via the Support Portal or by sending an email to <dhl.support@netresearch.de>
+If the problem cannot be resolved, you can contact the support team via the Support Portal or by sending an email to <dhl.support@lufox.de>
