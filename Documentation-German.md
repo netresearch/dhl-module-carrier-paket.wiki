@@ -288,7 +288,7 @@ Für Sendungen in das US-Zollgebiet (USA, Puerto Rico) gelten zusätzliche Zollv
 
 ### Versand in die Schweiz mit Paperless Customs
 
-Mit dem Service _Paperless Customs_ übermittelt die Extension die Rechnung für Zollzwecke elektronisch an DHL, sie muss nicht am Paket angebracht werden. Der Service ist für Sendungen mit _DHL Paket International_ in die Schweiz verfügbar. Er kann nicht mit _Postal Delivery Duty Paid_ (PDDP) kombiniert werden.
+Mit dem Service _Paperless Customs_ übermittelt die Extension die Rechnung für Zollzwecke elektronisch an DHL, sie muss nicht am Paket angebracht werden. Der Service ist für Sendungen mit _DHL Paket International_ aus Deutschland in die Schweiz verfügbar. Er kann nicht mit _Postal Delivery Duty Paid_ (PDDP) kombiniert werden.
 
 > Haben Sie die Ausfuhr angemeldet, muss das Ausfuhrbegleitdokument weiterhin am Paket angebracht werden.
 
@@ -304,13 +304,15 @@ Der Service setzt eine Unterschrift voraus, die auf die Rechnung gedruckt wird. 
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zolleinstellungen → Unterschrift für Zolldokumente
 ```
 
-* Bild der Unterschrift (PNG oder JPEG, dunkle Unterschrift auf weißem oder transparentem Hintergrund)
+* Bild der Unterschrift (PNG oder JPEG, dunkle Unterschrift auf weißem oder transparentem Hintergrund; der Rand wird abgeschnitten und das Bild automatisch verkleinert)
 * Name des Unterzeichners
 * Funktion des Unterzeichners
 
 ![de__customs_signature](uploads/f9e1ac83634f9588698973991db30a8c/de__customs_signature.png)
 
-Die Rechnung nennt außerdem Ihre USt-ID und die Zollreferenz des Absenders. Hinterlegen Sie mindestens eine der beiden Angaben:
+Bild, Name und Funktion des Unterzeichners sind sensible Konfigurationswerte: `bin/magento app:config:dump` schreibt sie in `app/etc/env.php`, nicht in `app/etc/config.php`.
+
+Die Rechnung nennt außerdem Ihre USt-ID und die Zollreferenz des Absenders. Hinterlegen Sie mindestens eine der beiden Angaben: die USt-ID in der Store-Information oder die Zollreferenz des Absenders für die Schweiz.
 
 ```
 Stores → Konfiguration → Allgemein → Allgemein → Store-Information

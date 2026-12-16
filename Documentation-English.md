@@ -292,7 +292,7 @@ US customs regulations impose additional requirements on shipments into the US c
 
 ### How to ship to Switzerland with Paperless Customs
 
-With the _Paperless Customs_ service, the extension transmits the customs invoice to DHL electronically, it does not have to be attached to the parcel. The service is available for _DHL Paket International_ shipments to Switzerland. It cannot be combined with _Postal Delivery Duty Paid_ (PDDP).
+With the _Paperless Customs_ service, the extension transmits the customs invoice to DHL electronically, it does not have to be attached to the parcel. The service is available for _DHL Paket International_ shipments from Germany to Switzerland. It cannot be combined with _Postal Delivery Duty Paid_ (PDDP).
 
 > If you declared the export, the export accompanying document still has to be attached to the parcel.
 
@@ -308,13 +308,15 @@ The service requires a signature, which is printed on the invoice. It can be con
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Customs Settings → Signature for Customs Documents
 ```
 
-* Signature image (PNG or JPEG, dark signature on a white or transparent background)
+* Signature image (PNG or JPEG, dark signature on a white or transparent background; the margin is cut off and the image is scaled down automatically)
 * Signatory name
 * Signatory job title
 
 ![en__customs_signature](uploads/d507b997c70483784b599271937ad75f/en__customs_signature.png)
 
-The invoice also shows your VAT number and the sender's customs reference. Configure at least one of them:
+Signature image, signatory name and job title are sensitive configuration values: `bin/magento app:config:dump` writes them to `app/etc/env.php`, not to `app/etc/config.php`.
+
+The invoice also shows your VAT number and the sender's customs reference. Configure at least one of them: the VAT number in the store information or the sender's customs reference for Switzerland.
 
 ```
 Stores → Configuration → General → General → Store Information
