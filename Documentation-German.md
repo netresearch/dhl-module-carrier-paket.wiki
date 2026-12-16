@@ -793,7 +793,7 @@ Die Extension speichert einen Eintrag mit dem Namen `nrshipping_data_storage` im
 
 ## Fehlerbehebung
 
-Die Spalte *Label Status* in der Bestelliste zeigt an, ob eine Labelerstellung fehlgeschlagen ist. In diesem Abschnitt werden verschiedene Möglichkeiten zum Aufspüren und Beheben von Fehlerursachen beschrieben. Falls Sie Fragen haben, die in diesem Abschnitt nicht beantwortet wurden, schauen Sie bitte in das [Support Portal (FAQ)](http://dhl.support.netresearch.de/).
+Die Spalte *Label Status* in der Bestelliste zeigt an, ob eine Labelerstellung fehlgeschlagen ist. In diesem Abschnitt werden verschiedene Möglichkeiten zum Aufspüren und Beheben von Fehlerursachen beschrieben. Falls Sie Fragen haben, die in diesem Abschnitt nicht beantwortet wurden, schauen Sie bitte in das [Support Portal (FAQ)](https://dhl.support.lufox.de/).
 
 ### Webservice-Antworten prüfen
 
@@ -906,6 +906,6 @@ Ausführliche Anweisungen zur Deinstallation des Moduls finden Sie in der Datei 
 
 ## Technischer Support
 
-Wenn Sie Fragen haben oder auf Probleme stoßen, werfen Sie bitte zuerst einen Blick in das Support-Portal (FAQ): https://dhl.support.netresearch.de
+Wenn Sie Fragen haben oder auf Probleme stoßen, werfen Sie bitte zuerst einen Blick in das Support-Portal (FAQ): https://dhl.support.lufox.de
 
-Sollte sich das Problem damit nicht beheben lassen, können Sie das Support-Team über das o.g. Portal oder per Mail unter <dhl.support@netresearch.de> kontaktieren.
+Sollte sich das Problem damit nicht beheben lassen, können Sie das Support-Team über das o.g. Portal oder per Mail unter <dhl.support@lufox.de> kontaktieren.
