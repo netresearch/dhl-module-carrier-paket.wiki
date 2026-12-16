@@ -6,7 +6,7 @@ The Post & DHL Shipping extension for Magento 2 enables merchants with shipping 
 
 ## Installation
 
-The Post & DHL Shipping extension for Magento 2 consists of multiple packages. As an integrator, you acquire the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-m2` from the [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html) which defines the composition of required packages. Proceed with the [installation via Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) or follow the [command line installation procedure](https://devdocs.magento.com/extensions/install/).
+The Post & DHL Shipping extension for Magento 2 consists of multiple packages. As an integrator, you acquire the [Composer metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-m2` from the [Adobe Commerce Marketplace](https://commercemarketplace.adobe.com/dhl-shipping-m2.html) which defines the composition of required packages. Install it with Composer as described in [Manage third-party extensions](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/tutorials/extensions).
 
 It is advised to install the additional package [`netresearch/module-shipping-inventory`](https://packagist.org/packages/netresearch/module-shipping-inventory) if you experience issues with Magento Inventory (MSI) stock deductions when creating shipping labels.
 
@@ -53,7 +53,9 @@ In order to use the Deutsche Post Internetmarke features, a "Portokasse" (prepai
 Stores → Configuration → Sales → Post & DHL Shipping → Deutsche Post Internetmarke → Account Settings
 ```
 
-Once the Portokasse credentials are configured, import shipping products and available page formats in the _Basic Setup_ group.
+Once the Portokasse credentials are configured, use the _Update Page Formats_ and _Update Product List_ buttons in the _Basic Setup_ group, then select a _Page Format_. Internetmarke labels cannot be created as long as no page format is selected.
+
+The product list is loaded from the Deutsche Post Products API. A weekly cron job keeps it up to date; use _Update Product List_ to load it at once, e.g. after updating the extension. The list includes the products _Warensendung 2.000_, _Großbrief Integral + Einschreiben + Rückschein_ and _Maxibrief Integral + Einschreiben + Rückschein_.
 
 ![en__dpim_basic_settings](uploads/d8470ce2ded0a5d72f8d53a305586e55/en__dpim_basic_settings.png)
 
@@ -136,7 +138,7 @@ Stores → Configuration → Sales → Shipping Settings → Parcel Processing �
 
 ![en__cod_reason_for_payment](uploads/d5cbe743969a127cd4f7369905426e99/en__cod_reason_for_payment.png)
 
-> Note that the DHL Parcel Germany web service accepts a maximum of 70 characters here. Configure the placeholders so that the total length will not exceed that limit, otherwise parts of the *Reason for Payment* will be cut off.
+> Note that the DHL Parcel Germany web service accepts two transfer notes of 35 characters each. The extension splits the *Reason for Payment* between words; text beyond 70 characters is cut off. Configure the placeholders so that the total length does not exceed that limit.
 
 #### Assign payment methods
 
@@ -185,6 +187,8 @@ For domestic shipments, the most important parameters are
 * shipping product
 * package tare weight
 * package dimensions (optional)
+
+Numbers in the packaging popup (weights, dimensions, quantities, customs values, postal charges) can be entered with a decimal comma or a decimal point. A value that cannot be read is rejected with a message.
 
 The item weight can be managed in the product catalog:
 
@@ -254,17 +258,26 @@ Stores → Configuration → Sales → Post & DHL Shipping → General Configura
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults
 ```
 
-* Customs values are derived from the catalog prices and tax configuration
-* Postal charges are taken from the order's shipping amount
-* Export description, HS code, and country of origin can be managed in the product catalog
+* Customs values are derived from the catalog prices and tax configuration and rounded to cents
+* Postal charges are the order's shipping amount including tax, less refunded shipping costs. They are declared once per order: each shipment declares its share of the amount that earlier shipping labels have not declared yet. The share is computed by item weight, or by item quantity if an item of the order has no weight. The packages of a shipment split it in whole cents, and their values add up exactly.
+* The packaging popup shows the postal charges of every package and updates them after each change. A value you enter is kept, and the other packages share the rest. Clear the field to have the value computed again. Postal charges accept at most two decimals and a maximum of 100000.
+* Notices above the packages tell you when the values you entered exceed the remaining postal charges, or when part of the remaining postal charges is not declared in this shipment.
+* Export description, HS code, and country of origin can be managed in the product catalog. Every item requires an export description; otherwise label creation fails and names the SKUs concerned.
+* Item weights are declared in kilograms, also for stores that use pounds
 * The package description and customs value are derived from the contained items
 * The remaining parameters can be configured in the module configuration
+
+![en__packaging_popup_postal_charges](uploads/e718bcbaa703299f21b567a5c8140856/en__packaging_popup_postal_charges.png)
 
 The sender's _Customs Reference Numbers_ can be configured per destination country, e.g. VOEC registration number for export to Norway, EORI number for EU countries.
 
 ![en__shipmentdefaults_customsrefno](uploads/d923abf3e7c49e30d74617457fbb35ee/en__shipmentdefaults_customsrefno.png)
 
-If customs duties and taxes were collected from the consumer during checkout, then select the PDDP service to announce that the sender handles import duties instead of the consignee.
+If customs duties and taxes were collected from the consumer during checkout, then select the PDDP service to announce that the sender handles import duties instead of the consignee. PDDP is only available for stores with EUR as base currency.
+
+If the customs value of the items in a package is 1000 EUR or more, the _Electronic Export Notification_ is selected automatically, and DHL Warenpost International is not offered for that package. Select the option yourself for lower values only if the export was declared electronically and the export accompanying document is attached to the parcel.
+
+Shipments to Northern Ireland (postcodes starting with BT) require no customs data. PDDP is not offered for them.
 
 
 #### Shipments to the USA and Puerto Rico
@@ -272,8 +285,10 @@ If customs duties and taxes were collected from the consumer during checkout, th
 US customs regulations impose additional requirements on shipments into the US customs territory (USA, Puerto Rico). The extension handles them automatically:
 
 * Every item requires a 10-digit US customs tariff number (HTSUS code). The packaging popup validates the input. Maintain the codes in the product catalog to enable batch processing.
-* The _Postal Delivery Duty Paid_ (PDDP) service is mandatory for shipments with a value of up to 2,500 USD and not permitted above (until 2026-07-23: 800 USD). The packaging popup pre-selects or locks the service accordingly.
-* Customs values and postal charges are transmitted to DHL in USD. Amounts in EUR are converted at DHL's fixed exchange rate of 0.85 EUR/USD (2,125 EUR = 2,500 USD); amounts of stores with USD base currency are transmitted unchanged. The packaging popup itself continues to display amounts in the store's base currency.
+* The _Postal Delivery Duty Paid_ (PDDP) service is decided per package, because each package is a DHL shipment of its own. It is mandatory for packages with a customs value of up to 2,500 USD and not available above; then the recipient pays the import duties. DHL returns parcels booked the wrong way, so the extension does not create such labels. The packaging popup pre-selects or locks the service accordingly.
+* Customs values and postal charges are transmitted to DHL in USD. Amounts in EUR are converted at DHL's fixed exchange rate of 0.85 EUR/USD (2,125 EUR = 2,500 USD). The value DHL receives decides about PDDP. The packaging popup itself continues to display amounts in the store's base currency.
+* PDDP is only available for stores with EUR as base currency. Stores with USD base currency transmit their amounts unchanged and cannot book PDDP.
+* DHL Warenpost International is not offered for shipments to the USA and Puerto Rico.
 
 ### How to ship to Switzerland with Paperless Customs
 
@@ -472,6 +487,8 @@ Besides the value-added services for consumers (available during checkout), the 
 
 * Routing validation (print only if codeable)
 * Visual check of age
+* Named person only
+* Recipient signature
 * Return shipment
 * Priority Shipping
 * Postal delivery duty paid (PDDP)
@@ -479,6 +496,8 @@ Besides the value-added services for consumers (available during checkout), the 
 * Additional insurance
 * Bulky goods
 * Retail outlet routing
+
+_Visual check of age_, _Named person only_ and _Recipient signature_ cannot be booked together.
 
 When creating a shipping label via the packaging popup, merchants can select which services to book with a shipment:
 
@@ -570,7 +589,7 @@ On form submission, the batch process gets executed with the selected settings i
 
 To process all pending orders automatically with no interaction,
 
-* [set up cron](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) and
+* [set up cron](https://experienceleague.adobe.com/en/docs/commerce-operations/configuration-guide/cli/configure-cron-jobs) and
 * configure automated shipping label processing via
   ```
   Stores → Configuration → Sales → Shipping Settings → Batch Processing → Shipping Label Automation
@@ -580,7 +599,7 @@ When using cron for fully automated processing, it is highly recommended to keep
 
 #### Batch size and failed orders
 
-The DHL web service accepts at most 30 shipments per request. Mass action and cron send larger batches in several requests automatically, per store view. If DHL rejects a request, only the orders of that request fail; the other orders still receive their labels. An order that does not pass the extension's own checks (e.g. a missing HTSUS code) fails on its own as well.
+The DHL web service accepts at most 30 shipments per request. Mass action and cron send larger batches in several requests automatically, per store view. If DHL rejects a shipment, only that order fails, and DHL's reason is added to its comments history; the other orders still receive their labels. If a whole request fails, only the orders of that request fail. An order that does not pass the extension's own checks (e.g. a missing HTSUS code) or causes an unexpected error fails on its own as well.
 
 Orders with label status _Failed_ are processed again by mass action and cron only if _Retry Failed Shipments_ is enabled:
 
@@ -654,7 +673,7 @@ Using the `{{baseUrl}}/V1/orders/:id` REST API call, the additional data relevan
         * `base_nrshipping_additional_fee`: The net service charge amount in the base currency
         * `base_nrshipping_additional_fee_incl_tax`: The gross service charge amount in the base currency
     * `extension_attributes.`
-        * `nrshipping_shipping_options.package`: Properties describing the parcel, e.g. weight, dimensions, shipping product to use
+        * `nrshipping_shipping_options.package`: Properties describing the parcel, e.g. weight, dimensions, customs value, electronic export notification, shipping product to use
         * `nrshipping_shipping_options.services`: Features and services to be booked with the shipment order, e.g. Cash on Delivery, Additional Insurance
 * `extension_attributes.shipping_assignments.items[].`
     * `extension_attributes.`
@@ -700,7 +719,7 @@ To enable on-demand returns, configure the *DHL Parcel Germany Returns* account 
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany Returns
 ```
 
-On Magento Commerce, refer to the [Magento Commerce RMA user documentation](https://docs.magento.com/user-guide/sales/returns.html) for more information about the native RMA process.
+On Magento Commerce, refer to the [Magento Commerce RMA user documentation](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/returns/returns) for more information about the native RMA process.
 
 On Magento Open Source, navigate to an order in the admin panel and click the _Create Returns_ button in the main actions toolbar. Confirm the sender address and select the items to return, then submit the form.
 
@@ -771,8 +790,8 @@ The extension sends customer data to the DHL web services for shipping fulfillme
 * If the *Pickup Location Delivery* (Packstation or Postfiliale) service was chosen, the consumer's **Postnumber** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
 * If *Postfiliale* delivery service was chosen and no "Postnumber" was specified, the consumer's **email address** is sent to the DHL Business Customer Shipping API to notify the consumer about parcel delivery.
 * If the *Neighbor Delivery* service was chosen, the **neighbor's address** is sent to the DHL Business Customer Shipping API to have the courier deliver the parcel to an alternate location.
-* If the *Paperless Customs* service was chosen, the customs invoice is sent to the DHL Business Customer Shipping API. It contains the consumer's **shipping address** and **ordered items** as well as the **phone number** and **email address** if these are also sent to DHL for the shipping label.
 * In order to book a return shipment label, the consumer's **shipping address** is sent to the DHL Returns API.
+* If the *Paperless Customs* service was chosen, the customs invoice is sent to the DHL Business Customer Shipping API. It contains the consumer's **shipping address** and **ordered items** as well as the **phone number** and **email address** if these are also sent to DHL for the shipping label.
 
 ### Storage in database
 
@@ -882,25 +901,7 @@ The _Print Only If Codeable_ option controls whether a shipping label should be 
 
 **Shipping options** (e.g. wrong weight or invalid service selections) can be corrected by shipping an order manually using the packaging popup.
 
-## Deutsche Post Direkt
-
-DHL Parcel Germany can support German online retailers with maintaining the quality of address data in their system. Deutsche Post Direkt GmbH, a subsidiary of the Deutsche Post DHL Group, offers interesting additional services related to shipping fulfillment:
-
-- **Datafactory AUTOCOMPLETE** offers automatic completion of German billing and delivery addresses in the store front.
-- **ADDRESSFACTORY** analyzes and revises shipping addresses in the system.
-
-Both services can be used optionally, individually or in combination. You can selectively install and use the corresponding modules individually or, if necessary, exclude them from the metapackage installation.
-
-The metapackage `dhl/shipping-m2` includes the modules `PostDirekt_Autocomplete` and `PostDirekt_Addressfactory` as supplementary modules for using the services of Deutsche Post Direkt.
-
-The modules communicate with the corresponding Deutsche Post Direkt web services. To receive necessary access credentials, a contract must be concluded with the provider.
-
-You can place an offer request [here](https://www.deutschepost.de/en/d/deutsche-post-direkt/kontakt-auswahl.html).
-
-You can find detailed documentation about the Deutsche Post Direkt modules' configuration and usage here:
-
-- [Datafactory AUTOCOMPLETE](https://postdirekt.support.netresearch.de/support/solutions/articles/12000053438)
-- [ADDRESSFACTORY](https://postdirekt.support.netresearch.de/support/solutions/articles/12000072297)
+Before sending a request, the extension checks the values against the limits of the DHL web service. Required values that DHL does not accept are reported with the field and its limit (_DHL does not accept the following values. Please correct them: …_). Optional values above the limits are shortened or left out.
 
 ## Uninstallation
 

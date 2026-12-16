@@ -6,7 +6,7 @@ Mit der Extension Post & DHL Shipping für Magento 2 können Händler, die aus D
 
 ## Installation
 
-Die Post & DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-m2` vom [Magento Marketplace](https://marketplace.magento.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Fahren Sie mit der [Installation über den Magento Extension Manager](https://docs.magento.com/marketplace/user_guide/buyers/install-extension.html) fort oder nutzen Sie die [Befehlszeilen-Installationsprozedur](https://devdocs.magento.com/extensions/install/).
+Die Post & DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-m2` vom [Adobe Commerce Marketplace](https://commercemarketplace.adobe.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Installieren Sie es mit Composer, wie unter [Manage third-party extensions](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/tutorials/extensions) beschrieben.
 
 Es wird empfohlen, das ergänzende Modul [`netresearch/module-shipping-inventory`](https://packagist.org/packages/netresearch/module-shipping-inventory) zu installieren, falls die Anpassung des Multi-Source-Lagerbestands (Magento Inventory, MSI) während der Erstellung von Sendungen und Versandetiketten nicht korrekt funktioniert.
 
@@ -53,7 +53,9 @@ Um Deutsche Post Internetmarke nutzen zu können, ist ein Portokasse-Guthabenkon
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Deutsche Post Internetmarke → Kontoeinstellungen
 ```
 
-Sobald die Zugangsdaten zur Portokasse konfiguriert sind, müssen die verfügbaren Versandprodukte und Druckformate in der _Grundkonfiguration_ abgerufen werden.
+Sobald die Zugangsdaten zur Portokasse konfiguriert sind, rufen Sie in der _Grundkonfiguration_ über _Druckformate aktualisieren_ und _Produktliste aktualisieren_ die Druckformate und Versandprodukte ab. Wählen Sie anschließend ein _Druckformat_ aus – ohne Druckformat lassen sich keine Internetmarke-Labels erstellen.
+
+Die Produktliste stammt aus der Products API der Deutschen Post. Ein wöchentlicher Cronjob hält sie aktuell; mit _Produktliste aktualisieren_ laden Sie sie sofort, etwa nach einem Update der Extension. Die Liste enthält auch die Produkte _Warensendung 2.000_, _Großbrief Integral + Einschreiben + Rückschein_ und _Maxibrief Integral + Einschreiben + Rückschein_.
 
 ![de__dpim_basic_settings](uploads/3ae2cd1f75bd60bc1a52efefa1e6a206/de__dpim_basic_settings.png)
 
@@ -128,12 +130,12 @@ Paket & Waren → Versenden → Einstellungen → Nachnahme
 Um eingehende Zahlungen den Bestellungen zuordnen zu können, kann in der Modulkonfiguration der *Verwendungszweck* (mit Platzhaltern) eingegeben werden. Diese Informationen erscheinen auf dem Kontoauszug.
 
 ```
-Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Verwendungszweck Nachnahmezahlung
+Stores → Konfiguration → Verkäufe → Versandeinstellungen → Sendungsverarbeitung → Verwendungszweck Nachnahmezahlung
 ```
 
 ![de__cod_reason_for_payment](uploads/766e52969ca9e5df525c39a0e96e70b4/de__cod_reason_for_payment.png)
 
-> Beachten Sie, dass der DHL Paket Webservice hier maximal 70 Zeichen akzeptiert. Konfigurieren Sie die Platzhalter so, dass die Gesamtlänge diese Grenze nicht überschreitet. Anderenfalls werden Teile des Verwendungszwecks abgeschnitten.
+> Der DHL Paket Webservice nimmt zwei Verwendungszweckzeilen mit je 35 Zeichen an. Die Extension teilt den Verwendungszweck zwischen den Wörtern auf; was über 70 Zeichen hinausgeht, wird abgeschnitten. Konfigurieren Sie die Platzhalter so, dass die Gesamtlänge diese Grenze nicht überschreitet.
 
 #### Zahlarten zuweisen
 
@@ -182,6 +184,8 @@ Für nationale Sendungen sind die wichtigsten Parameter:
 * Versandprodukt
 * Verpackungsgewicht (Tara)
 * Verpackungsmaße (optional)
+
+Zahlen im Packaging-Popup (Gewichte, Maße, Mengen, Zollwerte, Versandkosten) können Sie mit Dezimalkomma oder Dezimalpunkt eingeben. Werte, die sich nicht als Zahl lesen lassen, lehnt das Popup mit einer Meldung ab.
 
 Das Artikelgewicht kann (und sollte) im Produktkatalog verwaltet werden:
 
@@ -250,17 +254,26 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → Allgemei
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen
 ```
 
-* Zollwert wird berechnet aus Artikelpreisen und Steuerkonfiguration
-* Versandkosten werden aus der Bestellung übernommen
-* Exportbeschreibung, HS-Code und Ursprungsland können im Katalog verwaltet werden
+* Zollwert wird berechnet aus Artikelpreisen und Steuerkonfiguration und auf Cent gerundet
+* Als Versandkosten gelten die Versandkosten der Bestellung inklusive Steuer, abzüglich erstatteter Versandkosten. Sie werden je Bestellung einmal angegeben: Jede Lieferung meldet ihren Anteil an dem Betrag, den frühere Versandetiketten noch nicht gemeldet haben. Der Anteil richtet sich nach dem Artikelgewicht – hat ein Artikel der Bestellung kein Gewicht, nach der Stückzahl. Auf die Pakete einer Lieferung wird er centgenau aufgeteilt, ohne dass dabei ein Cent verloren geht.
+* Das Packaging-Popup zeigt die Versandkosten jedes Pakets an und aktualisiert sie nach jeder Änderung. Einen von Hand eingetragenen Wert behält es bei, die übrigen Pakete teilen sich den Rest. Leeren Sie das Feld, wird der Wert wieder berechnet. Erlaubt sind höchstens zwei Nachkommastellen und ein Höchstwert von 100000.
+* Hinweise über den Paketen zeigen an, wenn die von Hand eingetragenen Werte die restlichen Versandkosten übersteigen oder ein Teil der restlichen Versandkosten in dieser Lieferung nicht gemeldet wird.
+* Exportbeschreibung, HS-Code und Ursprungsland können im Katalog verwaltet werden. Jeder Artikel braucht eine Exportbeschreibung, sonst schlägt die Label-Erstellung fehl und nennt die betroffenen SKUs.
+* Artikelgewichte werden in Kilogramm übermittelt, auch wenn der Shop mit Pfund arbeitet
 * Paketbeschreibung basiert auf den einzelnen Artikeln
 * Die übrigen Parameter können in der Modulkonfiguration eingestellt werden
 
-Die _Kennummer für Zollzwecke_ des Absenders kann je Zielland konfiguriert werden, bspw. VOEC-Nummer für den Versand nach Norwegen oder EORI-Nummer für EU-Länder.
+![de__packaging_popup_postal_charges](uploads/e29b78a4e89a1c9d3f511e002bb4289c/de__packaging_popup_postal_charges.png)
+
+Die _Kennnummern für Zollzwecke_ des Absenders kann je Zielland konfiguriert werden, bspw. VOEC-Nummer für den Versand nach Norwegen oder EORI-Nummer für EU-Länder.
 
 ![de__shipmentdefaults_customsrefno](uploads/2f181b9a35b0c4918641fac135765ddb/de__shipmentdefaults_customsrefno.png)
 
-Sollten Sie anfallende Steuern und Abgaben bereits im Checkout vom Kunden erhoben haben, dann wählen Sie den Service _Postal Delivery Duty Paid_ (PDDP) um sicherzustellen, dass der Versender anstelle des Empfängers die Abgaben abführt.
+Sollten Sie anfallende Steuern und Abgaben bereits im Checkout vom Kunden erhoben haben, dann wählen Sie den Service _Postal Delivery Duty Paid_ (PDDP), damit der Versender anstelle des Empfängers die Abgaben abführt. PDDP steht nur Shops mit der Basiswährung EUR zur Verfügung.
+
+Beträgt der Zollwert der Artikel eines Pakets 1000 EUR oder mehr, wählt die Extension _Sendung mit Ausfuhranmeldung_ automatisch aus; DHL Warenpost International wird für dieses Paket dann nicht angeboten. Bei geringeren Werten wählen Sie die Option nur selbst aus, wenn die Ausfuhr elektronisch angemeldet wurde und das Ausfuhrbegleitdokument am Paket angebracht ist.
+
+Sendungen nach Nordirland (Postleitzahlen beginnend mit BT) brauchen keine Zolldaten. PDDP wird für sie nicht angeboten.
 
 
 #### Sendungen in die USA und nach Puerto Rico
@@ -268,8 +281,10 @@ Sollten Sie anfallende Steuern und Abgaben bereits im Checkout vom Kunden erhobe
 Für Sendungen in das US-Zollgebiet (USA, Puerto Rico) gelten zusätzliche Zollvorgaben, die die Extension automatisch umsetzt:
 
 * Jeder Artikel benötigt eine 10-stellige US-Zolltarifnummer (HTSUS-Code). Das Packaging-Popup validiert die Eingabe. Für die Stapelverarbeitung müssen die Codes im Produktkatalog gepflegt sein.
-* Der Service _Postal Delivery Duty Paid_ (PDDP) ist für Sendungen mit einem Warenwert bis 2.500 USD verpflichtend und darüber nicht zulässig (bis 23.07.2026: 800 USD). Das Packaging-Popup wählt den Service entsprechend vor bzw. sperrt ihn.
-* Zollwerte und Versandkosten/Gebühren werden in USD an DHL übermittelt. EUR-Beträge rechnet die Extension zum festen DHL-Kurs von 0,85 EUR/USD um (2.125 EUR = 2.500 USD); Beträge von Shops mit Basiswährung USD werden unverändert übermittelt. Das Packaging-Popup zeigt Beträge weiterhin in der Basiswährung des Shops an.
+* Über den Service _Postal Delivery Duty Paid_ (PDDP) wird je Paket entschieden, denn jedes Paket ist bei DHL eine eigene Sendung. Bis zu einem Zollwert von 2.500 USD ist PDDP Pflicht, darüber nicht verfügbar; dann zahlt der Empfänger die Einfuhrabgaben. Falsch gebuchte Pakete schickt DHL zurück, deshalb erstellt die Extension für sie kein Label. Das Packaging-Popup wählt den Service entsprechend vor bzw. sperrt ihn.
+* Zollwerte und Versandkosten/Gebühren werden in USD an DHL übermittelt. EUR-Beträge rechnet die Extension zum festen DHL-Kurs von 0,85 EUR/USD um (2.125 EUR = 2.500 USD). Maßgeblich für PDDP ist der Wert, den DHL erhält. Das Packaging-Popup zeigt Beträge weiterhin in der Basiswährung des Shops an.
+* PDDP steht nur Shops mit der Basiswährung EUR zur Verfügung. Shops mit der Basiswährung USD übermitteln ihre Beträge unverändert und können PDDP nicht buchen.
+* DHL Warenpost International wird für Sendungen in die USA und nach Puerto Rico nicht angeboten.
 
 ### Versand in die Schweiz mit Paperless Customs
 
@@ -468,6 +483,8 @@ Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DH
 
 * Adress-Validierung (Leitkodierung)
 * Alterssichtprüfung
+* Persönliche Übergabe
+* Empfängerunterschrift
 * Beilege-Retoure
 * Bevorzugter Transport
 * Übernahme der Einfuhrabgaben (PDDP)
@@ -475,6 +492,8 @@ Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DH
 * Zusatzversicherung
 * Sperrgut
 * Filialrouting
+
+_Alterssichtprüfung_, _Persönliche Übergabe_ und _Empfängerunterschrift_ lassen sich nicht zusammen buchen.
 
 Beim Erstellen eines Versandlabels über das Packaging-Popup können Händler die gewünschten Services wählen:
 
@@ -568,7 +587,7 @@ Nach dem Absenden des Formulars wird die Massenverarbeitung mit den gewählten E
 
 Um alle wartenden Bestellungen automatisch zu verarbeiten
 
-* [richten Sie Cronjobs ein](https://devdocs.magento.com/guides/v2.3/config-guide/cli/config-cli-subcommands-cron.html#create-or-remove-the-magento-crontab) und
+* [richten Sie Cronjobs ein](https://experienceleague.adobe.com/en/docs/commerce-operations/configuration-guide/cli/configure-cron-jobs) und
 * konfigurieren Sie die automatische Label-Erstellung unter
   ```
   Stores → Konfiguration → Verkäufe → Versandeinstellungen → Massenverarbeitung → Automatische Erzeugung von Versandetiketten
@@ -578,7 +597,7 @@ Wenn Sie Cronjobs für die vollautomatische Verarbeitung verwenden, wird dringen
 
 #### Anzahl je Anfrage und fehlgeschlagene Bestellungen
 
-Der DHL Paket-Webservice nimmt höchstens 30 Sendungen je Anfrage an. Massenaktion und Cron teilen größere Mengen automatisch auf mehrere Anfragen auf, getrennt nach Store-View. Lehnt DHL eine Anfrage ab, schlagen nur die Bestellungen dieser Anfrage fehl; die übrigen Bestellungen erhalten ihre Label. Eine Bestellung, die die Prüfungen der Extension nicht besteht (z.B. wegen eines fehlenden HTSUS-Codes), schlägt ebenfalls allein fehl.
+Der DHL Paket-Webservice nimmt höchstens 30 Sendungen je Anfrage an. Massenaktion und Cron teilen größere Mengen automatisch auf mehrere Anfragen auf, getrennt nach Store-View. Lehnt DHL eine Sendung ab, schlägt nur diese Bestellung fehl, und die Begründung von DHL erscheint in ihren Bestellkommentaren; die übrigen Bestellungen erhalten ihre Label. Scheitert eine Anfrage als Ganzes, schlagen nur die Bestellungen dieser Anfrage fehl. Eine Bestellung, die die Prüfungen der Extension nicht besteht (z.B. wegen eines fehlenden HTSUS-Codes) oder einen unerwarteten Fehler auslöst, schlägt ebenfalls allein fehl.
 
 Bestellungen mit dem Label-Status _Fehlgeschlagen_ verarbeiten Massenaktion und Cron nur dann erneut, wenn die _Wiederholung fehlgeschlagener Sendungen_ aktiviert ist:
 
@@ -652,7 +671,7 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
         * `base_nrshipping_additional_fee`: Netto-Serviceaufschlag in Basiswährung
         * `base_nrshipping_additional_fee_incl_tax`: Brutto-Serviceaufschlag in Basiswährung
     * `extension_attributes.`
-        * `nrshipping_shipping_options.package`: Paket-Parameter, z.B. Gewicht, Maße, DHL-Versandprodukt
+        * `nrshipping_shipping_options.package`: Paket-Parameter, z.B. Gewicht, Maße, Zollwert, Ausfuhranmeldung, DHL-Versandprodukt
         * `nrshipping_shipping_options.services`: Weitere Services, z.B. Nachnahme, Zusatzversicherung
 * `extension_attributes.shipping_assignments.items[].`
     * `extension_attributes.`
@@ -698,7 +717,7 @@ Um Online-Retoure zu aktivieren, müssen die Login-Daten für *DHL Paket Retoure
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket Retoure
 ```
 
-Um Retourenlabels auf Magento Commerce zu erzeugen, folgen Sie der [Magento Commerce RMA user documentation](https://docs.magento.com/user-guide/sales/returns.html).
+Um Retourenlabels auf Magento Commerce zu erzeugen, folgen Sie der [Magento Commerce RMA user documentation](https://experienceleague.adobe.com/en/docs/commerce-admin/stores-sales/order-management/returns/returns).
 
 Um Retourenlabels auf Magento Open Source zu erzeugen, öffnen Sie eine Bestellung im Händlerbereich und betätigen Sie die Schaltfläche _Rücksendung erzeugen_ in der Aktionsleiste. Bestätigen Sie die Absenderadresse und wählen Sie die zu retournierenden Artikel. Übermitteln Sie abschließend das Formular.
 
@@ -770,8 +789,8 @@ Die Post & DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versa
 * Wenn der Service *Zustellung an Abholort* (Packstation oder Postfiliale) ausgewählt wurde, wird die **Postnummer des Käufers** an die DHL Business Customer Shipping API gesendet, um den Käufer über die Paketzustellung zu informieren.
 * Wenn die Zustellung an eine *Postfiliale* ausgewählt wurde und keine Postnummer angegeben wurde, wird die **E-Mail-Adresse** des Käufers an die DHL Business Customer Shipping API gesendet, um den Käufer über die Paketzustellung zu informieren.
 * Wenn der Service *Nachbarschaftszustellung* ausgewählt wurde, wird die **Adresse des Nachbarn** an die DHL Business Customer Shipping API gesendet, damit der Paketbote das Paket dorthin liefert.
-* Wenn der Service *Paperless Customs* ausgewählt wurde, wird die Rechnung für Zollzwecke an die DHL Business Customer Shipping API gesendet. Sie enthält die **Empfängeradresse** und die **bestellten Artikel** des Käufers sowie **Telefonnummer** und **E-Mail-Adresse**, sofern diese auch für das Versandlabel an DHL gesendet werden.
 * Um ein Retourenlabel zu buchen, wird die **Empfängeradresse** des Käufers an die DHL Retouren API gesendet.
+* Wenn der Service *Paperless Customs* ausgewählt wurde, wird die Rechnung für Zollzwecke an die DHL Business Customer Shipping API gesendet. Sie enthält die **Empfängeradresse** und die **bestellten Artikel** des Käufers sowie **Telefonnummer** und **E-Mail-Adresse**, sofern diese auch für das Versandlabel an DHL gesendet werden.
 
 ### Speicherung in Datenbank
 
@@ -880,25 +899,7 @@ Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeabl
 
 **Versandoptionen** (z.B. falsches Gewicht oder ungültige Serviceauswahl bzw. -kombination) können korrigiert werden, indem eine Bestellung manuell über das Packaging-Popup verarbeitet wird.
 
-## Deutsche Post Direkt
-
-DHL Paket kann Sie als Versandhändler in Deutschland bei Ihrer Aufgabe der Erhaltung der Adressdatenqualität in Ihrem System unterstützen. Die Deutsche Post Direkt GmbH, eine 100%ige Konzerntochter, bietet hierzu interessante versandnahe Zusatzservices an:
-
-- **Datafactory AUTOCOMPLETE** bietet Kunden im Shop-Frontend eine automatische Vervollständigung für Rechnungs- und Lieferadressen in Deutschland.
-- **ADDRESSFACTORY** ermöglicht Ihnen die automatische Analyse und Korrektur von Versandadressen in Ihrem Shopsystem.
-
-Beide Services können optional, einzeln oder in Kombination genutzt werden. Sie können die entsprechenden Module selektiv einzeln installieren und nutzen oder diese ggf. auch von der Installation durch das Metapackage ausschließen.
-
-Das Metapackage `dhl/shipping-m2` bringt die Module `PostDirekt_Autocomplete` und `PostDirekt_Addressfactory` als ergänzenden Module für die Nutzung der Services der Deutschen Post Direkt mit.
-
-Die Module kommunizieren mit den entsprechenden Services der Deutsche Post Direkt. Zur Nutzung ist eine entsprechende vertragliche Grundlage mit dem Anbieter Deutsche Post Direkt erforderlich. In diesem Rahmen erhalten Sie auch die notwendigen Zugangsdaten zur Nutzung der Module vom Anbieter.
-
-Eine entsprechende Angebotsanfrage können Sie [hier platzieren](https://www.deutschepost.de/de/d/deutsche-post-direkt/kontakt-auswahl.html).
-
-Ausführliche Anwendungs-Dokumentationen rund um Konfiguration und Nutzung der Module von Deutsche Post Direkt finden Sie hier:
-
-- [Dokumentation Datafactory AUTOCOMPLETE](https://postdirekt.support.netresearch.de/support/solutions/articles/12000053438)
-- [Dokumentation ADDRESSFACTORY](https://postdirekt.support.netresearch.de/support/solutions/articles/12000072297)
+Vor jeder Anfrage prüft die Extension die Werte gegen die Grenzen des DHL Webservice. Pflichtangaben, die DHL nicht annimmt, meldet sie mit Feld und Grenzwert (_DHL akzeptiert folgende Werte nicht. Bitte korrigieren: …_). Optionale Angaben über den Grenzen werden gekürzt oder weggelassen.
 
 ## Deinstallation
 
