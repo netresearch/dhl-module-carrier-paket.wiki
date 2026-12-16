@@ -1,15 +1,188 @@
+<span class="toc-anchor anchor-level-1" id="post-%26-dhl-shipping-f%C3%BCr-magento-2"></span>
 # Post & DHL Shipping für Magento 2
 
 Mit der Extension Post & DHL Shipping für Magento 2 können Händler, die aus Deutschland versenden, Sendungen mit DHL Paket und Deutsche Post abwickeln. Versandlabels können gebucht und storniert werden. Der Lieferfortschritt kann über die integrierte Tracking-Funktion verfolgt werden. Retourenaufkleber können durch Händler oder Kunden erzeugt werden.
 
-[[_TOC_]]
+<div class="toc">
+<ul>
+<li>
+<a href="#installation">Installation</a>
+<ul>
+<li>
+<a href="#migration-von-dhl-shipping-version-1">Migration von DHL Shipping Version 1</a>
+</ul>
+</li>
+<li>
+<a href="#anforderungen-f%C3%BCr-produktivbetrieb">Anforderungen für Produktivbetrieb</a>
+</li>
+<li>
+<a href="#szenarien">Szenarien</a>
+<ul>
+<li>
+<a href="#checkout-mit-dhl-paket">Checkout mit DHL Paket</a>
+<ul>
+<li>
+<a href="#store-konfiguration">Store-Konfiguration</a>
+</li>
+<li>
+<a href="#konfiguration-der-versandkosten">Konfiguration der Versandkosten</a>
+</li>
+<li>
+<a href="#modulkonfiguration">Modulkonfiguration</a>
+</ul>
+</li>
+<li>
+<a href="#nutzung-von-nachnahme-%28cash-on-delivery%2C-cod%29">Nutzung von Nachnahme (Cash on Delivery, CoD)</a>
+<ul>
+<li>
+<a href="#bankkonto-einrichten">Bankkonto einrichten</a>
+</li>
+<li>
+<a href="#zahlarten-zuweisen">Zahlarten zuweisen</a>
+</ul>
+</li>
+<li>
+<a href="#erstellen-eines-nationalen-versandauftrags">Erstellen eines nationalen Versandauftrags</a>
+</li>
+<li>
+<a href="#erstellen-eines-internationalen-versandauftrags-mit-zollpapieren">Erstellen eines internationalen Versandauftrags mit Zollpapieren</a>
+<ul>
+<li>
+<a href="#sendungen-in-die-usa-und-nach-puerto-rico">Sendungen in die USA und nach Puerto Rico</a>
+</ul>
+</li>
+<li>
+<a href="#versand-in-die-schweiz-mit-paperless-customs">Versand in die Schweiz mit Paperless Customs</a>
+<ul>
+<li>
+<a href="#unterschrift-und-zolldaten-einrichten">Unterschrift und Zolldaten einrichten</a>
+</li>
+<li>
+<a href="#paperless-customs-buchen">Paperless Customs buchen</a>
+</li>
+<li>
+<a href="#fehler-bei-der-%C3%BCbermittlung">Fehler bei der Übermittlung</a>
+</li>
+<li>
+<a href="#rechnungen-herunterladen-und-aufbewahren">Rechnungen herunterladen und aufbewahren</a>
+</ul>
+</li>
+<li>
+<a href="#aufdruck-eines-logos-auf-das-versandlabel">Aufdruck eines Logos auf das Versandlabel</a>
+</li>
+<li>
+<a href="#zugriff-auf-versandlabel">Zugriff auf Versandlabel</a>
+</li>
+<li>
+<a href="#versandlabel-per-e-mail-versenden">Versandlabel per E-Mail versenden</a>
+</li>
+<li>
+<a href="#dhl-zusatzservices-anbieten-%28f%C3%BCr-k%C3%A4ufer%29">DHL-Zusatzservices anbieten (für Käufer)</a>
+</li>
+<li>
+<a href="#lieferungen-an-dhl-abholorte-%28f%C3%BCr-k%C3%A4ufer%29">Lieferungen an DHL-Abholorte (für Käufer)</a>
+</li>
+<li>
+<a href="#buchen-weiterer-services-%28f%C3%BCr-h%C3%A4ndler%29">Buchen weiterer Services (für Händler)</a>
+</li>
+<li>
+<a href="#dhl-zusatzservices-in-bestellbest%C3%A4tigungs--und-versandbest%C3%A4tigungsemail">DHL-Zusatzservices in Bestellbestätigungs- und Versandbestätigungsemail</a>
+</li>
+<li>
+<a href="#sendungsverfolgung-%28tracking%29">Sendungsverfolgung (Tracking)</a>
+</li>
+<li>
+<a href="#massenverarbeitung-von-sendungen">Massenverarbeitung von Sendungen</a>
+<ul>
+<li>
+<a href="#massenaktion">Massenaktion</a>
+</li>
+<li>
+<a href="#interaktive-massenaktion">Interaktive Massenaktion</a>
+</li>
+<li>
+<a href="#cron">Cron</a>
+</li>
+<li>
+<a href="#anzahl-je-anfrage-und-fehlgeschlagene-bestellungen">Anzahl je Anfrage und fehlgeschlagene Bestellungen</a>
+</ul>
+</li>
+<li>
+<a href="#stornieren-von-sendungen">Stornieren von Sendungen</a>
+</li>
+<li>
+<a href="#%C3%BCberblick-%C3%BCber-den-label-status-von-bestellungen">Überblick über den Label-Status von Bestellungen</a>
+</li>
+<li>
+<a href="#export-von-versandinformationen">Export von Versandinformationen</a>
+</li>
+<li>
+<a href="#erstellung-von-retouren">Erstellung von Retouren</a>
+<ul>
+<li>
+<a href="#beilegeretoure">Beilegeretoure</a>
+</li>
+<li>
+<a href="#online-retoure-im-h%C3%A4ndlerbereich">Online-Retoure im Händlerbereich</a>
+</li>
+<li>
+<a href="#online-retoure-im-kundenbereich">Online-Retoure im Kundenbereich</a>
+</li>
+<li>
+<a href="#versenden-von-retourenlabels-via-e-mail">Versenden von Retourenlabels via E-Mail</a>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<a href="#datenschutz">Datenschutz</a>
+<ul>
+<li>
+<a href="#daten%C3%BCbertragung-an-dhl">Datenübertragung an DHL</a>
+</li>
+<li>
+<a href="#speicherung-in-datenbank">Speicherung in Datenbank</a>
+</li>
+<li>
+<a href="#speicherung-in-logdateien">Speicherung in Logdateien</a>
+</li>
+<li>
+<a href="#cookies-und-local-storage">Cookies und Local Storage</a>
+</ul>
+</li>
+<li>
+<a href="#fehlerbehebung">Fehlerbehebung</a>
+<ul>
+<li>
+<a href="#webservice-antworten-pr%C3%BCfen">Webservice-Antworten prüfen</a>
+</li>
+<li>
+<a href="#stornierung-nach-einem-verarbeitungsfehler">Stornierung nach einem Verarbeitungsfehler</a>
+</li>
+<li>
+<a href="#log-dateien-pr%C3%BCfen">Log-Dateien prüfen</a>
+</li>
+<li>
+<a href="#fehler-beheben">Fehler beheben</a>
+</ul>
+</li>
+<li>
+<a href="#deinstallation">Deinstallation</a>
+</li>
+<li>
+<a href="#technischer-support">Technischer Support</a>
+</li>
+</ul>
+</div>
 
+<span class="toc-anchor anchor-level-2" id="installation"></span>
 ## Installation
 
 Die Post & DHL Shipping-Extension für Magento 2 besteht aus mehreren Paketen. Als Integrator erhalten Sie das [Composer-Metapackage](https://getcomposer.org/doc/04-schema.md#type) `dhl/shipping-m2` vom [Adobe Commerce Marketplace](https://commercemarketplace.adobe.com/dhl-shipping-m2.html), das die Zusammensetzung der erforderlichen Pakete definiert. Installieren Sie es mit Composer, wie unter [Manage third-party extensions](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/tutorials/extensions) beschrieben.
 
 Es wird empfohlen, das ergänzende Modul [`netresearch/module-shipping-inventory`](https://packagist.org/packages/netresearch/module-shipping-inventory) zu installieren, falls die Anpassung des Multi-Source-Lagerbestands (Magento Inventory, MSI) während der Erstellung von Sendungen und Versandetiketten nicht korrekt funktioniert.
 
+<span class="toc-anchor anchor-level-3" id="migration-von-dhl-shipping-version-1"></span>
 ### Migration von DHL Shipping Version 1
 
 Wenn Sie DHL Shipping auf Version 2 aktualisieren, dann werden die wesentlichen Daten automatisch übernommen:
@@ -25,6 +198,7 @@ Stores → Konfiguration → Verkäufe → Versandeinstellungen
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL
 ```
 
+<span class="toc-anchor anchor-level-2" id="anforderungen-f%C3%BCr-produktivbetrieb"></span>
 ## Anforderungen für Produktivbetrieb
 
 Die Extension kommuniziert mit verschiedenen Webservices. Die Integration von DHL Paket kann im Sandbox-Modus getestet werden.
@@ -59,12 +233,15 @@ Die Produktliste stammt aus der Products API der Deutschen Post. Ein wöchentlic
 
 ![de__dpim_basic_settings](uploads/3ae2cd1f75bd60bc1a52efefa1e6a206/de__dpim_basic_settings.png)
 
+<span class="toc-anchor anchor-level-2" id="szenarien"></span>
 ## Szenarien
 
 Im folgenden Abschnitt werden allgemeine Anwendungsfälle für die Versandabwicklung beschrieben. Die einzelnen Kapitel erläutern die Anforderungen und Abläufe.
 
+<span class="toc-anchor anchor-level-3" id="checkout-mit-dhl-paket"></span>
 ### Checkout mit DHL Paket
 
+<span class="toc-anchor anchor-level-4" id="store-konfiguration"></span>
 #### Store-Konfiguration
 
 Die Extension unterstützt nur den Versand aus Deutschland. Es ist wichtig, die Store-Konfiguration dementsprechend vorzunehmen:
@@ -85,6 +262,7 @@ Stores → Konfiguration → Verkäufe → Versandeinstellungen → Ursprung
 
 Beachten Sie, dass alle Adressen gültig sein müssen. Daten wie "Teststr. 123" funktionieren nicht.
 
+<span class="toc-anchor anchor-level-4" id="konfiguration-der-versandkosten"></span>
 #### Konfiguration der Versandkosten
 
 Um den DHL-Versand für Kunden anbieten zu können, muss mindestens eine Versandmethode konfiguriert und mit der Extension verknüpft sein. Navigieren Sie zum Konfigurieren einer Versandart zum Abschnitt _Versandarten_. Im folgenden Beispiel wird die integrierte Versandmethode _Flat Rate (Festpreis)_ verwendet.
@@ -99,6 +277,7 @@ Die anfallenden *Versandkosten* richten sich nach Ihrem individuellen Vertrag. D
 
 ![de__flatrate_settings](uploads/1fb03d3039d62a3fa47deae1dbcf51cf/de__flatrate_settings.png)
 
+<span class="toc-anchor anchor-level-4" id="modulkonfiguration"></span>
 #### Modulkonfiguration
 
 Navigieren Sie in die Konfiguration der Versandart _DHL Paket_:
@@ -113,10 +292,12 @@ Wählen Sie im Abschnitt _Checkout-Darstellung_ die Offline-Versandart aus, die 
 
 ![de__paket_checkout_presentation](uploads/1f381d1ddf8b6f8d4e92643a993d540a/de__paket_checkout_presentation.png)
 
+<span class="toc-anchor anchor-level-3" id="nutzung-von-nachnahme-%28cash-on-delivery%2C-cod%29"></span>
 ### Nutzung von Nachnahme (Cash on Delivery, CoD)
 
 DHL Paket bietet die Zustellung von Paketsendungen per Nachnahme (Cash on Delivery) an. Der eingezogene Betrag wird auf das im DHL Geschäftskundenportal konfigurierte Standard-Bankkonto überwiesen.
 
+<span class="toc-anchor anchor-level-4" id="bankkonto-einrichten"></span>
 #### Bankkonto einrichten
 
 Gehen Sie im DHL Geschäftskundenportal in den Abschnitt:
@@ -137,6 +318,7 @@ Stores → Konfiguration → Verkäufe → Versandeinstellungen → Sendungsvera
 
 > Der DHL Paket Webservice nimmt zwei Verwendungszweckzeilen mit je 35 Zeichen an. Die Extension teilt den Verwendungszweck zwischen den Wörtern auf; was über 70 Zeichen hinausgeht, wird abgeschnitten. Konfigurieren Sie die Platzhalter so, dass die Gesamtlänge diese Grenze nicht überschreitet.
 
+<span class="toc-anchor anchor-level-4" id="zahlarten-zuweisen"></span>
 #### Zahlarten zuweisen
 
 In der Modulkonfiguration müssen Nachnahmezahlarten explizit als solche markiert werden. Wenn der Kunde eine Bestellung mit einer dieser Zahlarten aufgibt, ist auf dem Versandetikett ein Nachnahme-Indikator (schwarzes Dreieck) zu sehen, und der Paketbote holt die Zahlung beim Empfänger ab.
@@ -155,6 +337,7 @@ Zahlarten, die hier mit Nachnahme verknüpft wurden, werden im Checkout automati
 
 > Beachten Sie, dass Nachnahmesendungen nicht in mehrere Teilsendungen (Partial Shipments) aufgeteilt werden können.
 
+<span class="toc-anchor anchor-level-3" id="erstellen-eines-nationalen-versandauftrags"></span>
 ### Erstellen eines nationalen Versandauftrags
 
 Sofern die [Konfiguration der Extension](#checkout-mit-dhl-paket) vollständig ist, können Bestellungen mit der DHL Versandart angelegt werden.
@@ -219,6 +402,7 @@ Verkäufe → Lieferungen → Anzeigen → Versand und Tracking Information → 
 Verkäufe → Bestellungen → Anzeigen → Lieferungen → Anzeigen → Versand und Tracking Information → Versandetikett erstellen...
 ```
 
+<span class="toc-anchor anchor-level-3" id="erstellen-eines-internationalen-versandauftrags-mit-zollpapieren"></span>
 ### Erstellen eines internationalen Versandauftrags mit Zollpapieren
 
 Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](#erstellen-eines-nationalen-versandauftrags). Wenn eine Sendung Zollpapiere erfordert, erscheinen im DHL Packaging-Popup zusätzliche Eingabefelder:
@@ -276,6 +460,7 @@ Beträgt der Zollwert der Artikel eines Pakets 1000 EUR oder mehr, wählt die Ex
 Sendungen nach Nordirland (Postleitzahlen beginnend mit BT) brauchen keine Zolldaten. PDDP wird für sie nicht angeboten.
 
 
+<span class="toc-anchor anchor-level-4" id="sendungen-in-die-usa-und-nach-puerto-rico"></span>
 #### Sendungen in die USA und nach Puerto Rico
 
 Für Sendungen in das US-Zollgebiet (USA, Puerto Rico) gelten zusätzliche Zollvorgaben, die die Extension automatisch umsetzt:
@@ -286,6 +471,7 @@ Für Sendungen in das US-Zollgebiet (USA, Puerto Rico) gelten zusätzliche Zollv
 * PDDP steht nur Shops mit der Basiswährung EUR zur Verfügung. Shops mit der Basiswährung USD übermitteln ihre Beträge unverändert und können PDDP nicht buchen.
 * DHL Warenpost International wird für Sendungen in die USA und nach Puerto Rico nicht angeboten.
 
+<span class="toc-anchor anchor-level-3" id="versand-in-die-schweiz-mit-paperless-customs"></span>
 ### Versand in die Schweiz mit Paperless Customs
 
 Mit dem Service _Paperless Customs_ übermittelt die Extension die Rechnung für Zollzwecke elektronisch an DHL, sie muss nicht am Paket angebracht werden. Der Service ist für Sendungen mit _DHL Paket International_ aus Deutschland in die Schweiz verfügbar. Er kann nicht mit _Postal Delivery Duty Paid_ (PDDP) kombiniert werden.
@@ -296,6 +482,7 @@ Die Extension erstellt für jedes Paket eine eigene Rechnung in englischer Sprac
 
 Die Rechnung ist nur für den Zoll bestimmt und ersetzt nicht die Rechnung an den Käufer.
 
+<span class="toc-anchor anchor-level-4" id="unterschrift-und-zolldaten-einrichten"></span>
 #### Unterschrift und Zolldaten einrichten
 
 Der Service setzt eine Unterschrift voraus, die auf die Rechnung gedruckt wird. Sie kann je Website hinterlegt werden:
@@ -323,6 +510,7 @@ Falls Sie eine Ursprungserklärung für eine Zollpräferenz abgeben, tragen Sie 
 
 Jeder Artikel benötigt eine Exportbeschreibung, einen HS-Code und ein Ursprungsland. Der HS-Code muss aus 6, 8 oder 10 Ziffern bestehen, bei Sendungen mit Ausfuhranmeldung aus 8 oder 10 Ziffern. Für die Massenverarbeitung müssen diese Angaben [im Produktkatalog gepflegt](#erstellen-eines-internationalen-versandauftrags-mit-zollpapieren) sein.
 
+<span class="toc-anchor anchor-level-4" id="paperless-customs-buchen"></span>
 #### Paperless Customs buchen
 
 Im Packaging-Popup buchen Sie den Service mit der Checkbox _Rechnung für den Zoll elektronisch an DHL senden_. Wählen Sie die Checkbox ab, wenn dem Paket Originaldokumente auf Papier beiliegen müssen.
@@ -341,6 +529,7 @@ Ob Angaben für die Rechnung fehlen, zeigt die Schaltfläche _Konfiguration prü
 
 > Ohne hinterlegte Unterschrift bietet das Packaging-Popup den Service nicht an. Ist er in den Voreinstellungen aktiviert, lehnen Massenaktion und Cron Sendungen in die Schweiz ohne Unterschrift ab: Es wird kein Versandlabel gebucht, und die Meldung nennt die fehlende Unterschrift. Nach dem Hinterlegen lässt sich das Label im Packaging-Popup erstellen.
 
+<span class="toc-anchor anchor-level-4" id="fehler-bei-der-%C3%BCbermittlung"></span>
 #### Fehler bei der Übermittlung
 
 Kann die Rechnung nicht erstellt oder nicht an DHL übermittelt werden, wird für diese Sendung kein Versandlabel gebucht. Die Fehlermeldung nennt den Grund, z.B.:
@@ -356,6 +545,7 @@ Die Rechnung unterstützt nur europäische Sprachen in lateinischer Schrift. Ent
 
 Schlägt die Buchung im Packaging-Popup fehl, kann eine Lieferungsnummer ungenutzt bleiben, weil sie bereits als Rechnungsnummer vergeben wurde.
 
+<span class="toc-anchor anchor-level-4" id="rechnungen-herunterladen-und-aufbewahren"></span>
 #### Rechnungen herunterladen und aufbewahren
 
 Die Extension speichert jede an DHL übermittelte Rechnung zur Bestellung. Sie können die Rechnungen als PDF herunterladen:
@@ -382,6 +572,7 @@ Kann eine Rechnung nicht gespeichert werden, bleibt das Versandlabel gültig. Di
 
 Benutzerrollen mit eingeschränkten Rechten benötigen eigene Berechtigungen, um die Unterschrift zu verwalten (_DHL Paket: Unterschrift für Zolldokumente_) und um Rechnungen herunterzuladen (_DHL Paket: Rechnungen für Zollzwecke herunterladen_).
 
+<span class="toc-anchor anchor-level-3" id="aufdruck-eines-logos-auf-das-versandlabel"></span>
 ### Aufdruck eines Logos auf das Versandlabel
 
 Im DHL Geschäftskundenportal ist es möglich, wiederverwendbare Adressbucheinträge zu verwalten.
@@ -396,6 +587,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Pake
 
 > Beachten Sie, dass diese Funktionalität nur produktiv genutzt werden kann, da das persönliche Adressbuch im Sandbox-Modus nicht zur Verfügung steht.
 
+<span class="toc-anchor anchor-level-3" id="zugriff-auf-versandlabel"></span>
 ### Zugriff auf Versandlabel
 
 Auf die Versandlabel-PDFs kann einzeln oder gesammelt für mehrere Lieferungen zugegriffen werden (Massenaktion).
@@ -428,6 +620,7 @@ Verkäufe → Bestellungen
 
 Beachten Sie bitte, dass hiermit nur Versandlabels geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
+<span class="toc-anchor anchor-level-3" id="versandlabel-per-e-mail-versenden"></span>
 ### Versandlabel per E-Mail versenden
 
 Um Versandlabel extern weiterzuverarbeiten, können sie an eine in der Modulkonfiguration hinterlegte E-Mail-Adresse gesendet werden.
@@ -440,6 +633,7 @@ Stores → Konfiguration → Verkäufe → Versandeinstellungen → Sendungsvera
 
 Wenn die Funktionalität aktiviert ist und ein Versandlabel aktualisiert oder hinzugefügt wird, dann wird eine E-Mail mit Label im Anhang versendet. Dies kann z.B. für E-Mail Printing nützlich sein.
 
+<span class="toc-anchor anchor-level-3" id="dhl-zusatzservices-anbieten-%28f%C3%BCr-k%C3%A4ufer%29"></span>
 ### DHL-Zusatzservices anbieten (für Käufer)
 
 DHL Paket bietet Paketempfängern zusätzliche Services an. Mit der Extension können Händler dem Käufer diese Dienste über die Modulkonfiguration anbieten:
@@ -462,6 +656,7 @@ Einige internationale Ziele erlauben die Zustellung an den _Closest Drop-Point_:
 
 Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht bei Admin-Bestellungen gebucht werden. Beim Erstellen des Versandlabels kann die Auswahl des Käufers nur vollständig deaktiviert werden. Es ist nicht möglich, den ausgewählten Wert zu ändern (z.B. einen anderen Liefertag auszuwählen).
 
+<span class="toc-anchor anchor-level-3" id="lieferungen-an-dhl-abholorte-%28f%C3%BCr-k%C3%A4ufer%29"></span>
 ### Lieferungen an DHL-Abholorte (für Käufer)
 
 Mit der Extension können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
@@ -479,6 +674,7 @@ DHL Paket unterstützt folgende Arten von Abholorten für die Erstellung von Ver
 
 Verbraucher müssen eine *Post-Nummer* angeben, wenn *Packstation*-Lieferung ausgewählt ist. Für Lieferungen an *Postfiliale* und *DHL Paketshop* ist eine E-Mail-Adresse ausreichend.
 
+<span class="toc-anchor anchor-level-3" id="buchen-weiterer-services-%28f%C3%BCr-h%C3%A4ndler%29"></span>
 ### Buchen weiterer Services (für Händler)
 
 Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DHL-Extension die [Buchung weiterer Services](https://www.dhl.de/de/geschaeftskunden/paket/leistungen-und-services/services/service-loesungen.html) für Händler:
@@ -508,6 +704,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Pake
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen
 ```
 
+<span class="toc-anchor anchor-level-3" id="dhl-zusatzservices-in-bestellbest%C3%A4tigungs--und-versandbest%C3%A4tigungsemail"></span>
 ### DHL-Zusatzservices in Bestellbestätigungs- und Versandbestätigungsemail
 
 Möchten Sie die vom Kunden in Checkout gewählten Zusatzservices in Transaktions-E-Mails aufführen, geben Sie Folgendes in Ihren E-Mail Templates an der gewünschten Stelle an:
@@ -516,6 +713,7 @@ Möchten Sie die vom Kunden in Checkout gewählten Zusatzservices in Transaktion
 {{layout handle="sales_email_shipping_services" order_id=$order.entity_id area="frontend"}}
 ```
 
+<span class="toc-anchor anchor-level-3" id="sendungsverfolgung-%28tracking%29"></span>
 ### Sendungsverfolgung (Tracking)
 
 Mit der Extension können Käufer und Händler den Versandfortschritt direkt verfolgen. Auf das Tracking-Popup kann über die folgenden Pfade zugegriffen werden:
@@ -543,6 +741,7 @@ Bestellungen und Retouren → Lieferungen → [Tracking-Nummer]
 
 Wenn Trackinginformationen verfügbar sind, wird die Tracking-Historie im Popup angezeigt. Andernfalls (z. B. wenn das Versandetikett erstellt, aber noch nicht von DHL Paket gescannt / verarbeitet wurde) wird ein externer Link zum DHL Track & Trace-Portal angezeigt.
 
+<span class="toc-anchor anchor-level-3" id="massenverarbeitung-von-sendungen"></span>
 ### Massenverarbeitung von Sendungen
 
 Jede Sendung einzeln zu erstellen kann für Händler mit einem hohen Sendungsvolumen zeitaufwändig sein. Um dieses Problem zu lösen, ermöglicht die Extension die Massenverarbeitung von Sendungen, entweder manuell oder vollautomatisch.
@@ -555,6 +754,7 @@ Beachten Sie dazu bitte auch die folgenden Einstellungen:
 Stores → Konfiguration → Verkäufe → Versandeinstellungen → Massenverarbeitung → Automatische Erzeugung von Versandetiketten
 ```
 
+<span class="toc-anchor anchor-level-4" id="massenaktion"></span>
 #### Massenaktion
 
 Um mehrere bestimmte Bestellungen manuell zu verarbeiten,
@@ -565,6 +765,7 @@ Um mehrere bestimmte Bestellungen manuell zu verarbeiten,
 
 ![de__orders_grid_mass_create](uploads/715fcb289fd1969727b894067e89f183/de__orders_grid_mass_create.png)
 
+<span class="toc-anchor anchor-level-4" id="interaktive-massenaktion"></span>
 #### Interaktive Massenaktion
 
 Wenn es nicht sinnvoll ist, Versandkarton oder Versandprodukt für alle Bestellungen gleichermaßen zentral in der Modulkonfiguration zu setzen, dann bietet die interaktive Massenaktion einen zusätzlichen Schritt, um diese Einstellungen für jede selektierte Bestellung individuell festzulegen.
@@ -585,6 +786,7 @@ Im Gegensatz zur regulären Massenaktion öffnet sich daraufhin ein Formular, da
 
 Nach dem Absenden des Formulars wird die Massenverarbeitung mit den gewählten Einstellungen anstelle der zentral konfigurierten Standardwerte ausgeführt.
 
+<span class="toc-anchor anchor-level-4" id="cron"></span>
 #### Cron
 
 Um alle wartenden Bestellungen automatisch zu verarbeiten
@@ -597,6 +799,7 @@ Um alle wartenden Bestellungen automatisch zu verarbeiten
 
 Wenn Sie Cronjobs für die vollautomatische Verarbeitung verwenden, wird dringend empfohlen, den Versandstatus im Auge zu behalten, um eine Anhäufung fehlgeschlagener Sendungen zu vermeiden.
 
+<span class="toc-anchor anchor-level-4" id="anzahl-je-anfrage-und-fehlgeschlagene-bestellungen"></span>
 #### Anzahl je Anfrage und fehlgeschlagene Bestellungen
 
 Der DHL Paket-Webservice nimmt höchstens 30 Sendungen je Anfrage an. Massenaktion und Cron teilen größere Mengen automatisch auf mehrere Anfragen auf, getrennt nach Store-View. Lehnt DHL eine Sendung ab, schlägt nur diese Bestellung fehl, und die Begründung von DHL erscheint in ihren Bestellkommentaren; die übrigen Bestellungen erhalten ihre Label. Scheitert eine Anfrage als Ganzes, schlagen nur die Bestellungen dieser Anfrage fehl. Eine Bestellung, die die Prüfungen der Extension nicht besteht (z.B. wegen eines fehlenden HTSUS-Codes) oder einen unerwarteten Fehler auslöst, schlägt ebenfalls allein fehl.
@@ -609,6 +812,7 @@ Stores → Konfiguration → Verkäufe → Versandeinstellungen → Massenverarb
 
 Alternativ erstellen Sie das Label einer fehlgeschlagenen Bestellung einzeln über _Versandetikett erstellen…_ auf der Seite mit den Versanddetails.
 
+<span class="toc-anchor anchor-level-3" id="stornieren-von-sendungen"></span>
 ### Stornieren von Sendungen
 
 Alle über den DHL Paket-Webservice erstellten Label sind nach ihrer Manifestation kostenpflichtig - unabhängig davon, ob sie tatsächlich verwendet werden oder nicht. Die Sendungsmanifestation erfolgt automatisch jeden Tag im DHL Geschäftskundenportal.
@@ -626,6 +830,7 @@ Beachten Sie, dass in seltenen Fällen einer teilweisen Stornierung (d.h. einige
 
 DHL nimmt höchstens 30 Sendungsnummern je Stornierungsanfrage an, größere Stornierungen werden auf mehrere Anfragen aufgeteilt. Lehnt DHL eine davon ab, bleiben die betroffenen Pakete bei DHL aktiv, obwohl Magento ihre Trackingnummern entfernt hat; die Fehlermeldung _Der Versandauftrag … konnte nicht storniert werden_ nennt ihre Sendungsnummern. Stornieren Sie Lieferungen mit mehr als 30 Paketen deshalb direkt im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/).
 
+<span class="toc-anchor anchor-level-3" id="%C3%BCberblick-%C3%BCber-den-label-status-von-bestellungen"></span>
 ### Überblick über den Label-Status von Bestellungen
 
 Der Magento-Bestellstatus gibt nicht an, ob für eine Bestellung ein *Versandlabel* erstellt wurde oder nicht. Dafür fügt die Extension der Bestellliste eine separate Spalte *Label Status* hinzu. Die möglichen Einträge sind:
@@ -643,6 +848,7 @@ Um nach bestimmten Zuständen zu suchen, kann die Filterfunktion genutzt werden:
 
 ![de__orders_grid_label_status_filter](uploads/7707112e2f4980fdbf01522e683422fb/de__orders_grid_label_status_filter.png)
 
+<span class="toc-anchor anchor-level-3" id="export-von-versandinformationen"></span>
 ### Export von Versandinformationen
 
 Die Extension sammelt verschiedene Daten für die Label-Erzeugung, die nicht Teil des Standard-Magento-Datenschemas sind:
@@ -685,12 +891,14 @@ Damit Dritt-Systeme in der Lage sind, Lieferungen zu verarbeiten, erweitert die 
     * `amount`: Steuerbetrag für Serviceaufschlag in Währung des Shops
     * `base_amount`: Steuerbetrag für Serviceaufschlag in Basiswährung
 
+<span class="toc-anchor anchor-level-3" id="erstellung-von-retouren"></span>
 ### Erstellung von Retouren
 
 Mit der Extension können Retourenlabel entweder zusammen mit dem regulären Versandetikett oder nachträglich auf Anfrage erstellt werden.
 
 > Um die Retourenfunktion nutzen zu können, muss der DHL Geschäftskundenvertrag die Funktion *Retouren* sowie eine Abrechnungsnummer für das Produkt *Retoure* enthalten.
 
+<span class="toc-anchor anchor-level-4" id="beilegeretoure"></span>
 #### Beilegeretoure
 
 Ein Retourenlabel kann durch den Händler zusammen mit dem regulären Versandlabel angefordert werden. Dies kann pro Sendung im Packaging-Popup oder standardmäßig über die Modulkonfiguration erreicht werden.
@@ -709,6 +917,7 @@ Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Pake
 
 Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruckt](#zugriff-auf-versandlabel) und beim Versand ins Paket gelegt werden.
 
+<span class="toc-anchor anchor-level-4" id="online-retoure-im-h%C3%A4ndlerbereich"></span>
 #### Online-Retoure im Händlerbereich
 
 Ein Retourenlabel kann nachträglich von Händlern abgerufen werden, wenn eine Sendung bereits erstellt wurde. Diese Option lässt sich in die native RMA-Funktion von Magento Commerce (ehemals Enterprise Edition) integrieren, ist aber auch in Magento Open Source (ehemals Community Edition) verfügbar. Der Unterschied zwischen beiden Plattformen besteht darin, dass Magento Commerce die vorherige Autorisierung einer Retoure ermöglicht, während der Käufer bei Magento Open Source jederzeit ohne vorherige Genehmigung ein Retourenlabel erstellen kann. Mit der Extension kann ein On-Demand-Retourenlabel erstellt werden, unabhängig davon, welcher Spediteur die Hinsendung geliefert hat.
@@ -728,6 +937,7 @@ Die neue Rücksendung mit erzeugten Retourenlabels finden Sie im Reiter _Rückse
 ![de__return_shipments_grid](uploads/6ce0845c91d149b4a25cc71e56d4e1e7/de__return_shipments_grid.png)
 
 
+<span class="toc-anchor anchor-level-4" id="online-retoure-im-kundenbereich"></span>
 #### Online-Retoure im Kundenbereich
 
 In Magento Commerce können Retourenlabels durch den Kunden mittels des nativen RMA-Prozesses erstellt werden.
@@ -761,6 +971,7 @@ Falls der Kunde ein Kundenkonto besitzt, dann kann später im Bereich _Meine Rü
 
 Im Händlerbereich können die durch den Kunden erzeugten Dokumente im Reiter _Rücksendungen_ einer Bestellung eingesehen werden.
 
+<span class="toc-anchor anchor-level-4" id="versenden-von-retourenlabels-via-e-mail"></span>
 #### Versenden von Retourenlabels via E-Mail
 
 Retourenlabels, egal ob sie im Händlerbereich oder Kundenkonto erstellt worden sind, können dem Kunden via E-Mail zugesendet werden.
@@ -779,8 +990,10 @@ Der Absender der E-Mail wird durch die Einstellung in den Verkaufs-E-Mails besti
 Stores → Konfiguration → Verkäufe → Verkaufs-E-Mails → Versand → Absender Versand-E-Mail
 ```
 
+<span class="toc-anchor anchor-level-2" id="datenschutz"></span>
 ## Datenschutz
 
+<span class="toc-anchor anchor-level-3" id="daten%C3%BCbertragung-an-dhl"></span>
 ### Datenübertragung an DHL
 
 Die Post & DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versands an die DHL-Webservices:
@@ -794,6 +1007,7 @@ Die Post & DHL Shipping-Erweiterung sendet Kundendaten zur Ausführung des Versa
 * Um ein Retourenlabel zu buchen, wird die **Empfängeradresse** des Käufers an die DHL Retouren API gesendet.
 * Wenn der Service *Paperless Customs* ausgewählt wurde, wird die Rechnung für Zollzwecke an die DHL Business Customer Shipping API gesendet. Sie enthält die **Empfängeradresse** und die **bestellten Artikel** des Käufers sowie **Telefonnummer** und **E-Mail-Adresse**, sofern diese auch für das Versandlabel an DHL gesendet werden.
 
+<span class="toc-anchor anchor-level-3" id="speicherung-in-datenbank"></span>
 ### Speicherung in Datenbank
 
 Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgende Kundendaten in den genannten Datenbank-Tabellen:
@@ -804,18 +1018,22 @@ Zusätzlich zum Standard Magento Datenbank-Schema speichert die Extension folgen
     * die Adresse des Nachbarn bei Nutzung der Nachbarschaftszustellung
 * `dhlpaket_customs_invoice`: Die an DHL übermittelten [Rechnungen für Zollzwecke](#rechnungen-herunterladen-und-aufbewahren) (PDF) mit den oben genannten Daten des Käufers
 
+<span class="toc-anchor anchor-level-3" id="speicherung-in-logdateien"></span>
 ### Speicherung in Logdateien
 
 Wenn die Protokollierung (Logging) aktiviert wurde, können die DHL-Logdateien im Magento-Logverzeichnis ebenfalls die oben genannten Daten enthalten. Die Protokollierung sollte nur zur Fehlerbehebung aktiviert sein, und die Log sollten regelmäßig gelöscht werden.
 
+<span class="toc-anchor anchor-level-3" id="cookies-und-local-storage"></span>
 ### Cookies und Local Storage
 
 Die Extension speichert einen Eintrag mit dem Namen `nrshipping_data_storage` im Local Storage des Browsers. Dieser dient dazu, die gewählten DHL-Zusatzservices (z.B. Wunschzeit) während des Checkout-Vorgangs zwischenzuspeichern. Die Extension setzt explizit keine Cookies im Browser.
 
+<span class="toc-anchor anchor-level-2" id="fehlerbehebung"></span>
 ## Fehlerbehebung
 
 Die Spalte *Label Status* in der Bestelliste zeigt an, ob eine Labelerstellung fehlgeschlagen ist. In diesem Abschnitt werden verschiedene Möglichkeiten zum Aufspüren und Beheben von Fehlerursachen beschrieben. Falls Sie Fragen haben, die in diesem Abschnitt nicht beantwortet wurden, schauen Sie bitte in das [Support Portal (FAQ)](https://dhl.support.lufox.de/).
 
+<span class="toc-anchor anchor-level-3" id="webservice-antworten-pr%C3%BCfen"></span>
 ### Webservice-Antworten prüfen
 
 Fehlermeldungen vom DHL Paket Webservice werden zu den Bestellkommentaren hinzugefügt.
@@ -840,6 +1058,7 @@ No response received from web service. If a label was created in the DHL Busines
 
 Melden Sie sich im [DHL Geschäftskundenportal](https://www.dhl-geschaeftskundenportal.de/) an und stornieren Sie dort das Versandetikett, falls es für die betroffene Bestellung vorliegt. Buchen Sie das Label anschließend wie gewohnt erneut, um das PDF-Dokument und die Tracking-Historie in Ihrer Magento-Installation zur Verfügung zu haben.
 
+<span class="toc-anchor anchor-level-3" id="stornierung-nach-einem-verarbeitungsfehler"></span>
 ### Stornierung nach einem Verarbeitungsfehler
 
 Hat DHL eine Sendung angelegt, die die Extension nicht verarbeiten kann, z.B. weil das Label-Dokument nicht lesbar ist, storniert die Extension die Sendung bei DHL. Die Fehlermeldung nennt die DHL-Sendungsnummer und das Ergebnis:
@@ -853,6 +1072,7 @@ Im Packaging-Popup erscheint die Meldung direkt. Massenaktion und Cron fügen si
 
 Tritt ein Fehler erst in einem späteren Schritt auf, nachdem Magento das Label erhalten hat (z.B. beim Darstellen des Labels im Admin-Bereich oder beim Speichern der Lieferung), wird die Sendung nicht automatisch storniert. Magento speichert dann weder Label noch Trackingnummer, bei DHL ist die Sendung jedoch aktiv. Suchen Sie sie im DHL Geschäftskundenportal über die Sendungsreferenz, die Bestellnummer, und stornieren Sie sie dort.
 
+<span class="toc-anchor anchor-level-3" id="log-dateien-pr%C3%BCfen"></span>
 ### Log-Dateien prüfen
 
 Die Post & DHL Shipping-Erweiterung kann so konfiguriert werden, dass die Webservice-Kommunikation protokolliert wird. Navigieren Sie zur Modulkonfiguration und aktivieren Sie die Protokollierung (Logging).
@@ -877,6 +1097,7 @@ Die Log-Dateien liegen im Magento Log-Verzeichnis:
 * `var/log/dhl_paket_returns.log`
 * `var/log/deutschepost_internetmarke.log`
 
+<span class="toc-anchor anchor-level-3" id="fehler-beheben"></span>
 ### Fehler beheben
 
 Sobald die Fehlerursache bekannt ist, können die Daten korrigiert werden, um ein Label zu erstellen. Die relevanten Daten für die Erstellung von Labels sind:
@@ -903,10 +1124,12 @@ Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeabl
 
 Vor jeder Anfrage prüft die Extension die Werte gegen die Grenzen des DHL Webservice. Pflichtangaben, die DHL nicht annimmt, meldet sie mit Feld und Grenzwert (_DHL akzeptiert folgende Werte nicht. Bitte korrigieren: …_). Optionale Angaben über den Grenzen werden gekürzt oder weggelassen.
 
+<span class="toc-anchor anchor-level-2" id="deinstallation"></span>
 ## Deinstallation
 
 Ausführliche Anweisungen zur Deinstallation des Moduls finden Sie in der Datei `README.md`. 
 
+<span class="toc-anchor anchor-level-2" id="technischer-support"></span>
 ## Technischer Support
 
 Wenn Sie Fragen haben oder auf Probleme stoßen, werfen Sie bitte zuerst einen Blick in das Support-Portal (FAQ): https://dhl.support.lufox.de
