@@ -174,7 +174,7 @@ Sales → Orders → View → Ship
 
 When clicking the _Submit Shipment…_ button, the DHL packaging popup opens. This form allows to allocate the shipment's items to parcels and specify the parameters.
 
-![en__packaging_popup_domestic](uploads/374c6c257578db28d8c5be122ae6be42/en__packaging_popup_domestic.png)
+![en__packaging_popup_domestic](uploads/bf405e279b68c885b4ed8c603ef3d83a/en__packaging_popup_domestic.png)
 
 > Note that item allocation to different parcels will result in multiple shipping labels with no reference to each other. So-called *multi-colli* shipments are currently not supported by DHL Parcel Germany.
 
@@ -239,7 +239,7 @@ Creating a cross-border (international) shipment is similar to [domestic shipmen
 * Addressee's customs reference
 * Electronic export notification (yes / no)
 
-![en__packaging_popup_customs](uploads/d878b33aedce6405a19a91fe2fa9247e/en__packaging_popup_customs.png)
+![en__packaging_popup_customs](uploads/10693e037ca4a16d88c623a99626acc9/en__packaging_popup_customs.png)
 
 The additional parameters are prefilled with default values from the catalog (product attributes) and store configuration.
 
@@ -411,7 +411,7 @@ Sales → Shipments
 Sales → Orders
 ```
 
-![en__orders_grid_mass_print](uploads/cb42d98987a5f909f1970147361a2ba0/en__orders_grid_mass_print.png)
+![en__orders_grid_mass_print](uploads/f956d71a19ce0a1d304612ef3fcfff7a/en__orders_grid_mass_print.png)
 
 Please note that only shipping labels which are already stored in the shop system can be accessed.
 
@@ -453,7 +453,7 @@ Value-added services are only available for consumers in checkout. They cannot b
 
 The extension enables consumers to choose a parcel pickup location for delivery. In checkout, an interactive map allows searching for locations where the parcel should be delivered to instead of the regular shipping address.
 
-![en__parcel_station_search](uploads/180a6554fe27915f5dd9409e0b63f5e2/en__parcel_station_search.png)
+![en__parcel_station_search](uploads/1c4648292d2b42ad1471890ddb3eab75/en__parcel_station_search.png)
 
 To offer pickup location delivery to consumers, configure a [MapBox API token](https://account.mapbox.com/access-tokens) for OpenStreetMap and enable the service in module configuration:
 
@@ -482,7 +482,7 @@ Besides the value-added services for consumers (available during checkout), the 
 
 When creating a shipping label via the packaging popup, merchants can select which services to book with a shipment:
 
-![en__additional_services](uploads/f68769b344a8420f0d62a9a3b91f6184/en__additional_services.png)
+![en__additional_services](uploads/f60e3b83db79969122fd768051e293b1/en__additional_services.png)
 
 To simplify recurring selection of services, default settings can be configured in module configuration:
 
@@ -544,7 +544,7 @@ To process a list of orders in a batch,
 * select the orders to process,
 * and use the _Create Shipments_ mass action.
 
-![en__orders_grid_mass_create](uploads/52129a3656f3ad2170e843f3c3a1a02b/en__orders_grid_mass_create.png)
+![en__orders_grid_mass_create](uploads/218698b62d6f9aab8087a1a1c60a9c1d/en__orders_grid_mass_create.png)
 
 #### Interactive mass action
 
@@ -562,7 +562,7 @@ To interactively process a list of orders in a batch
 
 As opposed to the regular mass action, a form page loads that allows to adjust packaging and shipping product where necessary.
 
-![en__interactive_mass_action_form](uploads/76b23f27deb74d537d78da263194b412/en__interactive_mass_action_form.png)
+![en__interactive_mass_action_form](uploads/be768a560526e3ac3d8c0f57c4563b7e/en__interactive_mass_action_form.png)
 
 On form submission, the batch process gets executed with the selected settings instead of the configured defaults.
 
@@ -678,7 +678,7 @@ A return shipment label can be requested together with the regular shipping labe
 
 To book a return shipment label individually per shipment, select the _Return Shipment_ service in the packaging popup.
 
-![en__enclosed_return_label_service_selection](uploads/0c963598870d26e0f17a7ac038953839/en__enclosed_return_label_service_selection.png)
+![en__enclosed_return_label_service_selection](uploads/8560e56ff4e4553bf5c9a428fbfe048f/en__enclosed_return_label_service_selection.png)
 
 To book a return shipment label by default with mass-processed shipments, select the _Return Shipment_ service in the module configuration.
 
@@ -686,7 +686,7 @@ To book a return shipment label by default with mass-processed shipments, select
 Stores → Configuration → Sales → Post & DHL Shipping → DHL Parcel Germany → Shipment Defaults → Additional Services → Use Return Shipment Service: Yes
 ```
 
-![en__enclosed_return_label_default_setting](uploads/12864ca0815e9c86ab13702464fe37d4/en__enclosed_return_label_default_setting.png)
+![en__enclosed_return_label_default_setting](uploads/74a06f3ee2bcfec21fd3f7cd1d739c04/en__enclosed_return_label_default_setting.png)
 
 The return shipment label will be available as additional page in the label PDF and can be [printed](#how-to-access-shipping-labels) and enclosed in the parcel.
 
@@ -729,15 +729,15 @@ My Account → My Orders → View Order → Create Return Label
 Orders and Returns → Submit Order Data →  Create Return Label
 ```
 
-![en__ondemand_return_button_guest](uploads/c070ea130b12d8cc41abdaa73913e646/en__ondemand_return_button_guest.png)
+![en__ondemand_return_button_guest](uploads/65b07b7931d778bc2f598cf5ddfae085/en__ondemand_return_button_guest.png)
 
 A form opens to review the sender address and select items to return. On form submission, a new page opens with the return shipment label PDF and (in case of domestic shipments) a QR-code image. The QR code image can be used to have the label printed by a courier or a drop-off location (e.g. post office) when handing over the return shipment.
 
-![en__ondemand_return_labels](uploads/6286aaf2646090ba427021ccafc8b74d/en__ondemand_return_labels.png)
+![en__ondemand_return_labels](uploads/eebb8da8e0c82bbc006bb1a693455826/en__ondemand_return_labels.png)
 
 If the customer registered an account, then they can access the documents again in the _My Return Labels_ section.
 
-![en__ondemand_my_return_labels_section](uploads/9d805f8e208373516857e4d5a0d79ba4/en__ondemand_my_return_labels_section.png)
+![en__ondemand_my_return_labels_section](uploads/ebd54330511d52880cd8e76f456869d9/en__ondemand_my_return_labels_section.png)
 
 In the admin panel, the return shipment documents can be accessed in the _Return Shipments_ tab on the order details page.
 
@@ -800,17 +800,17 @@ The *Label Status* column in the orders grid indicates when a label creation fai
 
 Error responses from the DHL web service are added to the order comments history.
 
-![en__error_message_comments_history](uploads/ed1fab84cbbfdd82cb23a392e2c1003e/en__error_message_comments_history.png)
+![en__error_message_comments_history](uploads/17ed199f7c545f13888ec416111aa8a7/en__error_message_comments_history.png)
 
 The accuracy of the message depends on the type of error. In cases where only a generic error message was added, the exact failure cause of an order with label status _Failed_ can be obtained by processing that particular order individually:
 
 * When shipping an order manually via the packaging popup, the error message from the web service is immediately visible.
 
-  ![en__error_message_packaging_popup](uploads/8c60988828aecb2d83b785ec63712012/en__error_message_packaging_popup.png)
+  ![en__error_message_packaging_popup](uploads/1c499ce506fd44cd1b6ca2047aa96e76/en__error_message_packaging_popup.png)
 
 * When shipping via the *Create Shipments* mass-action, the error cause(s) for the particular order is displayed above the orders listing.
 
-  ![en__error_message_orders_grid](uploads/ae6a2b6348d974d6b74a846fae466788/en__error_message_orders_grid.png)
+  ![en__error_message_orders_grid](uploads/99c2b39d67276d6ee0afcae07bfb0bc6/en__error_message_orders_grid.png)
 
 In rare cases, the communication to the DHL Parcel Germany web service times out _after_ the shipping label has been created in the DHL Business Customer Portal. This is indicated by the following error message:
 
@@ -876,7 +876,7 @@ In the **module configuration**, make sure the DHL Business Customer account dat
 
 The consumer's **shipping address** can be edited in the order's *Address Information* section. Editing the address will trigger a mechanism to split the street into separate street name and house number fields. If that mechanism fails or does not lead to the desired result, the split address can be edited manually.
 
-![en__address_edit](uploads/a9349aebc4fe1886754f49cb69a3e774/en__address_edit.png)
+![en__address_edit](uploads/ff787af4176ae4e93e38187dfb402cf7/en__address_edit.png)
 
 The _Print Only If Codeable_ option controls whether a shipping label should be booked even though address validation errors occur. If this option is enabled, any validation error will prevent the label from being created. If disabled, the DHL web service will attempt to correct minor mistakes in the address, if possible.
 

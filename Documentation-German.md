@@ -171,7 +171,7 @@ Verkäufe → Bestellungen → Ansehen → Versenden
 
 Wenn Sie auf die Schaltfläche _Lieferschein erstellen…_ (Submit shipment) klicken, wird das Packaging-Popup geöffnet. Hier können die gewählten Artikel einzelnen Paketen zugeordnet und Sendungsparameter angegeben werden.
 
-![de__packaging_popup_domestic](uploads/ad8d97b2774e028c9bfe18a4fb12cf4b/de__packaging_popup_domestic.png)
+![de__packaging_popup_domestic](uploads/cdefc42a649c188779ade9a4f77657d4/de__packaging_popup_domestic.png)
 
 > Beachten Sie, dass die Zuordnung von Artikeln zu verschiedenen Paketen zu mehreren Versandlabeln ohne Bezug zueinander führt. Sogenannte *Multi-Colli*-Sendungen werden derzeit nicht von DHL Paket unterstützt.
 
@@ -235,7 +235,7 @@ Die Erstellung einer internationalen Sendung ähnelt einer [nationalen Sendung](
 * Zollreferenz des Empfängers
 * Elektronische Export-Benachrichtigung (ja / nein)
 
-![de__packaging_popup_customs](uploads/d66b2570b7353be4579fdb24bae42521/de__packaging_popup_customs.png)
+![de__packaging_popup_customs](uploads/a51fb714a792be215e20ed39b5280bc1/de__packaging_popup_customs.png)
 
 Die zusätzlichen Angaben sind mit Standardwerten aus Katalog (Produkt-Attribute) und Modulkonfiguration vorbefüllt.
 
@@ -407,7 +407,7 @@ Verkäufe → Lieferungen
 Verkäufe → Bestellungen
 ```
 
-![de__orders_grid_mass_print](uploads/89772127d85d22f2384ddcfa62e4c1ed/de__orders_grid_mass_print.png)
+![de__orders_grid_mass_print](uploads/2c9cd1bcedf7dba34ea87c5c8a7370b4/de__orders_grid_mass_print.png)
 
 Beachten Sie bitte, dass hiermit nur Versandlabels geöffnet werden können, die bereits im Shopsystem angelegt sind.
 
@@ -449,7 +449,7 @@ Zusatzservices sind nur für Käufer im Checkout verfügbar. Sie können nicht b
 
 Mit der Extension können Käufer einen Abholort für die Zustellung auswählen. Im Checkout ermöglicht eine interaktive Karte die Suche nach Orten, an die das Paket anstelle der regulären Lieferadresse geliefert werden soll.
 
-![de__parcel_station_search](uploads/664e7c842462b4acf434d29e41914b9d/de__parcel_station_search.png)
+![de__parcel_station_search](uploads/af0221d29724dfa71babfcff4c190db4/de__parcel_station_search.png)
 
 Konfigurieren Sie dazu ein [MapBox-API-Token](https://account.mapbox.com/access-tokens) für OpenStreetMap und aktivieren Sie den Dienst in der Modulkonfiguration:
 
@@ -478,7 +478,7 @@ Neben den Zusatzservices für Käufer (verfügbar im Checkout) ermöglich die DH
 
 Beim Erstellen eines Versandlabels über das Packaging-Popup können Händler die gewünschten Services wählen:
 
-![de__additional_services](uploads/cb320e352707d0086e597d1802712820/de__additional_services.png)
+![de__additional_services](uploads/5956f5fb5054a1547a97f2a4ec59ce94/de__additional_services.png)
 
 Um die wiederholte Service-Auswahl zu vereinfachen können Standardeinstellungen in der Modulkonfiguration gesetzt werden:
 
@@ -542,7 +542,7 @@ Um mehrere bestimmte Bestellungen manuell zu verarbeiten,
 * wählen Sie die zu verarbeitenden Bestellungen aus und
 * verwenden Sie die Massenaktion _Versandetiketten erzeugen_.
 
-![de__orders_grid_mass_create](uploads/931633dba6f0e69fa47405257a0fcb72/de__orders_grid_mass_create.png)
+![de__orders_grid_mass_create](uploads/715fcb289fd1969727b894067e89f183/de__orders_grid_mass_create.png)
 
 #### Interaktive Massenaktion
 
@@ -560,7 +560,7 @@ Um mehrere bestimmte Bestellungen interaktiv zu verarbeiten,
 
 Im Gegensatz zur regulären Massenaktion öffnet sich daraufhin ein Formular, das es ermöglicht, Versandkarton oder Versandprodukt individuell anzupassen.
 
-![de__interactive_mass_action_form](uploads/46132ff890638a73d4d9a789a2e7f53c/de__interactive_mass_action_form.png)
+![de__interactive_mass_action_form](uploads/f6cd4a83d72b755f8beab7e2d71a39c1/de__interactive_mass_action_form.png)
 
 Nach dem Absenden des Formulars wird die Massenverarbeitung mit den gewählten Einstellungen anstelle der zentral konfigurierten Standardwerte ausgeführt.
 
@@ -676,7 +676,7 @@ Ein Retourenlabel kann durch den Händler zusammen mit dem regulären Versandlab
 
 Um ein Retourenlabel für eine einzelne Sendung zu buchen, wählen Sie im Packaging-Popup den Service _Beilegeretoure_.
 
-![de__enclosed_return_label_service_selection](uploads/a43089eb91b6da77c18e90c377a1ec90/de__enclosed_return_label_service_selection.png)
+![de__enclosed_return_label_service_selection](uploads/9e9e476eab18f4a1b5c91bfa2b3ac74b/de__enclosed_return_label_service_selection.png)
 
 Um standardmäßig ein Retourenlabel bei der Massenverarbeitung von Sendungen zu erstellen, aktivieren Sie _Beilegeretoure_ in der Modulkonfiguration.
 
@@ -684,7 +684,7 @@ Um standardmäßig ein Retourenlabel bei der Massenverarbeitung von Sendungen zu
 Stores → Konfiguration → Verkäufe → Versenden mit Post & DHL → DHL Paket → Voreinstellungen für Lieferungen → Zusätzliche Dienstleistungen → Beilegeretoure aktivieren
 ```
 
-![de__enclosed_return_label_default_setting](uploads/3dfb67b7d351319fca3deefedbab3489/de__enclosed_return_label_default_setting.png)
+![de__enclosed_return_label_default_setting](uploads/5bda96491556edf1f00017d81308ed14/de__enclosed_return_label_default_setting.png)
 
 Das Retourenlabel erscheint als weitere Seite im Label-PDF und kann dann [gedruckt](#zugriff-auf-versandlabel) und beim Versand ins Paket gelegt werden.
 
@@ -728,15 +728,15 @@ Mein Konto → Meine Bestellungen → Bestellung ansehen → Rücksendeetikett e
 Bestellungen und Retouren → Bestelldaten absenden → Rücksendeetikett erstellen
 ```
 
-![de__ondemand_return_button_guest](uploads/8b1bf38833fba5c3c9ea874105b57763/de__ondemand_return_button_guest.png)
+![de__ondemand_return_button_guest](uploads/51a5bfb85c31998f9ae20eb656d53361/de__ondemand_return_button_guest.png)
 
 Es erscheint ein Formular, in dem die Absenderadresse überprüft und diejenigen Artikel ausgewählt werden können, die retourniert werden sollen. Beim Absenden des Formulars wird eine neue Seite mit dem Retourenlabel-PDF und (bei Versand im Inland) einem QR-Code-Bild geöffnet. Das QR-Code-Bild kann verwendet werden, um das Retourenlabel durch den Paketboten oder die Abgabestelle (z. B. eine Postfiliale) bei Einlieferung drucken zu lassen.
 
-![de__ondemand_return_labels.png](uploads/2b3b42b3e59a1ce6e5e9f21d6fd9dc7c/de__ondemand_return_labels.png)
+![de__ondemand_return_labels.png](uploads/6b4a9de687193dd3e7e7121012929103/de__ondemand_return_labels.png)
 
 Falls der Kunde ein Kundenkonto besitzt, dann kann später im Bereich _Meine Rücksendeetiketten_ erneut auf die Dokumente zugegriffen werden.
 
-![de__ondemand_my_return_labels_section](uploads/1334cd6f29365eedbf54eb8234a34319/de__ondemand_my_return_labels_section.png)
+![de__ondemand_my_return_labels_section](uploads/fa6a9c4d9b6fefe3568bbd2baf9a0e92/de__ondemand_my_return_labels_section.png)
 
 Im Händlerbereich können die durch den Kunden erzeugten Dokumente im Reiter _Rücksendungen_ einer Bestellung eingesehen werden.
 
@@ -799,17 +799,17 @@ Die Spalte *Label Status* in der Bestelliste zeigt an, ob eine Labelerstellung f
 
 Fehlermeldungen vom DHL Paket Webservice werden zu den Bestellkommentaren hinzugefügt.
 
-![de__error_message_comments_history](uploads/66c31b5d7aada044c9c4cfbce53b3837/de__error_message_comments_history.png)
+![de__error_message_comments_history](uploads/556e70b7937d15064c3b5cdadd4bdfc3/de__error_message_comments_history.png)
 
 Die Genauigkeit der Fehlermeldungen hängt von der Art des Fehlers ab. Wenn nur eine allgemeine Fehlermeldung erscheint, kann die genaue Fehlerursache ggf. ermittelt werden, indem die Bestellung einzeln (von Hand) verarbeitet wird:
 
 * Wenn Sie eine Bestellung manuell über das Packaging-Popup versenden, wird die Fehlermeldung des Webservices sofort angezeigt.
 
-  ![de__error_message_packaging_popup](uploads/af721e668f9f08f3c4910b28290851ee/de__error_message_packaging_popup.png)
+  ![de__error_message_packaging_popup](uploads/09ef99452ec025b2cd7dd16dacc48ece/de__error_message_packaging_popup.png)
 
 * Beim Nutzung der Massenaktion *Sendungen erstellen* werden die Fehlerursachen für die jeweilige Bestellung über der Auftragsliste angezeigt.
 
-  ![de__error_message_orders_grid](uploads/35abbca43771acd173478790af4c2a8e/de__error_message_orders_grid.png)
+  ![de__error_message_orders_grid](uploads/969f3b07729df3d6ceacbd70247d54cb/de__error_message_orders_grid.png)
 
 In seltenen Fällen bricht die Kommunikation zum DHL Webservice ab, _nachdem_ das Versandetikett im Geschäftskundenportal bereits erzeugt wurde. Dies sollte geprüft werden, wenn folgende Fehlermeldung auftritt:
 
@@ -874,7 +874,7 @@ Stellen Sie in der **Modulkonfiguration** sicher, dass die DHL Geschäftskundend
 
 Die **Empfängeradresse** des Käufers kann im Abschnitt *Adressinformationen* der Bestellung bearbeitet werden. Durch Bearbeiten der Adresse wird ein Mechanismus ausgelöst, mit dem die Straße in separate Felder für Straßenname, Hausnummer und Adresszusatz aufgeteilt wird. Wenn dieser Mechanismus fehlschlägt oder nicht zum gewünschten Ergebnis führt, kann die geteilte Adresse manuell nachbearbeitet werden.
 
-![de__address_edit](uploads/0f114519790decccf88065410ba0a9b9/de__address_edit.png)
+![de__address_edit](uploads/9cba9559521f2f74950a9f30cc715e39/de__address_edit.png)
 
 Die Option _Nur leitkodierbare Versandaufträge erteilen_ (Print Only If Codeable) steuert, ob ein Versandetikett gebucht werden soll, obwohl Adressvalidierungsfehler auftreten. Wenn diese Option aktiviert ist, verhindert ein Validierungsfehler, dass das Etikett erstellt wird. Ist die Option deaktiviert, versucht der DHL-Webservice, kleinere Fehler in der Adresse zu korrigieren, sofern möglich.
 
