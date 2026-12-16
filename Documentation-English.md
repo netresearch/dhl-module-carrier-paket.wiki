@@ -331,7 +331,7 @@ Every item requires an export description, an HS code, and a country of origin. 
 
 In the packaging popup, book the service with the checkbox _Send the customs invoice to DHL electronically_. Untick the checkbox if the parcel needs original documents on paper.
 
-![en__paperless_customs_service](uploads/652f4c923d93f3cdc46d04ab2ccfda60/en__paperless_customs_service.png)
+![en__paperless_customs_service](uploads/4f172fd3fdac6217da4bb9c966b10843/en__paperless_customs_service.png)
 
 To preselect the service in the packaging popup and to book it with mass action and cron as well, enable it in the module configuration:
 

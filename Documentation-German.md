@@ -327,7 +327,7 @@ Jeder Artikel benötigt eine Exportbeschreibung, einen HS-Code und ein Ursprungs
 
 Im Packaging-Popup buchen Sie den Service mit der Checkbox _Rechnung für den Zoll elektronisch an DHL senden_. Wählen Sie die Checkbox ab, wenn dem Paket Originaldokumente auf Papier beiliegen müssen.
 
-![de__paperless_customs_service](uploads/5d396f8fb50bad40fdec428e084448a2/de__paperless_customs_service.png)
+![de__paperless_customs_service](uploads/8f568b8e9011ed2fb5cbded6224dd025/de__paperless_customs_service.png)
 
 Damit der Service im Packaging-Popup vorausgewählt ist und auch bei Massenaktion und Cron gebucht wird, aktivieren Sie ihn in der Modulkonfiguration:
 
