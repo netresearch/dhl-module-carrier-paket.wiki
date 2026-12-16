@@ -91,3 +91,16 @@ blockquote > p::before {
     background-color: rgb(255, 204, 0);
 }
 
+
+/* Layout for the PDF: page breaks only around the contents, compact images (DHLGW-1626) */
+.toc { page-break-before: always; page-break-after: always; }
+.toc-anchor.anchor-level-2 { page-break-before: auto; }
+h2 { margin-top: 1.6em; }
+p > img {
+    margin: 12px 0;
+    padding: 6px;
+    border-width: 2px;
+    max-height: 185mm;
+    width: auto;
+    object-fit: contain;
+}
